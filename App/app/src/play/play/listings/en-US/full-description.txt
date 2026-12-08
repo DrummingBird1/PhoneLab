@@ -36,4 +36,4 @@ Every feature is free, with no in-app purchases. PhoneLab is open source under t
 
 Sensors available vary by device; the app clearly marks what your hardware doesn't have.
 
-PhoneLab was built with the help of AI tools and tested by the developer.
+PhoneLab was built with the help of AI and reviewed by the developer.

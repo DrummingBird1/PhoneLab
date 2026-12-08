@@ -36,4 +36,4 @@ Todas las funciones son gratis, sin compras dentro de la app. PhoneLab es de có
 
 Los sensores disponibles varían según el dispositivo; la app marca claramente lo que tu hardware no tiene.
 
-PhoneLab se desarrolló con la ayuda de herramientas de IA y fue probada por el desarrollador.
+PhoneLab se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
