@@ -23,6 +23,8 @@ PhoneLab es una app de Android de una sola pantalla para quien quiera saber exac
 
 Sin anuncios. Sin cuenta. Sin servicios en segundo plano cuando no estás usando la app. La aplicación solo lee sensores y archivos del sistema a los que cualquier app de Android ya tiene acceso y **no tiene permiso de internet**, ni en Google Play ni en GitHub / F-Droid. Todos los detalles en la [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/).
 
+PhoneLab se desarrolló con la ayuda de herramientas de IA y fue probada por el desarrollador.
+
 ## Capturas de pantalla
 
 <div align="center">
