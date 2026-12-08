@@ -35,3 +35,5 @@ No ads, no account, no tracking. PhoneLab has no internet permission, so your se
 Every feature is free, with no in-app purchases. PhoneLab is open source under the GPL-3.0 license.
 
 Sensors available vary by device; the app clearly marks what your hardware doesn't have.
+
+PhoneLab was built with the help of AI and reviewed by the developer.
