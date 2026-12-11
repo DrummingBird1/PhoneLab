@@ -66,7 +66,7 @@ Un panel de sensores complementario basado en el navegador vive en este reposito
 
 - **APK:** descarga `PhoneLab-v<version>.apk` desde la **[página de Releases](https://github.com/DrummingBird1/PhoneLab/releases)** — cada versión detalla qué cambió en lenguaje sencillo.
 - **Obtainium:** añade `https://github.com/DrummingBird1/PhoneLab` para recibir actualizaciones directamente desde los releases.
-- **F-Droid / IzzyOnDroid:** solicitudes en curso.
+- **F-Droid:** previsto (la receta está lista). **IzzyOnDroid:** en pausa.
 - **Google Play:** próximamente.
 
 Ninguna versión (GitHub / F-Droid ni Google Play) contiene bibliotecas propietarias ni permiso de internet. La versión de Google Play la firma Google, así que cambiar entre Play y un APK requiere desinstalar primero.

@@ -23,7 +23,7 @@ This is a plain overview of where PhoneLab stands. It lists what has shipped, wh
 
 - Publish the new public Google Play app and update the privacy policy copy for its package path.
 - Submit the F-Droid recipe.
-- Promote v1.3.0 from pre-release to a regular release once testing is done.
+- Decide whether to promote the v1.3.0 pre-release to a regular release once real-device testing is done (v1.3.2 is already the latest release).
 - Fix whatever real-device testing turns up.
 - Keep translations and the privacy policy in step with each release.
 

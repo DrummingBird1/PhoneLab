@@ -69,7 +69,7 @@ A companion browser-based sensor dashboard lives in this repo under [`Web/`](Web
 
 - **APK:** grab `PhoneLab-v<version>.apk` from the **[Releases page](https://github.com/DrummingBird1/PhoneLab/releases)** — every release lists what changed in plain language.
 - **Obtainium:** add `https://github.com/DrummingBird1/PhoneLab` to get updates straight from GitHub releases.
-- **F-Droid / IzzyOnDroid:** submissions in progress.
+- **F-Droid:** planned (the build recipe is ready). **IzzyOnDroid:** on hold.
 - **Google Play:** coming soon.
 
 Every build (GitHub / F-Droid and Google Play alike) contains no proprietary libraries and has no internet permission. The Google Play build is signed by Google, so switching between Play and an APK install requires uninstalling first.
