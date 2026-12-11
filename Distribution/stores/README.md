@@ -32,7 +32,7 @@ it matters.
 
 ## Status
 
-Last updated 2026-10-17. Update this table whenever a submission moves.
+Last updated 2026-12-11. Update this table whenever a submission moves.
 
 | Store | Who | Status |
 |---|---|---|

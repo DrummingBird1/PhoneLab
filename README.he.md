@@ -66,7 +66,7 @@ PhoneLab נבנתה בעזרת AI ונסקרה בידי המפתח.
 
 - **APK:** הורידו את `PhoneLab-v<version>.apk` מ**[עמוד ה-Releases](https://github.com/DrummingBird1/PhoneLab/releases)** — כל גרסה מפרטת מה השתנה בשפה פשוטה.
 - **Obtainium:** הוסיפו את `https://github.com/DrummingBird1/PhoneLab` כדי לקבל עדכונים ישירות מה-Releases.
-- **F-Droid / IzzyOnDroid:** בתהליך הגשה.
+- **F-Droid:** מתוכנן (המתכון מוכן). **IzzyOnDroid:** בהמתנה.
 - **Google Play:** בקרוב.
 
 אף גרסה (‏GitHub / F-Droid או Google Play) לא כוללת ספריות קנייניות, ולאף אחת אין הרשאת אינטרנט. גרסת Google Play חתומה על ידי Google, ולכן מעבר בין Play להתקנת APK מחייב הסרה קודם.

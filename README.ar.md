@@ -66,7 +66,7 @@
 
 - **APK:** نزّل `PhoneLab-v<version>.apk` من **[صفحة الإصدارات](https://github.com/DrummingBird1/PhoneLab/releases)** — كل إصدار يوضح ما تغيّر بلغة بسيطة.
 - **Obtainium:** أضف `https://github.com/DrummingBird1/PhoneLab` لتلقي التحديثات مباشرة من الإصدارات.
-- **F-Droid / IzzyOnDroid:** طلبات الإدراج قيد التنفيذ.
+- **F-Droid:** مخطط له (الوصفة جاهزة). **IzzyOnDroid:** معلّق.
 - **Google Play:** قريبًا.
 
 لا تحتوي أي نسخة (GitHub / F-Droid أو Google Play) على مكتبات مملوكة، ولا تملك أي منها إذن الإنترنت. نسخة Google Play موقّعة من Google، لذا يتطلب التبديل بين Play وتثبيت APK إلغاء التثبيت أولًا.
