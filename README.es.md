@@ -107,3 +107,5 @@ PhoneLab/
 ## Licencia
 
 PhoneLab es software libre bajo la **[Licencia Pública General GNU v3.0](LICENSE)** (GPL-3.0-only). Puedes usarlo, estudiarlo, compartirlo y modificarlo; las versiones modificadas que distribuyas deben mantener la misma licencia con su código fuente disponible.
+
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
