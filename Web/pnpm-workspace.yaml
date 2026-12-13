@@ -1,9 +1,10 @@
 allowBuilds:
   esbuild: true
 
-# Security floors for transitive dev dependencies (Dependabot alerts 30-32).
+# Security floors for transitive dev dependencies (Dependabot alerts 30-32 and 34).
 # Drop an entry once the parent packages require a fixed version themselves.
 overrides:
   'cross-spawn@>=7.0.4 <7.1.0': ^7.1.0
+  'glob@>=11.0.0 <14.0.6': ^14.0.6
   'minimatch@>=7.4.0 <11.0.8': ^11.0.8
   'terser@>=5.0.0 <5.51.3': ^5.51.3
