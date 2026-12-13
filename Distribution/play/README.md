@@ -37,12 +37,19 @@ browser.
    ```
    Output: `app/build/outputs/bundle/playRelease/app-play-release.aab`, plus
    `app/build/outputs/mapping/playRelease/mapping.txt`.
-3. **Test and release → Testing → Internal testing → Create new release.** Keep Play App
-   Signing with a Google-generated app signing key (the default), upload the AAB, then
-   upload `mapping.txt` from the release's app bundle details page. Add yourself to the
-   testers list and roll out.
-   Play keeps every uploaded `versionCode` (1 and 5 are taken; v1.3.2 is 6), so every later
-   upload (CI or local) needs a higher one.
+3. **Test and release → Testing → Internal testing → Testers** tab: create an email list with
+   your own Google account and save.
+4. **Releases** tab → **Create new release.** Keep Play App Signing with a Google-generated app
+   signing key (the default), upload the AAB, paste the release notes from
+   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`, review and roll out.
+   Then upload `mapping.txt` from the release's app bundle details page. If the Console asks
+   for a declaration first (foreground service, health), the answers are in
+   [`console-answers.md`](console-answers.md).
+5. Back on the **Testers** tab, copy the opt-in link, open it on the phone with the same Google
+   account, accept, and install from Play.
+
+The new app's first upload is `versionCode` 6 (v1.3.2). Play keeps every uploaded
+`versionCode`, so every later upload (CI or local) needs a higher one.
 
 ## 2. Check the upload key
 
