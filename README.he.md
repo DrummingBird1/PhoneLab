@@ -108,4 +108,6 @@ PhoneLab/
 
 PhoneLab היא תוכנה חופשית ברישיון **[GNU General Public License v3.0](LICENSE)** ‏(GPL-3.0-only). מותר להשתמש בה, ללמוד אותה, לשתף ולשנות אותה; גרסאות משונות שמופצות חייבות להישאר באותו רישיון עם קוד מקור זמין.
 
+נוצר על ידי Solvaris · [עוד משחקים, תוספים וכלים](https://solvaris-website.vercel.app/he/)
+
 </div>

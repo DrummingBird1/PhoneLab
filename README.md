@@ -116,3 +116,5 @@ PhoneLab is free software, licensed under the **[GNU General Public License v3.0
 If this project is useful to you, you can support its development:
 
 [Ko-fi](https://ko-fi.com/idanlights) · [Buy Me a Coffee](https://buymeacoffee.com/MrIdan) · [Patreon](https://www.patreon.com/c/IdanLights)
+
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)

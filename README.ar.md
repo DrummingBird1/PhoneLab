@@ -109,3 +109,5 @@ PhoneLab/
 PhoneLab برنامج حر مرخّص بموجب **[رخصة جنو العمومية الإصدار 3.0](LICENSE)** (GPL-3.0-only). يمكنك استخدامه ودراسته ومشاركته وتعديله؛ ويجب أن تبقى النسخ المعدّلة الموزّعة تحت الرخصة نفسها مع إتاحة مصدرها.
 
 </div>
+
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
