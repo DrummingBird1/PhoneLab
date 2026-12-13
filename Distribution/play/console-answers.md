@@ -48,13 +48,12 @@ Separately, uploading a bundle with `BODY_SENSORS` / `android.permission.health.
 can bring up a **health permissions** request (Play reviews it). Use case: real-time heart-rate
 readout from the device's own sensor, shown on screen only (see `Assets/PhoneLab_Play_DataSafety.md`).
 
-## Before uploading v1.3.2 (versionCode 6)
+## Before releasing `com.sensolab.phonelab` beyond internal testing
 
-1. Submit both declarations above. Until then Play refuses any update.
+The upload steps, including internal testing, are in [`README.md`](README.md).
+
+1. Submit both declarations above.
 2. Data safety: "No" to collecting or sharing user data (`Assets/PhoneLab_Play_DataSafety.md`).
-3. Store listing: the default listing still has the v1.0 "SensoLab" text. Replace it from
-   `App/app/src/play/play/listings/<locale>/` (title, short and full description, all five locales) and
-   the graphics in `listings/en-US/graphics/`.
-4. Production → Create new release → upload `Distribution/PhoneLab-v1.3.2-play.aab` and paste
-   `fastlane/metadata/android/<locale>/changelogs/6.txt` as release notes.
-5. EU trader status: non-trader (free, no ads, no purchases), declared by the account owner.
+3. Store listing: fill it from `App/app/src/play/play/listings/<locale>/` (title, short and full
+   description, all five locales) and the graphics in `listings/en-US/graphics/`.
+4. EU trader status: non-trader (free, no ads, no purchases), declared by the account owner.
