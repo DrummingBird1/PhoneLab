@@ -149,7 +149,7 @@ export function exportShareCard() {
   ctx.textAlign = "center";
   ctx.fillStyle = "#5c6685";
   ctx.font = "500 20px -apple-system, 'Segoe UI', Arial, sans-serif";
-  ctx.fillText(`sensolab-web.vercel.app · ${t("everything stays on your device")}`, W / 2, Math.min(footerY, H - 40));
+  ctx.fillText(`phonelab-4de.pages.dev · ${t("everything stays on your device")}`, W / 2, Math.min(footerY, H - 40));
 
   canvas.toBlob(async (blob) => {
     if (!blob) return;

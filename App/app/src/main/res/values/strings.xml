@@ -21,7 +21,7 @@
     <string name="about_btn_rate">Rate on Google Play</string>
     <string name="about_btn_share">Share with friends</string>
     <string name="about_btn_web">PhoneLab Web (browser version)</string>
-    <string name="about_web_url" translatable="false">https://sensolab-web.vercel.app</string>
+    <string name="about_web_url" translatable="false">https://phonelab-4de.pages.dev</string>
     <string name="about_source_url" translatable="false">https://github.com/DrummingBird1/PhoneLab</string>
     <string name="about_btn_source">Source code (GitHub)</string>
     <string name="about_share_body_foss">Check out PhoneLab — a free, open-source sensor monitor for Android!\n%1$s</string>
