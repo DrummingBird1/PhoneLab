@@ -60,7 +60,7 @@ PhoneLab se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
 
 ## PhoneLab Web
 
-Un panel de sensores complementario basado en el navegador vive en este repositorio, dentro de [`Web/`](Web/), y funciona en vivo en **[sensolab-web.vercel.app](https://sensolab-web.vercel.app)** — sin instalación. Refleja lo que la plataforma web expone en tu navegador/dispositivo actual: sensores de movimiento y orientación, GPS, luz ambiente, un test de velocidad de internet, y exportación a CSV/PNG de todo lo que lee. Todo se ejecuta en el cliente; no se envía nada a ningún sitio.
+Un panel de sensores complementario basado en el navegador vive en este repositorio, dentro de [`Web/`](Web/), y funciona en vivo en **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)** — sin instalación. Refleja lo que la plataforma web expone en tu navegador/dispositivo actual: sensores de movimiento y orientación, GPS, luz ambiente, un test de velocidad de internet, y exportación a CSV/PNG de todo lo que lee. Todo se ejecuta en el cliente; no se envía nada a ningún sitio.
 
 ## Descargar
 
@@ -108,4 +108,4 @@ PhoneLab/
 
 PhoneLab es software libre bajo la **[Licencia Pública General GNU v3.0](LICENSE)** (GPL-3.0-only). Puedes usarlo, estudiarlo, compartirlo y modificarlo; las versiones modificadas que distribuyas deben mantener la misma licencia con su código fuente disponible.
 
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.pages.dev)

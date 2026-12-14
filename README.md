@@ -63,7 +63,7 @@ PhoneLab was built with the help of AI and reviewed by the developer.
 
 ## PhoneLab Web
 
-A companion browser-based sensor dashboard lives in this repo under [`Web/`](Web/) and runs live at **[sensolab-web.vercel.app](https://sensolab-web.vercel.app)** — no install needed. It mirrors what the Web Platform exposes on your current browser/device: motion & orientation sensors, GPS, ambient light, an internet speed test, and CSV/PNG export of everything it reads. Everything runs client-side; nothing is sent anywhere.
+A companion browser-based sensor dashboard lives in this repo under [`Web/`](Web/) and runs live at **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)** — no install needed. It mirrors what the Web Platform exposes on your current browser/device: motion & orientation sensors, GPS, ambient light, an internet speed test, and CSV/PNG export of everything it reads. Everything runs client-side; nothing is sent anywhere.
 
 ## Download
 
@@ -117,4 +117,4 @@ If this project is useful to you, you can support its development:
 
 [Ko-fi](https://ko-fi.com/idanlights) · [Buy Me a Coffee](https://buymeacoffee.com/solvaris) · [Patreon](https://www.patreon.com/c/Solvaris)
 
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.pages.dev)
