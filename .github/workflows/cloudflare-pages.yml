@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CF_PAGES_PROJECT: sensolab-web
+  CF_PAGES_PROJECT: phonelab
   CF_PAGES_PRODUCTION_BRANCH: main
   OUTPUT_DIR: Web/dist
 
