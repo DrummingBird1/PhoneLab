@@ -1,0 +1,8 @@
+# Cloudflare Pages headers (copied into dist/ at deploy time only).
+# Mirrors the "headers" block in vercel.json; keep the two in sync.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://speed.cloudflare.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), microphone=(self), usb=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), ambient-light-sensor=(self), screen-wake-lock=(self), camera=(), payment=(), interest-cohort=()
