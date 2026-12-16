@@ -23,6 +23,8 @@
     <string name="about_btn_web">PhoneLab Web (browser version)</string>
     <string name="about_web_url" translatable="false">https://phonelab-4de.pages.dev</string>
     <string name="about_source_url" translatable="false">https://github.com/DrummingBird1/PhoneLab</string>
+    <string name="by_solvaris" translatable="false">by Solvaris</string>
+    <string name="solvaris_url" translatable="false">https://solvaris-website.pages.dev/projects/phonelab/</string>
     <string name="about_btn_source">Source code (GitHub)</string>
     <string name="about_share_body_foss">Check out PhoneLab — a free, open-source sensor monitor for Android!\n%1$s</string>
     <string name="about_btn_email">Feedback &amp; support</string>
