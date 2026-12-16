@@ -100,6 +100,13 @@
             android:layout_height="wrap_content"
             android:text="@string/about_btn_privacy"
             android:visibility="gone" />
+        <!-- Hidden in the Play build via Java: the page it opens has a donation link -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_solvaris"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/by_solvaris" />
 
         <TextView
             android:layout_width="wrap_content"

@@ -35,6 +35,13 @@ public class AboutFragment extends Fragment {
             binding.btnRate.setVisibility(View.GONE);
         }
 
+        // Play payments policy: no in-app path to a page with a donation link.
+        if (BuildConfig.PLAY_BUILD) {
+            binding.btnSolvaris.setVisibility(View.GONE);
+        } else {
+            binding.btnSolvaris.setOnClickListener(v -> openUrl(getString(R.string.solvaris_url)));
+        }
+
         // Y6: privacy policy link only when a URL is configured
         if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
             binding.btnPrivacy.setVisibility(View.VISIBLE);
