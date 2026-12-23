@@ -110,4 +110,29 @@ PhoneLab برنامج حر مرخّص بموجب **[رخصة جنو العموم
 
 </div>
 
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.pages.dev)
+<!-- solvaris-links:start -->
+
+---
+
+<p align="center" dir="rtl">
+  <b>من تطوير Solvaris</b><br>
+  <a href="https://solvaris-website.pages.dev/ar/projects/phonelab/">صفحة المشروع</a> · <a href="https://solvaris-website.pages.dev/ar/">المزيد من التطبيقات والألعاب والإضافات</a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/@solvaris-studio"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&amp;logoColor=white" alt="YouTube"></a>
+  <a href="https://www.instagram.com/sol.varis/"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&amp;logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@solvaris1"><img src="https://img.shields.io/badge/TikTok-000000?logo=tiktok&amp;logoColor=white" alt="TikTok"></a>
+</p>
+
+<p align="center" dir="rtl">
+  هذا المشروع مجاني. إذا أفادك، يمكنك دعم تطويره:
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/solvaris1"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://buymeacoffee.com/solvaris"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://www.patreon.com/c/Solvaris"><img src="https://img.shields.io/badge/Patreon-FF424D?logo=patreon&amp;logoColor=white" alt="Patreon"></a>
+</p>
+
+<!-- solvaris-links:end -->
