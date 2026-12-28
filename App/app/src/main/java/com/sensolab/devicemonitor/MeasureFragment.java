@@ -325,7 +325,8 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
                 word = getString(ProbeText.of(c.state));
             } else {
                 b.gauge.setReading(c.reading.gauge, c.reading.value, c.reading.unit);
-                word = c.reading.caption;
+                // A word-valued reading (proximity) already says it inside the dial.
+                word = TextUtils.equals(c.reading.caption, c.reading.value) ? null : c.reading.caption;
             }
             setIfChanged(b.detail, word == null ? "" : word);
             b.detail.setVisibility(TextUtils.isEmpty(word) ? View.GONE : View.VISIBLE);

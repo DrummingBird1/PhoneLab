@@ -43,7 +43,7 @@
     <string name="settings_now_imperial">כרגע: 🇺🇸 אמריקאי\n°F · mph · ft · inHg</string>
     <string name="settings_now_thermal_on">כרגע: 🔔 התראות פעילות</string>
     <string name="settings_now_thermal_off">כרגע: 🔕 התראות כבויות</string>
-    <string name="settings_units_reference">🌍 מטרי (אירופאי)\n  טמפרטורה: °C\n  מהירות: קמ״ש\n  מרחק/גובה: מטרים\n  לחץ: hPa\n\n🇺🇸 אמריקאי\n  טמפרטורה: °F\n  מהירות: mph\n  מרחק/גובה: ft\n  לחץ: inHg</string>
+    <string name="settings_units_reference">🌍 מטרי (אירופאי)\n  טמפרטורה: °C\n  מהירות: קמ״ש\n  מרחק/גובה: מטרים\n  לחץ: hPa\n\n\u200F🇺🇸 אמריקאי\n  טמפרטורה: °F\n  מהירות: mph\n  מרחק/גובה: ft\n  לחץ: inHg</string>
     <string name="settings_note">ℹ️  שינויי מצב תצוגה ויחידות נכנסים לתוקף מיידית בכל הטאבים.\nשינוי ערכת נושא יטען מחדש את המסך הנוכחי.</string>
 
     <!-- ════ מסך מערכת ════ -->
@@ -346,7 +346,7 @@
     <string name="shortcut_tools_long">כלי חיישנים</string>
     <string name="spec_gpu">מעבד גרפי</string>
     <string name="spec_cores_unit">ליבות</string>
-    <string name="spec_free_pct">%1$s פנויים · %2$s</string>
+    <string name="spec_free_pct">\u2068%1$s\u2069 פנויים · \u2068%2$s\u2069</string>
     <string name="hw_cpu_peak">הליבה המהירה כרגע</string>
     <string name="hw_batt_health">בריאות</string>
     <string name="hw_batt_power">הספק</string>

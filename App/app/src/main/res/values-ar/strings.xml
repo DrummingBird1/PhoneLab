@@ -42,7 +42,7 @@
     <string name="settings_now_imperial">حاليًا: 🇺🇸 إمبراطورية\n°ف · mph · ft · inHg</string>
     <string name="settings_now_thermal_on">حاليًا: 🔔 التنبيهات مفعّلة</string>
     <string name="settings_now_thermal_off">حاليًا: 🔕 التنبيهات متوقفة</string>
-    <string name="settings_units_reference">🌍 مترية (أوروبية)\n  درجة الحرارة: °م\n  السرعة: كم/س\n  المسافة/الارتفاع: متر\n  الضغط: hPa\n\n🇺🇸 إمبراطورية (أمريكية)\n  درجة الحرارة: °ف\n  السرعة: mph\n  المسافة/الارتفاع: ft\n  الضغط: inHg</string>
+    <string name="settings_units_reference">🌍 مترية (أوروبية)\n  درجة الحرارة: °م\n  السرعة: كم/س\n  المسافة/الارتفاع: متر\n  الضغط: hPa\n\n\u200F🇺🇸 إمبراطورية (أمريكية)\n  درجة الحرارة: °ف\n  السرعة: mph\n  المسافة/الارتفاع: ft\n  الضغط: inHg</string>
     <string name="settings_note">ℹ️  تغييرات وضع العرض والوحدات تُطبق فورًا في جميع التبويبات.\nتغيير السمة سيعيد تحميل الشاشة الحالية.</string>
 
     <!-- ════ شاشة النظام ════ -->
@@ -344,7 +344,7 @@
     <string name="shortcut_tools_long">أدوات المستشعرات</string>
     <string name="spec_gpu">GPU</string>
     <string name="spec_cores_unit">نوى</string>
-    <string name="spec_free_pct">%1$s متاحة · %2$s</string>
+    <string name="spec_free_pct">\u2068%1$s\u2069 متاحة · \u2068%2$s\u2069</string>
     <string name="hw_cpu_peak">أسرع نواة الآن</string>
     <string name="hw_batt_health">الصحة</string>
     <string name="hw_batt_power">القدرة</string>
