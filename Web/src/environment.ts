@@ -10,6 +10,7 @@ import {
   setPulse,
   setStateViz,
 } from "./ui";
+import { t } from "./i18n";
 import { Sparkline } from "./sparkline";
 import { Trail } from "./trail";
 
@@ -50,10 +51,26 @@ export function initGeo() {
   const trailCanvas = getTrailCanvas("gps");
   const trail = trailCanvas ? new Trail(trailCanvas) : null;
 
-  addAction("gps", "Enable Location", () => {
+  let watchId: number | null = null;
+  let tripActionsAdded = false;
+
+  function stopWatch() {
+    if (watchId != null) navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+    if (button) button.textContent = t("Enable Location");
+  }
+
+  const button = addAction("gps", "Enable Location", () => {
+    if (watchId != null) {
+      stopWatch();
+      setStatus("gps", "permission");
+      setStatus("trip", "permission");
+      return;
+    }
     setStatus("gps", "waiting");
     setStatus("trip", "waiting");
-    navigator.geolocation.watchPosition(
+    if (button) button.textContent = t("Stop Location");
+    watchId = navigator.geolocation.watchPosition(
       (pos) => {
         const c = pos.coords;
         setStatus("gps", "live");
@@ -70,11 +87,11 @@ export function initGeo() {
 
         const now = Date.now();
         if (tripStartAt == null) tripStartAt = now;
-        if (lastFix) {
-          const d = haversineMeters(lastFix.lat, lastFix.lon, c.latitude, c.longitude);
-          if (d > 2 && c.accuracy <= 50) tripDistanceM += d;
+        if (c.accuracy <= 50) {
+          const d = lastFix ? haversineMeters(lastFix.lat, lastFix.lon, c.latitude, c.longitude) : 0;
+          if (d > 3) tripDistanceM += d;
+          if (!lastFix || d > 3) lastFix = { lat: c.latitude, lon: c.longitude };
         }
-        lastFix = { lat: c.latitude, lon: c.longitude };
 
         const speedKmh = c.speed != null ? c.speed * 3.6 : 0;
         if (speedKmh > tripMaxKmh) tripMaxKmh = speedKmh;
@@ -96,10 +113,13 @@ export function initGeo() {
         const s = err.code === err.PERMISSION_DENIED ? "denied" : "error";
         setStatus("gps", s, err.message);
         setStatus("trip", s, err.message);
+        if (s === "denied") stopWatch();
       },
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
     );
 
+    if (tripActionsAdded) return;
+    tripActionsAdded = true;
     addAction(
       "trip",
       "Reset Trip",
@@ -120,7 +140,7 @@ export function initGeo() {
       false
     );
     addAction("gps", "Clear Trail", () => trail?.reset(), false);
-  });
+  }, false);
 }
 
 export function initHeartRate() {
@@ -229,22 +249,49 @@ export function initAudio() {
     return;
   }
   setStatus("sound", "permission");
-  addAction("sound", "Enable Microphone", async () => {
+  let stream: MediaStream | null = null;
+  let audio: AudioContext | null = null;
+  let frame = 0;
+  let spark: Sparkline | null = null;
+  let starting = false;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    stream?.getTracks().forEach((track) => track.stop());
+    void audio?.close();
+    stream = null;
+    audio = null;
+    if (button) button.textContent = t("Enable Microphone");
+  }
+
+  const button = addAction("sound", "Enable Microphone", async () => {
+    if (starting) return;
+    if (stream) {
+      stop();
+      setStatus("sound", "permission");
+      return;
+    }
+    starting = true;
     setStatus("sound", "waiting");
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const AudioCtxCls = window.AudioContext || (window as any).webkitAudioContext;
-      const ctx = new AudioCtxCls();
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
+      audio = new AudioCtxCls() as AudioContext;
+      const source = audio.createMediaStreamSource(stream);
+      const analyser = audio.createAnalyser();
       analyser.fftSize = 2048;
       source.connect(analyser);
       const data = new Uint8Array(analyser.fftSize);
       const canvas = getCanvas("sound");
-      const spark = canvas ? new Sparkline(canvas) : null;
+      if (canvas && !spark) spark = new Sparkline(canvas);
       setStatus("sound", "live");
+      if (button) button.textContent = t("Stop Microphone");
 
-      function tick() {
+      let lastPaint = 0;
+      const tick = (now: number) => {
+        frame = requestAnimationFrame(tick);
+        if (now - lastPaint < 100) return;
+        lastPaint = now;
         analyser.getByteTimeDomainData(data);
         let sumSquares = 0;
         for (let i = 0; i < data.length; i++) {
@@ -257,11 +304,13 @@ export function initAudio() {
         setFields("sound", { db: clamped.toFixed(1) });
         setMeter("sound", ((clamped + 60) / 60) * 100);
         spark?.push(clamped);
-        requestAnimationFrame(tick);
-      }
-      tick();
+      };
+      frame = requestAnimationFrame(tick);
     } catch (err: any) {
+      stop();
       setStatus("sound", err?.name === "NotAllowedError" ? "denied" : "error", err?.name ?? "Error");
+    } finally {
+      starting = false;
     }
-  });
+  }, false);
 }

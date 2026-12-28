@@ -6,7 +6,7 @@
   --panel-hover: rgba(255, 255, 255, 0.07);
   --text: #eef2ff;
   --text-dim: #9aa4c2;
-  --text-faint: #5c6685;
+  --text-faint: #8a93b4;
   --accent: #6ee7ff;
   --accent-2: #a78bfa;
   --accent-3: #f472b6;
@@ -30,7 +30,7 @@
   --panel-hover: rgba(255, 255, 255, 0.95);
   --text: #131a2c;
   --text-dim: #495271;
-  --text-faint: #8188a3;
+  --text-faint: #5b627c;
   --ok: #0d9668;
   --warn: #b45309;
   --bad: #8892ad;
@@ -47,7 +47,7 @@
     --panel-hover: rgba(255, 255, 255, 0.95);
     --text: #131a2c;
     --text-dim: #495271;
-    --text-faint: #8188a3;
+    --text-faint: #5b627c;
     --ok: #0d9668;
     --warn: #b45309;
     --bad: #8892ad;
@@ -990,13 +990,19 @@ body[data-display="visual"] .section[data-toggleable] .visual-view {
 }
 
 :root[data-contrast="high"] {
-  --panel-border: rgba(255, 255, 255, 0.35);
+  --panel-border: rgba(255, 255, 255, 0.45);
   --text-dim: var(--text);
-  --text-faint: #b8bfd6;
+  --text-faint: #c3cae0;
 }
-:root[data-theme="light"][data-contrast="high"],
-:root[data-contrast="high"]:not([data-theme="dark"]) {
-  --panel-border: rgba(10, 15, 30, 0.4);
+:root[data-theme="light"][data-contrast="high"] {
+  --panel-border: rgba(10, 15, 30, 0.5);
+  --text-faint: #2f3752;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-contrast="high"] {
+    --panel-border: rgba(10, 15, 30, 0.5);
+    --text-faint: #2f3752;
+  }
 }
 :root[data-contrast="high"] .card {
   border-width: 1.5px;
@@ -1006,9 +1012,10 @@ body[data-display="visual"] .section[data-toggleable] .visual-view {
 }
 
 @media (prefers-contrast: more) {
-  :root:not([data-contrast="normal"]) {
-    --panel-border: rgba(255, 255, 255, 0.35);
+  :root:not([data-contrast]) {
+    --panel-border: color-mix(in srgb, var(--text) 45%, transparent);
     --text-dim: var(--text);
+    --text-faint: var(--text);
   }
 }
 
@@ -1244,8 +1251,6 @@ body[data-display="compact"] .meter-wrap,
 body[data-display="compact"] .sparkline,
 body[data-display="compact"] .trail-canvas,
 body[data-display="compact"] .card-note,
-body[data-display="compact"] .card-actions,
-body[data-display="compact"] .toggle-btn,
 body[data-display="compact"] .focus-btn {
   display: none !important;
 }

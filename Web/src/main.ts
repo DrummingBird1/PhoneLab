@@ -178,7 +178,7 @@ function setupSummary() {
     cards.forEach((c) => {
       const s = c.dataset.status;
       if (s === "live") live++;
-      else if (s === "permission" || s === "waiting") perm++;
+      else if (s === "permission") perm++;
       else if (s === "unavailable" || s === "denied" || s === "error") unavail++;
     });
     if (liveEl) liveEl.textContent = String(live);

@@ -35,7 +35,8 @@ export class Sparkline {
     if (!Number.isFinite(value)) return;
     this.values.push(value);
     if (this.values.length > this.max) this.values.shift();
-    this.draw();
+    // A hidden canvas (compact mode, filtered card) keeps its history but isn't painted.
+    if (this.canvas.offsetParent !== null) this.draw();
   }
 
   private draw() {

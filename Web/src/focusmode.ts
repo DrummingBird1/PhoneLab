@@ -17,7 +17,7 @@ function closeFocus() {
   placeholder = null;
   const lastId = openCardId;
   openCardId = null;
-  document.getElementById(`focus-btn-return-${lastId}`)?.focus();
+  document.querySelector<HTMLElement>(`#card-${lastId} [data-role="focus-btn"]`)?.focus();
 }
 
 function openFocus(card: HTMLElement) {
@@ -58,5 +58,20 @@ export function initFocusMode() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && overlay) closeFocus();
+    if (e.key === "Tab" && overlay) {
+      const items = Array.from(
+        overlay.querySelectorAll<HTMLElement>("button, [href], input, select")
+      ).filter((el) => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }

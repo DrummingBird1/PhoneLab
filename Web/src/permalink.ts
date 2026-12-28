@@ -21,7 +21,12 @@ export function decode(s: string): SnapshotPayload | null {
     const binary = atob(b64);
     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
     const json = new TextDecoder().decode(bytes);
-    return JSON.parse(json);
+    const parsed = JSON.parse(json);
+    const valid =
+      typeof parsed?.t === "number" &&
+      Array.isArray(parsed.values) &&
+      parsed.values.every((v: unknown) => Array.isArray(v) && v.length === 3);
+    return valid ? (parsed as SnapshotPayload) : null;
   } catch {
     return null;
   }

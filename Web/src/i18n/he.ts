@@ -257,4 +257,6 @@ export const he: Record<string, string> = {
     "בודק אם יש Face ID / Touch ID / Windows Hello / חיישן טביעת אצבע דרך WebAuthn — כמו בדיקת הביומטריה בלשונית החומרה באפליקציה. לא מפעיל אימות.",
   "Device Posture API — reports folded/continuous state on foldable phones. Chrome/Android on supported foldables only.":
     "Device Posture API — מדווח אם טלפון מתקפל מקופל או פתוח. רק ב־Chrome לאנדרואיד במכשירים מתקפלים נתמכים.",
+  "Stop Location": "הפסק מיקום",
+  "Stop Microphone": "הפסק מיקרופון",
 };

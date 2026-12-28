@@ -3,11 +3,17 @@ import { setStatus, setFields, addAction, setGauge } from "./ui";
 const DOWN_URL = (bytes: number) => `https://speed.cloudflare.com/__down?bytes=${bytes}`;
 const UP_URL = "https://speed.cloudflare.com/__up";
 
+async function request(url: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, { cache: "no-store", ...init });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res;
+}
+
 async function measurePing(samples = 4): Promise<number> {
   const times: number[] = [];
   for (let i = 0; i < samples; i++) {
     const t0 = performance.now();
-    await fetch(DOWN_URL(0), { cache: "no-store" });
+    await request(DOWN_URL(0));
     times.push(performance.now() - t0);
   }
   times.sort((a, b) => a - b);
@@ -18,7 +24,7 @@ async function measurePing(samples = 4): Promise<number> {
 
 async function measureDownload(bytes: number): Promise<number> {
   const t0 = performance.now();
-  const res = await fetch(DOWN_URL(bytes), { cache: "no-store" });
+  const res = await request(DOWN_URL(bytes));
   const buf = await res.arrayBuffer();
   const seconds = (performance.now() - t0) / 1000;
   return (buf.byteLength * 8) / seconds / 1_000_000; // Mb/s
@@ -27,7 +33,7 @@ async function measureDownload(bytes: number): Promise<number> {
 async function measureUpload(bytes: number): Promise<number> {
   const payload = new Blob([new Uint8Array(bytes)]);
   const t0 = performance.now();
-  await fetch(UP_URL, { method: "POST", body: payload, cache: "no-store" });
+  await request(UP_URL, { method: "POST", body: payload });
   const seconds = (performance.now() - t0) / 1000;
   return (bytes * 8) / seconds / 1_000_000; // Mb/s
 }
@@ -38,10 +44,13 @@ export function initSpeedTest() {
     return;
   }
   setStatus("speedtest", "permission", "Tap to run");
+  let running = false;
   addAction(
     "speedtest",
     "Run Speed Test",
     async () => {
+      if (running) return;
+      running = true;
       try {
         setStatus("speedtest", "waiting", "Testing ping…");
         const ping = await measurePing();
@@ -59,6 +68,8 @@ export function initSpeedTest() {
         setStatus("speedtest", "live");
       } catch (err: any) {
         setStatus("speedtest", "error", err?.message ?? "Test failed");
+      } finally {
+        running = false;
       }
     },
     false

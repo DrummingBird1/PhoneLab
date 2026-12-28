@@ -161,8 +161,9 @@ export function exportShareCard() {
       try {
         await nav.share({ files: [file], title: t("SensoLab snapshot") });
         return;
-      } catch {
-        // User cancelled the share sheet, or it failed — fall through to a plain download.
+      } catch (err) {
+        // Cancelled by the user: do nothing. Any other failure falls back to a download.
+        if ((err as Error)?.name === "AbortError") return;
       }
     }
 

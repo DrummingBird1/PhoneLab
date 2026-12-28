@@ -16,7 +16,10 @@ export function initA11yControls() {
   function paint() {
     root.style.setProperty("--user-scale", String(SCALES[scaleIdx]));
     if (scaleLabel) scaleLabel.textContent = `${Math.round(SCALES[scaleIdx] * 100)}%`;
-    root.dataset.contrast = highContrast ? "high" : "normal";
+    // Leave the attribute off until the user picks, so the OS "more contrast" setting applies.
+    if (highContrast) root.dataset.contrast = "high";
+    else if (localStorage.getItem(CONTRAST_KEY) === "false") root.dataset.contrast = "normal";
+    else delete root.dataset.contrast;
     contrastBtn?.setAttribute("aria-pressed", String(highContrast));
   }
   paint();

@@ -257,4 +257,6 @@ export const ar: Record<string, string> = {
     "يتحقق من وجود Face ID / Touch ID / Windows Hello / قارئ بصمة عبر WebAuthn — مثل فحص القياسات الحيوية في تبويب العتاد بالتطبيق. لا يبدأ أي مصادقة.",
   "Device Posture API — reports folded/continuous state on foldable phones. Chrome/Android on supported foldables only.":
     "Device Posture API — يبيّن ما إذا كان الهاتف القابل للطي مطويًا أو مفتوحًا. فقط في Chrome لأندرويد على الأجهزة القابلة للطي المدعومة.",
+  "Stop Location": "إيقاف الموقع",
+  "Stop Microphone": "إيقاف الميكروفون",
 };

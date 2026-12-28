@@ -257,4 +257,6 @@ export const es: Record<string, string> = {
     "Comprueba si hay Face ID / Touch ID / Windows Hello / lector de huellas mediante WebAuthn — igual que la comprobación biométrica de la pestaña Hardware de la app. No inicia ninguna autenticación.",
   "Device Posture API — reports folded/continuous state on foldable phones. Chrome/Android on supported foldables only.":
     "Device Posture API — indica si un teléfono plegable está plegado o abierto. Solo Chrome para Android en plegables compatibles.",
+  "Stop Location": "Detener ubicación",
+  "Stop Microphone": "Detener micrófono",
 };
