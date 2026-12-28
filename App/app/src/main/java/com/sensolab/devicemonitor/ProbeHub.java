@@ -254,7 +254,15 @@ public final class ProbeHub implements SensorEventListener {
             case PRESSURE:       return SensorReadouts.pressure(ctx, v[0]);
             case HUMIDITY:       return SensorReadouts.humidity(ctx, v[0]);
             case AMBIENT_TEMP:   return SensorReadouts.ambientTemp(ctx, v[0]);
-            case HEART_RATE:     return SensorReadouts.heartRate(ctx, (int) v[0], ev.accuracy);
+            case HEART_RATE: {
+                Readout heart = SensorReadouts.heartRate(ctx, (int) v[0], ev.accuracy);
+                // No skin contact: say what to do, and keep the graph free of placeholders.
+                if (heart == null && active.contains(Probe.HEART_RATE)) {
+                    listener.onReading(Probe.HEART_RATE, new Readout(ctx.getString(R.string.value_placeholder),
+                            null, ctx.getString(R.string.hr_place_finger), null, 0f));
+                }
+                return heart;
+            }
             case HINGE:          return SensorReadouts.hinge(ctx, v[0]);
             case ACCEL_UNCAL:    return SensorReadouts.accelUncalibrated(v);
             case GYRO_UNCAL:     return SensorReadouts.gyroUncalibrated(v);

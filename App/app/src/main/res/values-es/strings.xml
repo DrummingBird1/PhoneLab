@@ -6,9 +6,6 @@
     <string name="app_version_line">v%1$s  •  %2$s</string>
 
     <!-- ════ Pestañas ════ -->
-    <string name="tab_sensors">Sensores</string>
-    <string name="tab_system">Sistema</string>
-    <string name="tab_hardware">Hardware</string>
     <string name="tab_about">Acerca de</string>
     <string name="tab_settings">Ajustes</string>
 
@@ -28,7 +25,6 @@
     <string name="about_no_browser">No se pudo abrir el navegador</string>
 
     <!-- ════ Ajustes ════ -->
-    <string name="settings_title">Ajustes</string>
     <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_section_units">Sistema de unidades</string>
     <string name="settings_section_thermal">Alertas térmicas</string>
@@ -51,9 +47,7 @@
 
     <!-- ════ Sistema ════ -->
     <string name="system_section_temps">Temperaturas de componentes</string>
-    <string name="system_section_temps_short">Temperaturas</string>
     <string name="system_section_specs">Especificaciones</string>
-    <string name="system_section_device">Dispositivo</string>
     <string name="system_section_benchmark">Benchmark de rendimiento</string>
     <string name="system_section_export">Exportar</string>
     <string name="system_btn_run_benchmark">Ejecutar benchmark</string>
@@ -64,13 +58,10 @@
     <string name="system_benchmark_intro">Pulsa Ejecutar benchmark para comenzar.\n4 fases: Enteros · Coma flotante · Memoria · Multinúcleo</string>
 
     <!-- ════ Sensores ════ -->
-    <string name="sensors_section_live_compass">Brújula en vivo</string>
-    <string name="cd_compass">Esfera de brújula en vivo</string>
     <string name="cd_app_icon">Icono de la app Senstrument</string>
 
     <!-- ════ Estado común ════ -->
     <string name="status_not_available">No disponible</string>
-    <string name="status_permission_needed">Se necesita permiso</string>
     <string name="status_na">N/D</string>
     <string name="status_waiting">Esperando…</string>
     <string name="status_gps_disabled">GPS desactivado</string>
@@ -188,13 +179,11 @@
     <string name="hinge_state_flat">Plano</string>
 
     <!-- ════ Grabación CSV ════ -->
-    <string name="sensors_section_recording">Grabación de sensores</string>
     <string name="rec_btn_start">Iniciar grabación</string>
     <string name="rec_btn_stop">Detener · %1$s · %2$d muestras</string>
     <string name="rec_status_idle">Sin grabación</string>
     <string name="rec_status_active">🔴 Grabando · %1$s · %2$d muestras</string>
     <string name="rec_status_saved">✅ Guardado: %1$s\n%2$d muestras</string>
-    <string name="rec_status_failed">❌ La grabación falló: %1$s</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
     <string name="rec_share_subject">Grabación de sensores Senstrument</string>
     <string name="rec_notif_channel_name">Grabación de sensores</string>
@@ -301,7 +290,6 @@
 
     <!-- ════ v1.3: tools, device check, alerts, battery health ════ -->
     <string name="tab_tools">Herramientas</string>
-    <string name="tab_diagnostics">Revisión</string>
     <string name="about_btn_web">Senstrument Web (versión para navegador)</string>
     <string name="settings_dynamic_color">Usar los colores del fondo de pantalla (Material You)</string>
     <string name="settings_app_language">Idioma de la app</string>
@@ -341,12 +329,6 @@
     <string name="temp_state_warm">Templado</string>
     <string name="temp_state_hot">Caliente</string>
     <string name="battery_charging_via">Cargando %1$s</string>
-    <string name="sensors_section_motion">Movimiento</string>
-    <string name="sensors_section_orientation">Orientación</string>
-    <string name="sensors_section_environment">Entorno</string>
-    <string name="sensors_section_activity">Actividad y cuerpo</string>
-    <string name="sensors_section_location">Ubicación</string>
-    <string name="gauge_tilt_title">Inclinación</string>
     <string name="geomag_detail">Sin giroscopio — menor consumo de batería</string>
     <string name="linear_accel_detail">Sin gravedad</string>
     <string name="game_rotation_detail">Sin magnetómetro — rumbo relativo</string>
@@ -363,7 +345,6 @@
     <string name="spec_gpu">GPU</string>
     <string name="spec_cores_unit">núcleos</string>
     <string name="spec_free_pct">%1$s libres · %2$s</string>
-    <string name="spec_free_of">%1$s libres de %2$s</string>
     <string name="hw_cpu_peak">Núcleo más rápido ahora</string>
     <string name="hw_batt_health">Salud</string>
     <string name="hw_batt_power">Potencia</string>
@@ -489,7 +470,6 @@
     <string name="baro_altitude_detail">Estimada por la presión del aire</string>
     <string name="measure_search">Buscar</string>
     <string name="measure_tools">Herramientas</string>
-    <string name="measure_record">Grabar</string>
     <string name="card_move_up">Mover antes</string>
     <string name="card_move_down">Mover después</string>
     <string name="card_hide">Ocultar</string>

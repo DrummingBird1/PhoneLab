@@ -7,11 +7,7 @@
     <string name="value_placeholder" translatable="false">—</string>
 
     <!-- ════ Tabs ════ -->
-    <string name="tab_sensors">Sensors</string>
-    <string name="tab_system">System</string>
-    <string name="tab_hardware">Hardware</string>
     <string name="tab_tools">Tools</string>
-    <string name="tab_diagnostics">Device check</string>
     <string name="tab_about">About</string>
     <string name="tab_settings">Settings</string>
 
@@ -38,7 +34,6 @@
 
 
     <!-- ════ Settings screen ════ -->
-    <string name="settings_title">Settings</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_units">Unit System</string>
     <string name="settings_section_thermal">Thermal Alerts</string>
@@ -97,9 +92,7 @@
 
     <!-- ════ System screen ════ -->
     <string name="system_section_temps">Component Temperatures</string>
-    <string name="system_section_temps_short">Temperatures</string>
     <string name="system_section_specs">Device Specs</string>
-    <string name="system_section_device">Device</string>
     <string name="system_section_benchmark">Performance Benchmark</string>
     <string name="system_section_export">Export</string>
     <string name="system_btn_run_benchmark">Run Benchmark</string>
@@ -114,15 +107,7 @@
     <string name="battery_charging_via">Charging %1$s</string>
 
     <!-- ════ Sensors screen ════ -->
-    <string name="sensors_section_motion">Motion</string>
-    <string name="sensors_section_orientation">Orientation</string>
-    <string name="sensors_section_environment">Environment</string>
-    <string name="sensors_section_activity">Activity &amp; body</string>
-    <string name="sensors_section_location">Location</string>
-    <string name="sensors_section_live_compass">Live Compass</string>
-    <string name="cd_compass">Live compass dial</string>
     <string name="cd_app_icon">Senstrument app icon</string>
-    <string name="gauge_tilt_title">Tilt</string>
     <string name="geomag_detail">No gyroscope — lower battery use</string>
     <string name="linear_accel_detail">Gravity removed</string>
     <string name="game_rotation_detail">No magnetometer — relative heading</string>
@@ -132,7 +117,6 @@
 
     <!-- ════ Common status ════ -->
     <string name="status_not_available">Not available</string>
-    <string name="status_permission_needed">Permission needed</string>
     <string name="status_tap_to_grant">Permission needed — tap to grant</string>
     <string name="status_na">N/A</string>
     <string name="status_waiting">Waiting…</string>
@@ -251,13 +235,11 @@
     <string name="hinge_state_flat">Flat</string>
 
     <!-- ════ CSV Recording ════ -->
-    <string name="sensors_section_recording">Sensor Recording</string>
     <string name="rec_btn_start">Start Recording</string>
     <string name="rec_btn_stop">Stop · %1$s · %2$d samples</string>
     <string name="rec_status_idle">No recording</string>
     <string name="rec_status_active">🔴 Recording · %1$s · %2$d samples</string>
     <string name="rec_status_saved">✅ Saved: %1$s\n%2$d samples</string>
-    <string name="rec_status_failed">❌ Recording failed: %1$s</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
     <string name="rec_share_subject">Senstrument sensor recording</string>
     <string name="rec_notif_channel_name">Sensor recording</string>
@@ -301,7 +283,6 @@
     <string name="spec_cores">%1$d cores</string>
     <string name="spec_cores_unit">cores</string>
     <string name="spec_free_pct">%1$s free · %2$s</string>
-    <string name="spec_free_of">%1$s free / %2$s</string>
 
     <!-- ════ Charging plug types ════ -->
     <string name="charge_usb">USB</string>
@@ -501,7 +482,6 @@
     <string name="baro_altitude_detail">Estimated from air pressure</string>
     <string name="measure_search">Search</string>
     <string name="measure_tools">Tools</string>
-    <string name="measure_record">Record</string>
     <string name="card_move_up">Move earlier</string>
     <string name="card_move_down">Move later</string>
     <string name="card_hide">Hide</string>

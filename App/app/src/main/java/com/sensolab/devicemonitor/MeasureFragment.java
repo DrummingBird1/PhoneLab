@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.snackbar.Snackbar;
 import com.sensolab.devicemonitor.databinding.FragmentMeasureBinding;
 import com.sensolab.devicemonitor.databinding.ItemGroupBinding;
 import com.sensolab.devicemonitor.databinding.ItemProbeBinding;
@@ -49,7 +50,8 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
     private String query = "";
 
     private final ActivityResultLauncher<String[]> permissions = registerForActivityResult(
-            new ActivityResultContracts.RequestMultiplePermissions(), result -> restart());
+            new ActivityResultContracts.RequestMultiplePermissions(), this::onPermissionResult);
+    @Nullable private String requested;
 
     private SharedPreferences prefs() { return AppPrefs.get(requireContext()); }
 
@@ -198,13 +200,46 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
     private void open(Probe p) {
         String permission = p.permission();
         if (card(p).state == ProbeHub.State.NEEDS_PERMISSION && permission != null) {
-            // Android 12+ may ignore a fine-location request that doesn't also ask for coarse.
-            permissions.launch(android.Manifest.permission.ACCESS_FINE_LOCATION.equals(permission)
-                    ? new String[]{permission, android.Manifest.permission.ACCESS_COARSE_LOCATION}
-                    : new String[]{permission});
+            // Explain first when the system says so (the user already refused once).
+            if (shouldShowRequestPermissionRationale(permission)) {
+                Snackbar.make(binding.getRoot(), rationale(permission), Snackbar.LENGTH_LONG)
+                        .setAction(R.string.perm_rationale_continue, v -> ask(permission))
+                        .show();
+            } else {
+                ask(permission);
+            }
         } else {
             startActivity(ProbeActivity.intent(requireContext(), p));
         }
+    }
+
+    private void ask(String permission) {
+        requested = permission;
+        // Android 12+ may ignore a fine-location request that doesn't also ask for coarse.
+        permissions.launch(android.Manifest.permission.ACCESS_FINE_LOCATION.equals(permission)
+                ? new String[]{permission, android.Manifest.permission.ACCESS_COARSE_LOCATION}
+                : new String[]{permission});
+    }
+
+    /** A refusal the system will not ask about again can only be undone in its settings. */
+    private void onPermissionResult(Map<String, Boolean> result) {
+        restart();
+        if (binding == null || requested == null || Boolean.TRUE.equals(result.get(requested))
+                || shouldShowRequestPermissionRationale(requested)) return;
+        Snackbar.make(binding.getRoot(), R.string.perm_denied_open_settings, Snackbar.LENGTH_LONG)
+                .setAction(R.string.perm_action_settings, v -> startActivity(new android.content.Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", requireContext().getPackageName(), null))))
+                .show();
+    }
+
+    private static int rationale(String permission) {
+        if (android.Manifest.permission.RECORD_AUDIO.equals(permission)) return R.string.perm_rationale_audio;
+        if (android.Manifest.permission.ACCESS_FINE_LOCATION.equals(permission)) return R.string.perm_rationale_location;
+        if (android.Manifest.permission.ACTIVITY_RECOGNITION.equals(permission)) {
+            return R.string.perm_rationale_activity_recognition;
+        }
+        return R.string.perm_rationale_body_sensors;
     }
 
     private static final class Holder extends RecyclerView.ViewHolder {

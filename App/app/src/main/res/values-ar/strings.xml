@@ -6,9 +6,6 @@
     <string name="app_version_line">v%1$s  •  %2$s</string>
 
     <!-- ════ علامات التبويب ════ -->
-    <string name="tab_sensors">المستشعرات</string>
-    <string name="tab_system">النظام</string>
-    <string name="tab_hardware">العتاد</string>
     <string name="tab_about">حول</string>
     <string name="tab_settings">الإعدادات</string>
 
@@ -28,7 +25,6 @@
     <string name="about_no_browser">تعذر فتح المتصفح</string>
 
     <!-- ════ شاشة الإعدادات ════ -->
-    <string name="settings_title">الإعدادات</string>
     <string name="settings_section_appearance">المظهر</string>
     <string name="settings_section_units">نظام الوحدات</string>
     <string name="settings_section_thermal">التنبيهات الحرارية</string>
@@ -51,9 +47,7 @@
 
     <!-- ════ شاشة النظام ════ -->
     <string name="system_section_temps">درجات حرارة المكونات</string>
-    <string name="system_section_temps_short">درجات الحرارة</string>
     <string name="system_section_specs">مواصفات الجهاز</string>
-    <string name="system_section_device">الجهاز</string>
     <string name="system_section_benchmark">اختبار الأداء</string>
     <string name="system_section_export">التصدير</string>
     <string name="system_btn_run_benchmark">تشغيل الاختبار</string>
@@ -64,13 +58,10 @@
     <string name="system_benchmark_intro">اضغط «تشغيل الاختبار» للبدء.\n4 مراحل: أعداد صحيحة · فاصلة عائمة · ذاكرة · متعدد النوى</string>
 
     <!-- ════ شاشة المستشعرات ════ -->
-    <string name="sensors_section_live_compass">البوصلة المباشرة</string>
-    <string name="cd_compass">قرص البوصلة المباشرة</string>
     <string name="cd_app_icon">رمز تطبيق Senstrument</string>
 
     <!-- ════ الحالة العامة ════ -->
     <string name="status_not_available">غير متوفر</string>
-    <string name="status_permission_needed">يلزم إذن</string>
     <string name="status_na">—</string>
     <string name="status_waiting">في الانتظار…</string>
     <string name="status_gps_disabled">GPS معطل</string>
@@ -188,13 +179,11 @@
     <string name="hinge_state_flat">مسطح</string>
 
     <!-- ════ تسجيل CSV ════ -->
-    <string name="sensors_section_recording">تسجيل المستشعرات</string>
     <string name="rec_btn_start">بدء التسجيل</string>
     <string name="rec_btn_stop">إيقاف · %1$s · %2$d عينة</string>
     <string name="rec_status_idle">لا يوجد تسجيل</string>
     <string name="rec_status_active">🔴 يسجل · %1$s · %2$d عينة</string>
     <string name="rec_status_saved">✅ تم الحفظ: %1$s\n%2$d عينة</string>
-    <string name="rec_status_failed">❌ فشل التسجيل: %1$s</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
     <string name="rec_share_subject">تسجيل مستشعرات من Senstrument</string>
     <string name="rec_notif_channel_name">تسجيل المستشعرات</string>
@@ -301,7 +290,6 @@
 
     <!-- ════ v1.3: tools, device check, alerts, battery health ════ -->
     <string name="tab_tools">الأدوات</string>
-    <string name="tab_diagnostics">فحص الجهاز</string>
     <string name="about_btn_web">Senstrument Web (نسخة المتصفح)</string>
     <string name="settings_dynamic_color">استخدام ألوان الخلفية (Material You)</string>
     <string name="settings_app_language">لغة التطبيق</string>
@@ -341,12 +329,6 @@
     <string name="temp_state_warm">دافئ</string>
     <string name="temp_state_hot">ساخن</string>
     <string name="battery_charging_via">يشحن %1$s</string>
-    <string name="sensors_section_motion">الحركة</string>
-    <string name="sensors_section_orientation">الاتجاه</string>
-    <string name="sensors_section_environment">البيئة</string>
-    <string name="sensors_section_activity">النشاط والجسم</string>
-    <string name="sensors_section_location">الموقع</string>
-    <string name="gauge_tilt_title">الميل</string>
     <string name="geomag_detail">بدون جيروسكوب — استهلاك أقل للبطارية</string>
     <string name="linear_accel_detail">بدون جاذبية</string>
     <string name="game_rotation_detail">بدون مغناطيسية — اتجاه نسبي</string>
@@ -363,7 +345,6 @@
     <string name="spec_gpu">GPU</string>
     <string name="spec_cores_unit">نوى</string>
     <string name="spec_free_pct">%1$s متاحة · %2$s</string>
-    <string name="spec_free_of">%1$s متاحة من %2$s</string>
     <string name="hw_cpu_peak">أسرع نواة الآن</string>
     <string name="hw_batt_health">الصحة</string>
     <string name="hw_batt_power">القدرة</string>
@@ -489,7 +470,6 @@
     <string name="baro_altitude_detail">تقدير من ضغط الهواء</string>
     <string name="measure_search">بحث</string>
     <string name="measure_tools">الأدوات</string>
-    <string name="measure_record">تسجيل</string>
     <string name="card_move_up">تحريك للأمام</string>
     <string name="card_move_down">تحريك للخلف</string>
     <string name="card_hide">إخفاء</string>
