@@ -399,6 +399,7 @@
     <string name="diag_btn_share">שיתוף הדוח</string>
     <string name="diag_btn_reset">איפוס</string>
     <string name="diag_reset_confirm">למחוק את כל תוצאות הבדיקות?</string>
+    <string name="diag_start_confirm">התחלת בדיקה חדשה מוחקת את התוצאות הנוכחיות. בדיקות שהסתיימו נשארות בהיסטוריה.</string>
     <string name="diag_section_tests">בדיקות</string>
     <string name="diag_summary">%1$d עברו · %2$d נכשלו · %3$d דולגו · %4$d לא הורצו</string>
     <string name="diag_report_title">בדיקת מכשיר של Senstrument</string>
@@ -517,6 +518,10 @@
     <string name="rec_empty_file">בהקלטה הזו אין נתונים קריאים</string>
     <string name="rec_summary">%1$s · %2$d דגימות · %3$.1f הרץ · %4$d סימונים</string>
     <string name="rec_magnitude">עוצמה</string>
+    <string name="rec_gps_distance">מרחק מנקודת ההתחלה (מ׳)</string>
+    <string name="rec_gps_north">צפונה מההתחלה (מ׳)</string>
+    <string name="rec_gps_east">מזרחה מההתחלה (מ׳)</string>
+    <string name="rec_gps_altitude">גובה (מ׳)</string>
     <string name="rec_spectrum">ספקטרום תדרים</string>
     <string name="rec_spectrum_info">החזק ביותר: %1$.2f הרץ · הגרף מ־0 עד %2$.1f הרץ</string>
     <string name="diag_earpiece_title">אפרכסת</string>
@@ -590,7 +595,7 @@
     <string name="stress_temperature">טמפרטורה (°C)</string>
     <string name="details_title">כל פרטי המכשיר</string>
     <string name="details_share">שתף את הפרטים</string>
-    <string name="bench_storage">אחסון: כתיבה %1$d MB/s · קריאה %2$d MB/s</string>
+    <string name="bench_storage">אחסון: כתיבה %1$d MB/s</string>
     <string name="widget_battery_label">סוללה</string>
     <string name="about_btn_crash">שתף את דוח הקריסה האחרון</string>
     <string name="welcome_title">ברוכים הבאים ל־Senstrument</string>

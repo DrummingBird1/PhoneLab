@@ -5,6 +5,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import java.util.concurrent.ExecutorService;
+import android.util.Log;
+import android.os.Looper;
+import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -129,6 +133,7 @@ public class DiagnosticsFragment extends Fragment {
         if (sequenceIndex < 0) return;
         if (result.getResultCode() != android.app.Activity.RESULT_OK) {
             sequenceIndex = -1; // user backed out of the run entirely
+            DiagnosticsStore.archive(requireContext()); // keep what was tested
             return;
         }
         sequenceIndex++;
@@ -152,15 +157,33 @@ public class DiagnosticsFragment extends Fragment {
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.diag_btn_start_all)
-                .setItems(names, (d, which) -> {
-                    // A new run starts clean, so the report never mixes two runs or two phones.
-                    DiagnosticsStore.clear(requireContext());
-                    render();
-                    track = DiagTrack.values()[which];
-                    sequenceIndex = 0;
-                    launchNext();
-                })
+                .setItems(names, (d, which) -> confirmAndRun(DiagTrack.values()[which]))
                 .show();
+    }
+
+    /** A run starts from a clean sheet, so ask before erasing results that are there. */
+    private void confirmAndRun(DiagTrack chosen) {
+        boolean any = false;
+        for (DiagTest t : DiagTest.values()) {
+            any |= DiagnosticsStore.result(requireContext(), t) != DiagnosticsStore.Result.NOT_RUN;
+        }
+        if (!any) {
+            run(chosen);
+            return;
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setMessage(R.string.diag_start_confirm)
+                .setPositiveButton(android.R.string.ok, (d, w) -> run(chosen))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void run(DiagTrack chosen) {
+        DiagnosticsStore.clear(requireContext());
+        render();
+        track = chosen;
+        sequenceIndex = 0;
+        launchNext();
     }
 
     private void chooseReport() {
@@ -177,18 +200,35 @@ public class DiagnosticsFragment extends Fragment {
 
     private void shareFile(boolean pdf) {
         Context ctx = requireContext();
-        try {
-            File file = pdf ? ReportRenderer.pdf(ctx) : ReportRenderer.png(ctx);
-            Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
-            Intent send = new Intent(Intent.ACTION_SEND)
-                    .setType(pdf ? "application/pdf" : "image/png")
-                    .putExtra(Intent.EXTRA_STREAM, uri)
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            send.setClipData(ClipData.newRawUri("", uri));
-            startActivity(Intent.createChooser(send, getString(R.string.diag_btn_share)));
-        } catch (IOException e) {
+        ExecutorService io = NamedThreads.singleThread("Report");
+        io.execute(() -> {
+            File made = null;
+            try {
+                made = pdf ? ReportRenderer.pdf(ctx) : ReportRenderer.png(ctx);
+            } catch (IOException e) {
+                Log.w("Senstrument", "report", e);
+            }
+            File file = made;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (isResumed()) send(file, pdf);
+            });
+        });
+        io.shutdown();
+    }
+
+    private void send(@Nullable File file, boolean pdf) {
+        Context ctx = requireContext();
+        if (file == null) {
             Toast.makeText(ctx, R.string.diag_report_failed, Toast.LENGTH_LONG).show();
+            return;
         }
+        Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
+        Intent send = new Intent(Intent.ACTION_SEND)
+                .setType(pdf ? "application/pdf" : "image/png")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(ClipData.newRawUri("", uri));
+        startActivity(Intent.createChooser(send, getString(R.string.diag_btn_share)));
     }
 
     private void showHistory() {

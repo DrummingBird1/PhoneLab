@@ -25,7 +25,7 @@ public class AppPrefs {
     public static final String KEY_STEP_CNT_BASE  = "step_cnt_base";
 
     // Y2: benchmark history — newline-separated "epochMs|score|rating" rows, max 5
-    public static final String KEY_BENCH_HISTORY  = "bench_history";
+    public static final String KEY_BENCH_HISTORY  = "bench_history_v2"; // v1 scores were on a broken scale
     public static final int    BENCH_HISTORY_MAX  = 5;
     // Y5: thermal alerts enabled toggle
     public static final String KEY_THERMAL_ALERTS = "thermal_alerts_enabled";

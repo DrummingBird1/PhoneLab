@@ -6,7 +6,6 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import java.util.Calendar;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 
@@ -24,6 +23,7 @@ public class SystemViewModel extends AndroidViewModel {
     private static final int  BENCH_FLOAT_ITERATIONS = 6_000_000;
     private static final int  BENCH_MEM_BYTES        = 16 * 1024 * 1024;
     private static final long BENCH_CORE_ITERATIONS  = 25_000_000L;
+    private static final int  BENCH_MEM_PASSES       = 4;
 
     /** Snapshot of the benchmark for the UI. */
     public static final class BenchState {
@@ -67,78 +67,91 @@ public class SystemViewModel extends AndroidViewModel {
         executor.execute(this::runBenchmark);
     }
 
+    /** Every phase writes its result here and it is read back, so R8 and ART must do the work. */
+    private volatile long sink;
+
     private void runBenchmark() {
         long t = now();
-        // D3: the accumulators must be "used" or the JIT deletes the loops and the
-        // benchmark measures nothing — they're logged below in debug builds (N8).
         long s = 0;
         for (long i = 0; i < BENCH_INT_ITERATIONS; i++) {
             s ^= i * 2654435761L;
             if ((i & 0xFFFFFFL) == 0 && benchCancelled) { postCancelled(); return; }
         }
+        sink = s;
         long intT = now() - t;
-
         bench.postValue(new BenchState(true, str(R.string.bench_phase2), false));
+
         t = now();
         double d = 0;
         for (int i = 1; i < BENCH_FLOAT_ITERATIONS; i++) {
             d += Math.sqrt(i) * Math.sin(i * 0.001);
             if ((i & 0x7FFFF) == 0 && benchCancelled) { postCancelled(); return; }
         }
+        sink += Double.doubleToLongBits(d);
         long floatT = now() - t;
-
         if (benchCancelled) { postCancelled(); return; }
         bench.postValue(new BenchState(true, str(R.string.bench_phase3), false));
+
         t = now();
         byte[] buf = new byte[BENCH_MEM_BYTES];
-        for (int i = 0; i < buf.length; i++) buf[i] = (byte) i;
         long chk = 0;
-        for (byte b : buf) chk += b;
+        for (int pass = 0; pass < BENCH_MEM_PASSES; pass++) {
+            for (int i = 0; i < buf.length; i++) buf[i] = (byte) (i + pass);
+            for (byte b : buf) chk += b;
+            if (benchCancelled) { postCancelled(); return; }
+        }
+        sink += chk;
         long memT = now() - t;
-        if (BuildConfig.DEBUG) Log.v(TAG, "bench accumulators: s=" + s + " d=" + d + " chk=" + chk);
-
-        if (benchCancelled) { postCancelled(); return; }
         bench.postValue(new BenchState(true, str(R.string.bench_phase4), false));
+
         int cores = Runtime.getRuntime().availableProcessors();
         Thread[] threads = new Thread[cores];
+        double[] sums = new double[cores];
         t = now();
         for (int c = 0; c < cores; c++) {
+            final int core = c;
             threads[c] = new Thread(() -> {
                 double x = 0;
-                for (long i = 0; i < BENCH_CORE_ITERATIONS; i++) x += Math.sqrt(i);
-                if (x < 0) Log.v(TAG, "unreachable"); // keeps x live for the JIT
+                for (long i = 0; i < BENCH_CORE_ITERATIONS; i++) {
+                    x += Math.sqrt(i);
+                    if ((i & 0x3FFFFFL) == 0 && benchCancelled) return;
+                }
+                sums[core] = x;
             });
             threads[c].start();
         }
         for (Thread th : threads) {
             try { th.join(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         }
+        for (double x : sums) sink += Double.doubleToLongBits(x);
         long multiT = now() - t;
         if (benchCancelled) { postCancelled(); return; }
+        if (sink == 0) Log.w(TAG, "benchmark accumulator is zero"); // the read that keeps sink alive
 
-        long score = (long) ((double) BENCH_INT_ITERATIONS / Math.max(intT, 1) * 10
-                + (double) BENCH_FLOAT_ITERATIONS / Math.max(floatT, 1) * 32
-                + (double) BENCH_MEM_BYTES / 1024.0 / Math.max(memT, 1) * 8
-                + (double) BENCH_CORE_ITERATIONS * cores / Math.max(multiT, 1) * 12);
-        // X7: thresholds calibrated for 2026; +20%/year so a newer device still rates fairly.
-        int year = Calendar.getInstance().get(Calendar.YEAR);
-        double yearMul = Math.pow(1.20, Math.max(0, year - 2026));
-        int ratingRes = score > 200000 * yearMul ? R.string.bench_rating_flagship :
-                        score > 130000 * yearMul ? R.string.bench_rating_highend  :
-                        score >  75000 * yearMul ? R.string.bench_rating_midrange :
-                        score >  35000 * yearMul ? R.string.bench_rating_budget   :
-                                                   R.string.bench_rating_entry;
-        String rating = str(ratingRes);
-        // X6: Locale.US keeps digits ASCII even in Arabic
+        long score = BenchScore.score(intT, floatT, memT, multiT, cores);
+        String rating = str(ratingLabel(BenchScore.tier(score)));
+
         String res = String.format(Locale.US,
                 str(R.string.bench_complete_format).replace("\\n", "\n"),
                 score, rating, intT, floatT, memT, multiT, cores);
+
         res += "\n" + storageSpeed();
+
         AppPrefs.appendBenchHistory(getApplication(), score, rating); // Y2
         bench.postValue(new BenchState(false, res, true));
     }
 
-    /** Writes and reads 64 MB in the app's cache. Reading may be served from RAM. */
+    private static int ratingLabel(BenchScore.Tier tier) {
+        switch (tier) {
+            case FLAGSHIP:  return R.string.bench_rating_flagship;
+            case HIGH_END:  return R.string.bench_rating_highend;
+            case MID_RANGE: return R.string.bench_rating_midrange;
+            case BUDGET:    return R.string.bench_rating_budget;
+            default:        return R.string.bench_rating_entry;
+        }
+    }
+
+    /** Write speed only: a read right after writing would be served from RAM, not storage. */
     private String storageSpeed() {
         java.io.File file = new java.io.File(getApplication().getCacheDir(), "bench.tmp");
         byte[] block = new byte[1024 * 1024];
@@ -151,13 +164,7 @@ public class SystemViewModel extends AndroidViewModel {
                 out.getFD().sync();
             }
             long writeMs = Math.max(1, now() - t);
-            t = now();
-            try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
-                while (in.read(block) > 0) { /* drain */ }
-            }
-            long readMs = Math.max(1, now() - t);
-            return getApplication().getString(R.string.bench_storage,
-                    blocks * 1000 / writeMs, blocks * 1000 / readMs);
+            return getApplication().getString(R.string.bench_storage, blocks * 1000 / writeMs);
         } catch (java.io.IOException e) {
             return "";
         } finally {
@@ -193,5 +200,5 @@ public class SystemViewModel extends AndroidViewModel {
     }
 
     private String str(int res) { return getApplication().getString(res); }
-    private static long now() { return System.currentTimeMillis(); }
+    private static long now() { return System.nanoTime() / 1_000_000L; }
 }

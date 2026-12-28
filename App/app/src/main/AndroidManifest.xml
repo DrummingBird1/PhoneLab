@@ -58,8 +58,11 @@
 
         <!-- Diagnostics: one guided hardware test per launch (touch grid, colors, speaker…).
              Full-panel tests hide the system bars in code. -->
-        <activity android:name=".BatteryLabActivity" android:exported="false" />
-        <activity android:name=".StressActivity" android:exported="false" />
+        <!-- Both measure over time: handle rotation themselves so it does not restart them. -->
+        <activity android:name=".BatteryLabActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <activity android:name=".StressActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity android:name=".DeviceDetailsActivity" android:exported="false" />
         <receiver android:name=".BatteryWidgetProvider" android:exported="false"
             android:label="@string/widget_battery_label">

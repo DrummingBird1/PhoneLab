@@ -45,13 +45,12 @@ public class HardwareFragment extends Fragment {
     private ExecutorService io;
 
     /** Z4: capabilities are static — cached across view recreations. */
-    private static String cachedCaps;
 
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle s) {
         binding = FragmentHardwareBinding.inflate(inflater, container, false);
-        if (cachedCaps == null) cachedCaps = renderCapabilities(requireContext());
-        binding.cardCaps.setReading(capsSummary(requireContext()), null, cachedCaps);
+        binding.cardCaps.setReading(capsSummary(requireContext()), null,
+                renderCapabilities(requireContext()));
         showDisplay(requireContext());
         showBatteryHistory();
         binding.btnBatteryLab.setOnClickListener(v -> startActivity(

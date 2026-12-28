@@ -397,6 +397,7 @@
     <string name="diag_btn_share">Compartir informe</string>
     <string name="diag_btn_reset">Restablecer</string>
     <string name="diag_reset_confirm">¿Borrar todos los resultados?</string>
+    <string name="diag_start_confirm">Al iniciar una revisión se borran los resultados actuales. Las revisiones terminadas siguen en el Historial.</string>
     <string name="diag_section_tests">Pruebas</string>
     <string name="diag_summary">%1$d aprobadas · %2$d fallidas · %3$d omitidas · %4$d sin ejecutar</string>
     <string name="diag_report_title">Revisión de dispositivo de Senstrument</string>
@@ -515,6 +516,10 @@
     <string name="rec_empty_file">Esta grabación no tiene datos legibles</string>
     <string name="rec_summary">%1$s · %2$d muestras · %3$.1f Hz · %4$d marcas</string>
     <string name="rec_magnitude">Magnitud</string>
+    <string name="rec_gps_distance">Distancia desde el inicio (m)</string>
+    <string name="rec_gps_north">Al norte del inicio (m)</string>
+    <string name="rec_gps_east">Al este del inicio (m)</string>
+    <string name="rec_gps_altitude">Altitud (m)</string>
     <string name="rec_spectrum">Espectro de frecuencias</string>
     <string name="rec_spectrum_info">Más fuerte: %1$.2f Hz · el gráfico va de 0 a %2$.1f Hz</string>
     <string name="diag_earpiece_title">Auricular</string>
@@ -588,7 +593,7 @@
     <string name="stress_temperature">Temperatura (°C)</string>
     <string name="details_title">Todos los detalles del dispositivo</string>
     <string name="details_share">Compartir detalles</string>
-    <string name="bench_storage">Almacenamiento: escritura %1$d MB/s · lectura %2$d MB/s</string>
+    <string name="bench_storage">Almacenamiento: escritura %1$d MB/s</string>
     <string name="widget_battery_label">Batería</string>
     <string name="about_btn_crash">Compartir el último informe de fallo</string>
     <string name="welcome_title">Te damos la bienvenida a Senstrument</string>

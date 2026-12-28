@@ -104,10 +104,11 @@ public class GraphView extends View {
         if (min > max) { min = 0; max = 1; }
         if (max - min < 0.001f) { max += 0.5f; min -= 0.5f; }
 
+        int decimals = GraphMath.labelDecimals(max - min);
         for (int i = 0; i <= 4; i++) {
             float y = top + (bottom - top) * i / 4f;
             canvas.drawLine(left, y, right, y, grid);
-            canvas.drawText(format(max - (max - min) * i / 4f), dp(2), y + text.getTextSize() / 3f, text);
+            canvas.drawText(String.format(Locale.US, "%." + decimals + "f", max - (max - min) * i / 4f), dp(2), y + text.getTextSize() / 3f, text);
         }
         canvas.save();
         canvas.clipRect(left, 0, right, getHeight());
@@ -123,12 +124,13 @@ public class GraphView extends View {
         float start = left - (width - (right - left)) * offset;
         float step = width / (v.length - 1);
         // Draw at most about two points per pixel; long recordings would otherwise stall.
-        int stride = Math.max(1, (int) (v.length / (width * 2)));
+        int[] shown = GraphMath.thin(v, (int) (width * 2));
         path.reset();
-        for (int i = 0; i < v.length; i += stride) {
+        for (int k = 0; k < shown.length; k++) {
+            int i = shown[k];
             float x = start + i * step;
             float y = top + (1f - (v[i] - min) / (max - min)) * (bottom - top);
-            if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+            if (k == 0) path.moveTo(x, y); else path.lineTo(x, y);
         }
         canvas.drawPath(path, paint);
     }

@@ -380,6 +380,7 @@
     <string name="diag_btn_share">Share report</string>
     <string name="diag_btn_reset">Reset</string>
     <string name="diag_reset_confirm">Clear all test results?</string>
+    <string name="diag_start_confirm">Starting a run clears the current results. Finished runs stay in History.</string>
     <string name="diag_section_tests">Tests</string>
     <string name="diag_summary">%1$d passed · %2$d failed · %3$d skipped · %4$d not run</string>
     <string name="diag_report_title">Senstrument device check</string>
@@ -527,6 +528,10 @@
     <string name="rec_empty_file">This recording has no readable data</string>
     <string name="rec_summary">%1$s · %2$d samples · %3$.1f Hz · %4$d markers</string>
     <string name="rec_magnitude">Magnitude</string>
+    <string name="rec_gps_distance">Distance from start (m)</string>
+    <string name="rec_gps_north">North of start (m)</string>
+    <string name="rec_gps_east">East of start (m)</string>
+    <string name="rec_gps_altitude">Altitude (m)</string>
     <string name="rec_spectrum">Frequency spectrum</string>
     <string name="rec_spectrum_info">Strongest: %1$.2f Hz · graph spans 0 to %2$.1f Hz</string>
     <string name="diag_earpiece_title">Earpiece</string>
@@ -600,7 +605,7 @@
     <string name="stress_temperature">Temperature (°C)</string>
     <string name="details_title">All device details</string>
     <string name="details_share">Share details</string>
-    <string name="bench_storage">Storage: write %1$d MB/s · read %2$d MB/s</string>
+    <string name="bench_storage">Storage: write %1$d MB/s</string>
     <string name="widget_battery_label">Battery</string>
     <string name="about_btn_crash">Share last crash report</string>
     <string name="welcome_title">Welcome to Senstrument</string>

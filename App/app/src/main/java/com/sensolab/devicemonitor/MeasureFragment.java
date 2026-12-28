@@ -3,11 +3,15 @@ package com.sensolab.devicemonitor;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -47,6 +51,12 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
     /** Rows of the grid: a {@link Probe.Group} header or a {@link Probe}. */
     private final List<Object> rows = new ArrayList<>();
     private final Adapter adapter = new Adapter();
+    /** Readings arrive per sensor many times a second; the screen redraws them together. */
+    private static final long REDRAW_MS = 250L;
+    private final Set<Probe> changed = EnumSet.noneOf(Probe.class);
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable redraw = this::redrawChanged;
+    private boolean redrawPending;
     private String query = "";
 
     private final ActivityResultLauncher<String[]> permissions = registerForActivityResult(
@@ -102,6 +112,9 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
     @Override public void onPause() {
         super.onPause();
         hub.stop();
+        handler.removeCallbacks(redraw);
+        redrawPending = false;
+        changed.clear();
     }
 
     private Set<String> hidden() {
@@ -158,8 +171,24 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
     }
 
     private void refresh(Probe p) {
-        int i = rows.indexOf(p);
-        if (i >= 0 && binding != null) adapter.notifyItemChanged(i, Boolean.TRUE);
+        changed.add(p);
+        if (redrawPending) return;
+        redrawPending = true;
+        handler.postDelayed(redraw, REDRAW_MS);
+    }
+
+    private void redrawChanged() {
+        redrawPending = false;
+        if (binding == null) return;
+        for (Probe p : changed) {
+            int i = rows.indexOf(p);
+            if (i < 0) continue;
+            RecyclerView.ViewHolder h = binding.grid.findViewHolderForAdapterPosition(i);
+            // A card that is scrolled away is bound with current values when it comes back.
+            if (h != null) adapter.showReading(((Holder) h).probe, p);
+            else adapter.notifyItemChanged(i);
+        }
+        changed.clear();
     }
 
     @Override public void onState(@NonNull Probe p, @NonNull ProbeHub.State state) {
@@ -262,6 +291,24 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
                     : new Holder(ItemGroupBinding.inflate(inf, parent, false));
         }
 
+        private void showReading(ItemProbeBinding b, Probe p) {
+            Card c = card(p);
+            if (c.reading == null) {
+                setIfChanged(b.value, getString(R.string.value_placeholder));
+                setIfChanged(b.unit, "");
+                setIfChanged(b.detail, getString(ProbeText.of(c.state)));
+            } else {
+                setIfChanged(b.value, c.reading.value);
+                setIfChanged(b.unit, c.reading.unit == null ? "" : c.reading.unit);
+                setIfChanged(b.detail, ProbeText.detail(c.reading));
+            }
+            b.spark.setValues(ProbeHub.history(p).values());
+        }
+
+        private void setIfChanged(TextView view, CharSequence text) {
+            if (!TextUtils.equals(view.getText(), text)) view.setText(text);
+        }
+
         @Override public void onBindViewHolder(@NonNull Holder h, int position) {
             Object row = rows.get(position);
             if (row instanceof Probe.Group) {
@@ -269,20 +316,10 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
                 return;
             }
             Probe p = (Probe) row;
-            Card c = card(p);
             ItemProbeBinding b = h.probe;
             b.icon.setImageResource(p.icon);
             b.title.setText(p.title);
-            if (c.reading == null) {
-                b.value.setText(R.string.value_placeholder);
-                b.unit.setText("");
-                b.detail.setText(ProbeText.of(c.state));
-            } else {
-                b.value.setText(c.reading.value);
-                b.unit.setText(c.reading.unit == null ? "" : c.reading.unit);
-                b.detail.setText(ProbeText.detail(c.reading));
-            }
-            b.spark.setValues(ProbeHub.history(p).values());
+            showReading(b, p);
             b.getRoot().setOnClickListener(v -> open(p));
             b.getRoot().setOnLongClickListener(v -> {
                 showMenu(v, p);

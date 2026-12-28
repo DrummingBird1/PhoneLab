@@ -19,6 +19,7 @@ public class BatteryLabActivity extends AppCompatActivity {
     private long startMs, lastMs;
     private int startLevel = -1;
     private double milliampHours;
+    private int counterAtPauseMah = -1;
 
     @Override protected void onCreate(@Nullable Bundle s) {
         super.onCreate(s);
@@ -32,14 +33,20 @@ public class BatteryLabActivity extends AppCompatActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        startMs = lastMs = SystemClock.elapsedRealtime();
-        startLevel = -1;
-        milliampHours = 0;
+        lastMs = SystemClock.elapsedRealtime();
+        if (startLevel < 0) {
+            startMs = lastMs;
+        } else {
+            // What flowed while the screen was away, as far as the fuel gauge tells.
+            int counter = BatteryInfo.read(this).chargeCounterMah;
+            if (counter > 0 && counterAtPauseMah > 0) milliampHours += Math.abs(counter - counterAtPauseMah);
+        }
         poller.start();
     }
 
     @Override protected void onPause() {
         poller.stop();
+        counterAtPauseMah = BatteryInfo.read(this).chargeCounterMah;
         super.onPause();
     }
 

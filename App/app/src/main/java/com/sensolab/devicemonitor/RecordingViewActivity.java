@@ -26,7 +26,8 @@ public class RecordingViewActivity extends AppCompatActivity {
     private static final String EXTRA_OTHER = "other";
     private static final String STATE_TRACK = "track";
     private static final String STATE_COLUMN = "column";
-    private static final int MAX_ROWS = 200_000;
+    /** Points kept per sensor; longer recordings are thinned, never cut. */
+    private static final int MAX_POINTS = 50_000;
     private static final int FFT_SIZE = 1024;
 
     private ActivityRecordingBinding binding;
@@ -85,7 +86,7 @@ public class RecordingViewActivity extends AppCompatActivity {
         if (name == null || !name.equals(new File(name).getName())) return null;
         File file = new File(Recordings.dir(this), name);
         try (Reader r = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
-            return RecordingData.read(r, MAX_ROWS);
+            return RecordingData.read(r, MAX_POINTS);
         } catch (IOException e) {
             return null;
         }
@@ -114,11 +115,12 @@ public class RecordingViewActivity extends AppCompatActivity {
         binding.summary.setText(getString(R.string.rec_summary, Formatters.duration(data.durationSeconds()),
                 t.size(), t.sampleRateHz(), data.markers()));
         binding.btnTrack.setText(t.name);
-        binding.btnColumn.setText(columnName(column));
+        binding.btnColumn.setText(columnName(t, column));
         float[] values = t.column(column);
         RecordingData.Track match = other == null ? null : other.track(t.name);
         binding.graph.setData(values, match == null ? null : match.column(column));
-        renderSpectrum(values, t.sampleRateHz());
+        // A spectrum of positions means nothing.
+        renderSpectrum(t.isGps() ? new float[0] : t.headColumn(column), t.sampleRateHz());
     }
 
     private void renderSpectrum(float[] values, float rate) {
@@ -134,7 +136,12 @@ public class RecordingViewActivity extends AppCompatActivity {
                 Fft.peakBin(magnitude) * rate / FFT_SIZE, rate / 2f));
     }
 
-    private String columnName(int c) {
+    private String columnName(RecordingData.Track t, int c) {
+        if (t.isGps()) {
+            int[] names = {R.string.rec_gps_distance, R.string.rec_gps_north,
+                    R.string.rec_gps_east, R.string.rec_gps_altitude};
+            if (c + 1 < names.length) return getString(names[c + 1]);
+        }
         return c < 0 ? getString(R.string.rec_magnitude) : String.format(Locale.US, "v%d", c + 1);
     }
 
@@ -152,9 +159,10 @@ public class RecordingViewActivity extends AppCompatActivity {
 
     private void chooseColumn() {
         if (data == null || data.tracks().isEmpty()) return;
-        int n = data.tracks().get(track).columns();
+        RecordingData.Track t = data.tracks().get(track);
+        int n = t.columns();
         CharSequence[] names = new CharSequence[n + 1];
-        for (int i = 0; i <= n; i++) names[i] = columnName(i - 1);
+        for (int i = 0; i <= n; i++) names[i] = columnName(t, i - 1);
         new MaterialAlertDialogBuilder(this).setItems(names, (d, which) -> {
             column = which - 1;
             render();

@@ -397,6 +397,7 @@
     <string name="diag_btn_share">مشاركة التقرير</string>
     <string name="diag_btn_reset">إعادة الضبط</string>
     <string name="diag_reset_confirm">مسح كل نتائج الاختبارات؟</string>
+    <string name="diag_start_confirm">بدء فحص جديد يمسح النتائج الحالية. تبقى الفحوصات المنتهية في السجل.</string>
     <string name="diag_section_tests">الاختبارات</string>
     <string name="diag_summary">%1$d نجح · %2$d فشل · %3$d تم تخطيه · %4$d لم يُشغَّل</string>
     <string name="diag_report_title">فحص الجهاز من Senstrument</string>
@@ -515,6 +516,10 @@
     <string name="rec_empty_file">لا يحتوي هذا التسجيل على بيانات قابلة للقراءة</string>
     <string name="rec_summary">%1$s · %2$d عينة · %3$.1f هرتز · %4$d علامات</string>
     <string name="rec_magnitude">المقدار</string>
+    <string name="rec_gps_distance">المسافة من نقطة البداية (م)</string>
+    <string name="rec_gps_north">شمال نقطة البداية (م)</string>
+    <string name="rec_gps_east">شرق نقطة البداية (م)</string>
+    <string name="rec_gps_altitude">الارتفاع (م)</string>
     <string name="rec_spectrum">طيف الترددات</string>
     <string name="rec_spectrum_info">الأقوى: %1$.2f هرتز · يمتد الرسم من 0 إلى %2$.1f هرتز</string>
     <string name="diag_earpiece_title">سماعة الأذن</string>
@@ -588,7 +593,7 @@
     <string name="stress_temperature">الحرارة (°م)</string>
     <string name="details_title">كل تفاصيل الجهاز</string>
     <string name="details_share">مشاركة التفاصيل</string>
-    <string name="bench_storage">التخزين: كتابة %1$d م.ب/ث · قراءة %2$d م.ب/ث</string>
+    <string name="bench_storage">التخزين: كتابة %1$d م.ب/ث</string>
     <string name="widget_battery_label">البطارية</string>
     <string name="about_btn_crash">مشاركة آخر تقرير تعطل</string>
     <string name="welcome_title">مرحبًا بك في Senstrument</string>

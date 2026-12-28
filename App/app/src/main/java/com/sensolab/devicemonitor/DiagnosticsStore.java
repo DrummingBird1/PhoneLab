@@ -67,7 +67,8 @@ public final class DiagnosticsStore {
             Result r = result(ctx, t);
             if (r != Result.NOT_RUN) results.put(t.name(), r.name());
         }
-        if (results.isEmpty()) return;
+        // A run where everything was skipped has no score worth keeping.
+        if (!results.containsValue(Result.PASS.name()) && !results.containsValue(Result.FAIL.name())) return;
         prefs(ctx).edit().putString(KEY_HISTORY, DiagHistory.prepend(
                 prefs(ctx).getString(KEY_HISTORY, ""), System.currentTimeMillis(), results)).apply();
     }

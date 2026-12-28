@@ -223,17 +223,29 @@ public class SystemFragment extends Fragment {
                 if (!isAdded() || binding == null) return;
                 Context ctx = requireContext();
                 setTemp(binding.cardCpuTemp,     cpu,   ctx);
-                setTemp(binding.cardGpuTemp,     gpu,   ctx);
-                setTemp(binding.cardSkinTemp,    skin,  ctx);
-                setTemp(binding.cardModemTemp,   modem, ctx);
-                setTemp(binding.cardWifiTemp,    wifi,  ctx);
-                setTemp(binding.cardChargerTemp, chgr,  ctx);
-                setTemp(binding.cardNpuTemp,     npu,   ctx);
+                setOrRemove(binding.cardGpuTemp,     gpu,   ctx);
+                setOrRemove(binding.cardSkinTemp,    skin,  ctx);
+                setOrRemove(binding.cardModemTemp,   modem, ctx);
+                setOrRemove(binding.cardWifiTemp,    wifi,  ctx);
+                setOrRemove(binding.cardChargerTemp, chgr,  ctx);
+                setOrRemove(binding.cardNpuTemp,     npu,   ctx);
                 ThermalAlerts.checkAndNotify(ctx, cpu);
                 vm.pushCpuTemp(cpu);
                 binding.sparkCpuTemp.setValues(vm.cpuHistory());
             });
         });
+    }
+
+    /** A zone this phone doesn't expose gets no card, rather than one that says N/A for good. */
+    private void setOrRemove(SensorCardView card, float celsius, Context ctx) {
+        ViewGroup grid = (ViewGroup) card.getParent();
+        if (grid == null) return;
+        if (celsius <= 0 && card.getTag() == null) {
+            grid.removeView(card);
+            return;
+        }
+        if (celsius > 0) card.setTag(Boolean.TRUE); // seen once: a later failed read shows N/A
+        setTemp(card, celsius, ctx);
     }
 
     private void setTemp(SensorCardView card, float celsius, Context ctx) {

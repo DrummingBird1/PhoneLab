@@ -207,7 +207,7 @@ public final class SensorReadouts {
     public static Readout speed(Context c, Location loc) {
         String accuracy = loc.hasAccuracy() ? f("%s · ±%.0f m", loc.getProvider(), loc.getAccuracy()) : loc.getProvider();
         if (!loc.hasSpeed()) {
-            return new Readout("--", AppPrefs.speedUnit(c), accuracy, null, 0f);
+            return new Readout("--", AppPrefs.speedUnit(c), accuracy, null, Float.NaN);
         }
         return new Readout(f("%.1f", AppPrefs.speed(loc.getSpeed(), c)), AppPrefs.speedUnit(c),
                 accuracy, null, loc.getSpeed() * 3.6f);
