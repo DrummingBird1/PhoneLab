@@ -31,6 +31,7 @@
 
             <TextView
                 android:id="@+id/diag_title"
+                android:textAlignment="viewStart"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.Material3.TitleSmall" />

@@ -16,7 +16,11 @@ final class ProbeText {
     }
 
     static String detail(SensorReadouts.Readout r) {
-        if (r.caption == null || r.caption.equals(r.detail)) return r.detail == null ? "" : r.detail;
+        // Skip a caption the card already shows: as the value (proximity) or at the end of
+        // the detail lines (pressure, and light where it is the whole detail).
+        if (r.caption == null || r.caption.equals(r.value) || (r.detail != null && r.detail.endsWith(r.caption))) {
+            return r.detail == null ? "" : r.detail;
+        }
         if (r.detail == null) return r.caption;
         return r.detail + "\n" + r.caption;
     }
