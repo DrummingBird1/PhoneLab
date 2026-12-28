@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ════ App ════ -->
-    <string name="app_name">PhoneLab</string>
+    <string name="app_name">Senstrument</string>
     <string name="app_tagline">Monitor de sensores y analizador de hardware</string>
     <string name="app_version_line">v%1$s  •  %2$s</string>
 
@@ -13,31 +13,28 @@
     <string name="tab_settings">Ajustes</string>
 
     <!-- ════ Acerca de ════ -->
-    <string name="about_title">Acerca de PhoneLab</string>
-    <string name="about_body">PhoneLab te ofrece visibilidad completa en tiempo real del hardware de tu dispositivo.\n\n✅  Lecturas en vivo de todos los sensores, con indicadores\n✅  8 zonas térmicas, salud de la batería y potencia de carga\n✅  Revisión del dispositivo: pantalla táctil, pantalla, altavoz, micrófono y más, con un informe para compartir\n✅  Herramientas: nivel de burbuja, calibración de brújula, detector de metales, analizador de vibraciones\n✅  Alertas personalizadas cuando una lectura cruza tu umbral\n✅  Benchmark, exportación de especificaciones (texto / JSON) y grabación de sensores (CSV)\n✅  Widget, mosaico de Ajustes rápidos y colores Material You\n✅  Tus datos de sensores nunca salen de tu dispositivo</string>
+    <string name="about_title">Acerca de Senstrument</string>
+    <string name="about_body">Senstrument te ofrece visibilidad completa en tiempo real del hardware de tu dispositivo.\n\n✅  Lecturas en vivo de todos los sensores, con indicadores\n✅  8 zonas térmicas, salud de la batería y potencia de carga\n✅  Revisión del dispositivo: pantalla táctil, pantalla, altavoz, micrófono y más, con un informe para compartir\n✅  Herramientas: nivel de burbuja, calibración de brújula, detector de metales, analizador de vibraciones\n✅  Alertas personalizadas cuando una lectura cruza tu umbral\n✅  Benchmark, exportación de especificaciones (texto / JSON) y grabación de sensores (CSV)\n✅  Widget, mosaico de Ajustes rápidos y colores Material You\n✅  Tus datos de sensores nunca salen de tu dispositivo</string>
     <string name="about_btn_rate">Valorar en Google Play</string>
     <string name="about_btn_share">Compartir con amigos</string>
     <string name="about_btn_source">Código fuente (GitHub)</string>
-    <string name="about_share_body_foss">¡Prueba PhoneLab, un monitor de sensores gratuito y de código abierto para Android!\n%1$s</string>
+    <string name="about_share_body_foss">¡Prueba Senstrument, un monitor de sensores gratuito y de código abierto para Android!\n%1$s</string>
     <string name="about_btn_email">Comentarios y soporte</string>
     <string name="about_made_with">Hecho con ❤️  para entusiastas de Android</string>
-    <string name="about_copyright">© 2026 PhoneLab</string>
-    <string name="about_share_subject">PhoneLab - Monitor de sensores</string>
-    <string name="about_share_body">¡Mira PhoneLab — el monitor de sensores definitivo para Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
-    <string name="about_share_chooser">Compartir PhoneLab</string>
+    <string name="about_copyright">© 2026 Senstrument</string>
+    <string name="about_share_subject">Senstrument - Monitor de sensores</string>
+    <string name="about_share_body">¡Mira Senstrument — el monitor de sensores definitivo para Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="about_share_chooser">Compartir Senstrument</string>
     <string name="about_no_browser">No se pudo abrir el navegador</string>
 
     <!-- ════ Ajustes ════ -->
     <string name="settings_title">Ajustes</string>
     <string name="settings_section_appearance">Apariencia</string>
-    <string name="settings_section_display_mode">Modo de visualización</string>
     <string name="settings_section_units">Sistema de unidades</string>
     <string name="settings_section_thermal">Alertas térmicas</string>
     <string name="settings_btn_to_dark">🌙  Cambiar a modo oscuro</string>
     <string name="settings_btn_to_light">☀️  Cambiar a modo claro</string>
     <string name="settings_btn_to_system">🌓  Seguir el sistema</string>
-    <string name="settings_btn_to_textual">📝  Cambiar a modo textual</string>
-    <string name="settings_btn_to_visual">🎨  Cambiar a modo visual</string>
     <string name="settings_btn_to_metric">🌍  Cambiar a métrico (europeo)</string>
     <string name="settings_btn_to_imperial">🇺🇸  Cambiar a imperial (americano)</string>
     <string name="settings_btn_thermal_disable">🔕  Desactivar alertas</string>
@@ -45,8 +42,6 @@
     <string name="settings_now_dark">Actual: 🌙 Modo oscuro</string>
     <string name="settings_now_light">Actual: ☀️ Modo claro</string>
     <string name="settings_now_system">Actual: 🌓 Sigue al sistema</string>
-    <string name="settings_now_textual">Actual: 📝 Modo textual</string>
-    <string name="settings_now_visual">Actual: 🎨 Modo visual</string>
     <string name="settings_now_metric">Actual: 🌍 Métrico\n°C · km/h · m · hPa</string>
     <string name="settings_now_imperial">Actual: 🇺🇸 Imperial\n°F · mph · ft · inHg</string>
     <string name="settings_now_thermal_on">Actual: 🔔 Alertas activadas</string>
@@ -71,7 +66,7 @@
     <!-- ════ Sensores ════ -->
     <string name="sensors_section_live_compass">Brújula en vivo</string>
     <string name="cd_compass">Esfera de brújula en vivo</string>
-    <string name="cd_app_icon">Icono de la app PhoneLab</string>
+    <string name="cd_app_icon">Icono de la app Senstrument</string>
 
     <!-- ════ Estado común ════ -->
     <string name="status_not_available">No disponible</string>
@@ -81,10 +76,10 @@
     <string name="status_gps_disabled">GPS desactivado</string>
 
     <!-- ════ Contextual permission requests ════ -->
-    <string name="perm_rationale_location">PhoneLab usa tu ubicación para mostrar la velocidad y altitud GPS.</string>
-    <string name="perm_rationale_audio">PhoneLab usa el micrófono para medir el nivel de sonido ambiental.</string>
-    <string name="perm_rationale_body_sensors">PhoneLab usa sensores corporales para leer tu ritmo cardíaco.</string>
-    <string name="perm_rationale_activity_recognition">PhoneLab usa el reconocimiento de actividad para contar tus pasos.</string>
+    <string name="perm_rationale_location">Senstrument usa tu ubicación para mostrar la velocidad y altitud GPS.</string>
+    <string name="perm_rationale_audio">Senstrument usa el micrófono para medir el nivel de sonido ambiental.</string>
+    <string name="perm_rationale_body_sensors">Senstrument usa sensores corporales para leer tu ritmo cardíaco.</string>
+    <string name="perm_rationale_activity_recognition">Senstrument usa el reconocimiento de actividad para contar tus pasos.</string>
     <string name="perm_rationale_continue">Continuar</string>
     <string name="perm_denied_open_settings">Permiso denegado — abre los ajustes del sistema para concederlo</string>
     <string name="perm_action_settings">Ajustes</string>
@@ -201,7 +196,7 @@
     <string name="rec_status_saved">✅ Guardado: %1$s\n%2$d muestras — pulsa Compartir para enviar</string>
     <string name="rec_status_failed">❌ La grabación falló: %1$s</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
-    <string name="rec_share_subject">Grabación de sensores PhoneLab</string>
+    <string name="rec_share_subject">Grabación de sensores Senstrument</string>
     <string name="rec_notif_channel_name">Grabación de sensores</string>
     <string name="rec_notif_channel_desc">Muestra una notificación continua mientras se graban datos de sensores</string>
     <string name="rec_notif_title">Grabando datos de sensores</string>
@@ -280,7 +275,7 @@
     <string name="export_success">✅ Exportado: %1$s\nGuardado en Documents/</string>
     <string name="export_failed">❌ Fallo al exportar: %1$s</string>
     <string name="export_chooser">Exportar / Compartir</string>
-    <string name="export_share_subject">Especificaciones del sistema PhoneLab</string>
+    <string name="export_share_subject">Especificaciones del sistema Senstrument</string>
     <string name="export_privacy_note">ℹ️ Contiene modelo, ABI y datos térmicos — compartir este archivo identifica tu teléfono.</string>
 
     <!-- ════ Plantilla de resultado del benchmark ════ -->
@@ -307,7 +302,7 @@
     <!-- ════ v1.3: tools, device check, alerts, battery health ════ -->
     <string name="tab_tools">Herramientas</string>
     <string name="tab_diagnostics">Revisión</string>
-    <string name="about_btn_web">PhoneLab Web (versión para navegador)</string>
+    <string name="about_btn_web">Senstrument Web (versión para navegador)</string>
     <string name="settings_dynamic_color">Usar los colores del fondo de pantalla (Material You)</string>
     <string name="settings_app_language">Idioma de la app</string>
     <string name="settings_section_alerts">Alertas de sensores personalizadas</string>
@@ -423,8 +418,8 @@
     <string name="diag_reset_confirm">¿Borrar todos los resultados?</string>
     <string name="diag_section_tests">Pruebas</string>
     <string name="diag_summary">%1$d aprobadas · %2$d fallidas · %3$d omitidas · %4$d sin ejecutar</string>
-    <string name="diag_report_title">Revisión de dispositivo de PhoneLab</string>
-    <string name="diag_report_footer">Generado con PhoneLab v%1$s — todas las pruebas se ejecutaron en el propio dispositivo.</string>
+    <string name="diag_report_title">Revisión de dispositivo de Senstrument</string>
+    <string name="diag_report_footer">Generado con Senstrument v%1$s — todas las pruebas se ejecutaron en el propio dispositivo.</string>
     <string name="diag_result_not_run">Sin ejecutar</string>
     <string name="diag_result_pass">Aprobada</string>
     <string name="diag_result_fail">Fallida</string>
@@ -482,5 +477,64 @@
     <string name="diag_battery_desc">Estado de salud, ciclos de carga, capacidad estimada</string>
     <string name="rec_saved_title">Grabación guardada. Toca para compartir</string>
     <string name="diag_btn_stop_run">Detener la revisión</string>
-    <string name="alert_foreground_only">Se comprueba solo con PhoneLab abierta</string>
+    <string name="alert_foreground_only">Se comprueba solo con Senstrument abierta</string>
+    <string name="group_motion">Movimiento</string>
+    <string name="group_orientation">Orientación</string>
+    <string name="group_environment">Entorno</string>
+    <string name="group_location">Ubicación</string>
+    <string name="group_body">Cuerpo</string>
+    <string name="group_other">Otros</string>
+    <string name="group_raw">Sensores sin calibrar</string>
+    <string name="sensor_baro_altitude">Altitud barométrica</string>
+    <string name="baro_altitude_detail">Estimada por la presión del aire</string>
+    <string name="measure_search">Buscar</string>
+    <string name="measure_tools">Herramientas</string>
+    <string name="measure_record">Grabar</string>
+    <string name="card_move_up">Mover antes</string>
+    <string name="card_move_down">Mover después</string>
+    <string name="card_hide">Ocultar</string>
+    <string name="card_show_hidden">Mostrar tarjetas ocultas</string>
+    <string name="graph_empty">Aún no hay datos</string>
+    <string name="graph_summary">Gráfico. Mínimo %1$s, máximo %2$s, último %3$s</string>
+    <string name="stat_min">Mín.</string>
+    <string name="stat_avg">Media</string>
+    <string name="stat_max">Máx.</string>
+    <string name="detail_freeze">Congelar</string>
+    <string name="detail_resume">Reanudar</string>
+    <string name="detail_reset">Restablecer</string>
+    <string name="detail_zoom_hint">Pellizca para ampliar, arrastra para desplazar</string>
+    <string name="nav_back">Atrás</string>
+    <string name="tab_measure">Medir</string>
+    <string name="tab_check">Revisión</string>
+    <string name="tab_record">Grabar</string>
+    <string name="tab_monitor">Monitor</string>
+    <string name="tab_device">Dispositivo</string>
+    <string name="rec_mark">Marcar este momento</string>
+    <string name="rec_marked">Marca añadida</string>
+    <string name="rec_setup">Qué grabar</string>
+    <string name="rec_sensors">Sensores</string>
+    <string name="rec_sensors_count">Sensores: %1$d</string>
+    <string name="rec_rate">Velocidad</string>
+    <string name="rec_rate_now">Velocidad: %1$s</string>
+    <string name="rec_rate_slow">Lenta (ahorra batería)</string>
+    <string name="rec_rate_normal">Normal</string>
+    <string name="rec_rate_fast">Rápida</string>
+    <string name="rec_wait_motion">Empezar a escribir cuando el teléfono se mueva</string>
+    <string name="rec_waiting_motion">Preparado: esperando movimiento</string>
+    <string name="rec_saved_list">Grabaciones guardadas</string>
+    <string name="rec_none">Aún no hay grabaciones</string>
+    <string name="rec_actions">Acciones de la grabación</string>
+    <string name="rec_share">Compartir</string>
+    <string name="rec_rename">Cambiar nombre</string>
+    <string name="rec_rename_failed">No se pudo cambiar el nombre. Puede que ya exista.</string>
+    <string name="rec_compare">Comparar con…</string>
+    <string name="rec_compare_none">No hay otra grabación para comparar</string>
+    <string name="rec_delete">Eliminar</string>
+    <string name="rec_delete_confirm">¿Eliminar %1$s? No se puede deshacer.</string>
+    <string name="rec_delete_failed">No se pudo eliminar el archivo</string>
+    <string name="rec_empty_file">Esta grabación no tiene datos legibles</string>
+    <string name="rec_summary">%1$s · %2$d muestras · %3$.1f Hz · %4$d marcas</string>
+    <string name="rec_magnitude">Magnitud</string>
+    <string name="rec_spectrum">Espectro de frecuencias</string>
+    <string name="rec_spectrum_info">Más fuerte: %1$.2f Hz · el gráfico va de 0 a %2$.1f Hz</string>
 </resources>

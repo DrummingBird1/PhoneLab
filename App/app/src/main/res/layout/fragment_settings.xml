@@ -44,28 +44,6 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- ═══ Display mode ═══ -->
-    <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/settings_section_display_mode" />
-    <com.google.android.material.card.MaterialCardView style="@style/Widget.PhoneLab.WideCard">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-            <TextView
-                android:id="@+id/tv_mode_desc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_display_mode"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
     <!-- ═══ Units ═══ -->
     <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/settings_section_units" />
     <com.google.android.material.card.MaterialCardView style="@style/Widget.PhoneLab.WideCard">

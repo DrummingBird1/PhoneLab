@@ -47,7 +47,7 @@ public final class CsvRecorder {
         File dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
         if (dir == null) dir = new File(ctx.getCacheDir(), "PhoneLab_exports");
         if (!dir.exists() && !dir.mkdirs()) throw new IOException("Cannot create " + dir);
-        File file = new File(dir, "PhoneLab_Rec_" + ts + ".csv");
+        File file = new File(dir, "Senstrument_Rec_" + ts + ".csv");
         BufferedWriter bw = new BufferedWriter(new FileWriter(file));
         // X1: variable-width columns — some sensors emit 3 values, some 6 (uncalibrated)
         bw.write(ctx.getString(R.string.rec_csv_header));
@@ -75,6 +75,11 @@ public final class CsvRecorder {
     public void appendLocation(double lat, double lon, double alt, long timestampNs) {
         // Coordinates stay double: a float loses up to a couple of metres.
         writeLine(timestampNs + ",GPS," + lat + ',' + lon + ',' + alt + ",,,");
+    }
+
+    /** A row the user drops to point at a moment in the recording. */
+    public void appendMarker(long timestampNs) {
+        writeLine(timestampNs + "," + RecordingData.MARKER + ",,,,,,");
     }
 
     private void writeRow(long timestampNs, String name, float[] values, int n) {

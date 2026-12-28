@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ════ تطبيق ════ -->
-    <string name="app_name">PhoneLab</string>
+    <string name="app_name">Senstrument</string>
     <string name="app_tagline">مراقب مستشعرات الجهاز ومحلل العتاد</string>
     <string name="app_version_line">v%1$s  •  %2$s</string>
 
@@ -13,31 +13,28 @@
     <string name="tab_settings">الإعدادات</string>
 
     <!-- ════ شاشة "حول" ════ -->
-    <string name="about_title">حول PhoneLab</string>
-    <string name="about_body">يمنحك PhoneLab رؤية كاملة في الوقت الفعلي لعتاد جهازك.\n\n✅  قراءات حية من كل مستشعرات العتاد، مع مؤشرات مرئية\n✅  8 مناطق حرارية، وصحة البطارية وقدرة الشحن\n✅  فحص الجهاز: اللمس والشاشة والسماعة والميكروفون والمزيد، مع تقرير قابل للمشاركة\n✅  أدوات: ميزان تسوية، معايرة البوصلة، كاشف المعادن، محلل الاهتزاز\n✅  تنبيهات مخصصة عندما تتجاوز قراءةٌ الحدَّ الذي تختاره\n✅  اختبار أداء، وتصدير المواصفات (نص / JSON)، وتسجيل المستشعرات (CSV)\n✅  أداة للشاشة الرئيسية، ومربع في الإعدادات السريعة، وألوان Material You\n✅  بيانات المستشعرات لا تغادر جهازك أبدًا</string>
+    <string name="about_title">حول Senstrument</string>
+    <string name="about_body">يمنحك Senstrument رؤية كاملة في الوقت الفعلي لعتاد جهازك.\n\n✅  قراءات حية من كل مستشعرات العتاد، مع مؤشرات مرئية\n✅  8 مناطق حرارية، وصحة البطارية وقدرة الشحن\n✅  فحص الجهاز: اللمس والشاشة والسماعة والميكروفون والمزيد، مع تقرير قابل للمشاركة\n✅  أدوات: ميزان تسوية، معايرة البوصلة، كاشف المعادن، محلل الاهتزاز\n✅  تنبيهات مخصصة عندما تتجاوز قراءةٌ الحدَّ الذي تختاره\n✅  اختبار أداء، وتصدير المواصفات (نص / JSON)، وتسجيل المستشعرات (CSV)\n✅  أداة للشاشة الرئيسية، ومربع في الإعدادات السريعة، وألوان Material You\n✅  بيانات المستشعرات لا تغادر جهازك أبدًا</string>
     <string name="about_btn_rate">قَيِّم على Google Play</string>
     <string name="about_btn_share">شارك مع الأصدقاء</string>
     <string name="about_btn_source">الشيفرة المصدرية (GitHub)</string>
-    <string name="about_share_body_foss">جرّب PhoneLab — مراقب مستشعرات مجاني ومفتوح المصدر لأندرويد!\n%1$s</string>
+    <string name="about_share_body_foss">جرّب Senstrument — مراقب مستشعرات مجاني ومفتوح المصدر لأندرويد!\n%1$s</string>
     <string name="about_btn_email">ملاحظات ودعم</string>
     <string name="about_made_with">صُنع بحب ❤️  لعشاق Android</string>
-    <string name="about_copyright">© 2026 PhoneLab</string>
-    <string name="about_share_subject">PhoneLab - مراقب مستشعرات الجهاز</string>
-    <string name="about_share_body">جرب PhoneLab — مراقب مستشعرات الجهاز الأمثل لـ Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
-    <string name="about_share_chooser">شارك PhoneLab</string>
+    <string name="about_copyright">© 2026 Senstrument</string>
+    <string name="about_share_subject">Senstrument - مراقب مستشعرات الجهاز</string>
+    <string name="about_share_body">جرب Senstrument — مراقب مستشعرات الجهاز الأمثل لـ Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="about_share_chooser">شارك Senstrument</string>
     <string name="about_no_browser">تعذر فتح المتصفح</string>
 
     <!-- ════ شاشة الإعدادات ════ -->
     <string name="settings_title">الإعدادات</string>
     <string name="settings_section_appearance">المظهر</string>
-    <string name="settings_section_display_mode">وضع العرض</string>
     <string name="settings_section_units">نظام الوحدات</string>
     <string name="settings_section_thermal">التنبيهات الحرارية</string>
     <string name="settings_btn_to_dark">🌙  التبديل إلى الوضع الداكن</string>
     <string name="settings_btn_to_light">☀️  التبديل إلى الوضع الفاتح</string>
     <string name="settings_btn_to_system">🌓  اتبع إعدادات النظام</string>
-    <string name="settings_btn_to_textual">📝  التبديل إلى الوضع النصي</string>
-    <string name="settings_btn_to_visual">🎨  التبديل إلى الوضع المرئي</string>
     <string name="settings_btn_to_metric">🌍  التبديل إلى مترية (أوروبية)</string>
     <string name="settings_btn_to_imperial">🇺🇸  التبديل إلى إمبراطورية (أمريكية)</string>
     <string name="settings_btn_thermal_disable">🔕  إيقاف التنبيهات</string>
@@ -45,8 +42,6 @@
     <string name="settings_now_dark">حاليًا: 🌙 الوضع الداكن</string>
     <string name="settings_now_light">حاليًا: ☀️ الوضع الفاتح</string>
     <string name="settings_now_system">حاليًا: 🌓 يتبع النظام</string>
-    <string name="settings_now_textual">حاليًا: 📝 الوضع النصي</string>
-    <string name="settings_now_visual">حاليًا: 🎨 الوضع المرئي</string>
     <string name="settings_now_metric">حاليًا: 🌍 مترية\n°م · كم/س · م · hPa</string>
     <string name="settings_now_imperial">حاليًا: 🇺🇸 إمبراطورية\n°ف · mph · ft · inHg</string>
     <string name="settings_now_thermal_on">حاليًا: 🔔 التنبيهات مفعّلة</string>
@@ -71,7 +66,7 @@
     <!-- ════ شاشة المستشعرات ════ -->
     <string name="sensors_section_live_compass">البوصلة المباشرة</string>
     <string name="cd_compass">قرص البوصلة المباشرة</string>
-    <string name="cd_app_icon">رمز تطبيق PhoneLab</string>
+    <string name="cd_app_icon">رمز تطبيق Senstrument</string>
 
     <!-- ════ الحالة العامة ════ -->
     <string name="status_not_available">غير متوفر</string>
@@ -81,10 +76,10 @@
     <string name="status_gps_disabled">GPS معطل</string>
 
     <!-- ════ Contextual permission requests ════ -->
-    <string name="perm_rationale_location">يستخدم PhoneLab موقعك لعرض سرعة GPS والارتفاع.</string>
-    <string name="perm_rationale_audio">يستخدم PhoneLab الميكروفون لقياس مستوى الصوت المحيط.</string>
-    <string name="perm_rationale_body_sensors">يستخدم PhoneLab مستشعرات الجسم لقراءة معدل ضربات قلبك.</string>
-    <string name="perm_rationale_activity_recognition">يستخدم PhoneLab التعرف على النشاط لعد خطواتك.</string>
+    <string name="perm_rationale_location">يستخدم Senstrument موقعك لعرض سرعة GPS والارتفاع.</string>
+    <string name="perm_rationale_audio">يستخدم Senstrument الميكروفون لقياس مستوى الصوت المحيط.</string>
+    <string name="perm_rationale_body_sensors">يستخدم Senstrument مستشعرات الجسم لقراءة معدل ضربات قلبك.</string>
+    <string name="perm_rationale_activity_recognition">يستخدم Senstrument التعرف على النشاط لعد خطواتك.</string>
     <string name="perm_rationale_continue">متابعة</string>
     <string name="perm_denied_open_settings">تم رفض الإذن — افتح إعدادات النظام لمنحه</string>
     <string name="perm_action_settings">الإعدادات</string>
@@ -201,7 +196,7 @@
     <string name="rec_status_saved">✅ تم الحفظ: %1$s\n%2$d عينة — اضغط مشاركة للإرسال</string>
     <string name="rec_status_failed">❌ فشل التسجيل: %1$s</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
-    <string name="rec_share_subject">تسجيل مستشعرات من PhoneLab</string>
+    <string name="rec_share_subject">تسجيل مستشعرات من Senstrument</string>
     <string name="rec_notif_channel_name">تسجيل المستشعرات</string>
     <string name="rec_notif_channel_desc">يعرض إشعارًا مستمرًا أثناء تسجيل بيانات المستشعرات</string>
     <string name="rec_notif_title">جارٍ تسجيل بيانات المستشعرات</string>
@@ -280,7 +275,7 @@
     <string name="export_success">✅ تم التصدير: %1$s\nحُفظ في Documents/</string>
     <string name="export_failed">❌ فشل التصدير: %1$s</string>
     <string name="export_chooser">تصدير / مشاركة المواصفات</string>
-    <string name="export_share_subject">مواصفات نظام PhoneLab</string>
+    <string name="export_share_subject">مواصفات نظام Senstrument</string>
     <string name="export_privacy_note">ℹ️ يحتوي على طراز الجهاز و ABI وبيانات حرارية — مشاركة هذا الملف تكشف بصمة هاتفك.</string>
 
     <!-- ════ قالب نتيجة الاختبار ════ -->
@@ -307,7 +302,7 @@
     <!-- ════ v1.3: tools, device check, alerts, battery health ════ -->
     <string name="tab_tools">الأدوات</string>
     <string name="tab_diagnostics">فحص الجهاز</string>
-    <string name="about_btn_web">PhoneLab Web (نسخة المتصفح)</string>
+    <string name="about_btn_web">Senstrument Web (نسخة المتصفح)</string>
     <string name="settings_dynamic_color">استخدام ألوان الخلفية (Material You)</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_section_alerts">تنبيهات مستشعرات مخصصة</string>
@@ -423,8 +418,8 @@
     <string name="diag_reset_confirm">مسح كل نتائج الاختبارات؟</string>
     <string name="diag_section_tests">الاختبارات</string>
     <string name="diag_summary">%1$d نجح · %2$d فشل · %3$d تم تخطيه · %4$d لم يُشغَّل</string>
-    <string name="diag_report_title">فحص الجهاز من PhoneLab</string>
-    <string name="diag_report_footer">أُنشئ باستخدام PhoneLab v%1$s — أُجريت كل الاختبارات على الجهاز نفسه.</string>
+    <string name="diag_report_title">فحص الجهاز من Senstrument</string>
+    <string name="diag_report_footer">أُنشئ باستخدام Senstrument v%1$s — أُجريت كل الاختبارات على الجهاز نفسه.</string>
     <string name="diag_result_not_run">لم يُشغَّل</string>
     <string name="diag_result_pass">نجح</string>
     <string name="diag_result_fail">فشل</string>
@@ -482,5 +477,64 @@
     <string name="diag_battery_desc">حالة الصحة، دورات الشحن، السعة التقديرية</string>
     <string name="rec_saved_title">تم حفظ التسجيل. اضغط للمشاركة</string>
     <string name="diag_btn_stop_run">إيقاف الفحص الكامل</string>
-    <string name="alert_foreground_only">يتم التحقق فقط عندما يكون PhoneLab مفتوحًا</string>
+    <string name="alert_foreground_only">يتم التحقق فقط عندما يكون Senstrument مفتوحًا</string>
+    <string name="group_motion">الحركة</string>
+    <string name="group_orientation">الاتجاه</string>
+    <string name="group_environment">البيئة</string>
+    <string name="group_location">الموقع</string>
+    <string name="group_body">الجسم</string>
+    <string name="group_other">أخرى</string>
+    <string name="group_raw">المستشعرات الخام</string>
+    <string name="sensor_baro_altitude">الارتفاع البارومتري</string>
+    <string name="baro_altitude_detail">تقدير من ضغط الهواء</string>
+    <string name="measure_search">بحث</string>
+    <string name="measure_tools">الأدوات</string>
+    <string name="measure_record">تسجيل</string>
+    <string name="card_move_up">تحريك للأمام</string>
+    <string name="card_move_down">تحريك للخلف</string>
+    <string name="card_hide">إخفاء</string>
+    <string name="card_show_hidden">إظهار البطاقات المخفية</string>
+    <string name="graph_empty">لا توجد بيانات بعد</string>
+    <string name="graph_summary">رسم بياني. الأدنى %1$s، الأعلى %2$s، الأخير %3$s</string>
+    <string name="stat_min">الأدنى</string>
+    <string name="stat_avg">المتوسط</string>
+    <string name="stat_max">الأعلى</string>
+    <string name="detail_freeze">تجميد</string>
+    <string name="detail_resume">استئناف</string>
+    <string name="detail_reset">إعادة ضبط</string>
+    <string name="detail_zoom_hint">قرّب بإصبعين واسحب للتمرير</string>
+    <string name="nav_back">رجوع</string>
+    <string name="tab_measure">القياس</string>
+    <string name="tab_check">الفحص</string>
+    <string name="tab_record">التسجيل</string>
+    <string name="tab_monitor">المراقبة</string>
+    <string name="tab_device">الجهاز</string>
+    <string name="rec_mark">تمييز هذه اللحظة</string>
+    <string name="rec_marked">تمت إضافة علامة</string>
+    <string name="rec_setup">ما الذي يُسجَّل</string>
+    <string name="rec_sensors">المستشعرات</string>
+    <string name="rec_sensors_count">المستشعرات: %1$d</string>
+    <string name="rec_rate">السرعة</string>
+    <string name="rec_rate_now">السرعة: %1$s</string>
+    <string name="rec_rate_slow">بطيئة (توفر البطارية)</string>
+    <string name="rec_rate_normal">عادية</string>
+    <string name="rec_rate_fast">سريعة</string>
+    <string name="rec_wait_motion">ابدأ الكتابة عند تحرك الهاتف</string>
+    <string name="rec_waiting_motion">جاهز: بانتظار الحركة</string>
+    <string name="rec_saved_list">التسجيلات المحفوظة</string>
+    <string name="rec_none">لا توجد تسجيلات بعد</string>
+    <string name="rec_actions">إجراءات التسجيل</string>
+    <string name="rec_share">مشاركة</string>
+    <string name="rec_rename">إعادة تسمية</string>
+    <string name="rec_rename_failed">تعذرت إعادة التسمية. ربما الاسم مستخدم.</string>
+    <string name="rec_compare">مقارنة مع…</string>
+    <string name="rec_compare_none">لا يوجد تسجيل آخر للمقارنة</string>
+    <string name="rec_delete">حذف</string>
+    <string name="rec_delete_confirm">حذف %1$s؟ لا يمكن التراجع.</string>
+    <string name="rec_delete_failed">تعذر حذف الملف</string>
+    <string name="rec_empty_file">لا يحتوي هذا التسجيل على بيانات قابلة للقراءة</string>
+    <string name="rec_summary">%1$s · %2$d عينة · %3$.1f هرتز · %4$d علامات</string>
+    <string name="rec_magnitude">المقدار</string>
+    <string name="rec_spectrum">طيف الترددات</string>
+    <string name="rec_spectrum_info">الأقوى: %1$.2f هرتز · يمتد الرسم من 0 إلى %2$.1f هرتز</string>
 </resources>

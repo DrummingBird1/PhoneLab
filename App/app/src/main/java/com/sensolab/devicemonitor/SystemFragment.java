@@ -21,6 +21,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.lifecycle.ViewModelProvider;
@@ -38,7 +39,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 
-public class SystemFragment extends ModeAwareFragment {
+public class SystemFragment extends Fragment {
 
     private static final long THERMAL_POLL_MS = 2000L;
     private static final long THERMAL_FIRST_DELAY_MS = 200L;
@@ -49,7 +50,7 @@ public class SystemFragment extends ModeAwareFragment {
     private final Handler handler = new Handler(Looper.getMainLooper());
     /** R1: dedicated background thread for /sys file I/O so it never blocks the UI. */
     private ExecutorService thermalIo;
-    /** Composed poller (not a base class — this fragment already extends ModeAwareFragment). */
+    /** Composed poller . */
     private final Poller thermalPoller = new Poller(handler, THERMAL_POLL_MS, this::pollThermal);
 
     private BroadcastReceiver battReceiver;
@@ -67,7 +68,6 @@ public class SystemFragment extends ModeAwareFragment {
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inf, @Nullable ViewGroup c, @Nullable Bundle s) {
         binding = FragmentSystemBinding.inflate(inf, c, false);
-        bindModeLayouts(binding.sysLayoutTextual, binding.sysLayoutVisual);
         populateSpecs();
         setupBattery();
         binding.btnBenchmark.setOnClickListener(x -> vm.toggleBenchmark());
@@ -181,8 +181,7 @@ public class SystemFragment extends ModeAwareFragment {
                 Context c = requireContext();
                 String temp = String.format(Locale.US, "%.1f", AppPrefs.temp(celsius, c));
                 String detail = pct + "%" + (charging ? " · " + getString(R.string.battery_charging_via, source).trim() : "");
-                binding.cardBattTemp.setReading(temp, AppPrefs.tempUnit(c), detail);
-                binding.gaugeBattTemp.setReading(celsius, temp, AppPrefs.tempUnit(c), pct + "%");
+                binding.cardBattTemp.setReading(temp, AppPrefs.tempUnit(c), detail);
             }
         };
     }
@@ -221,13 +220,13 @@ public class SystemFragment extends ModeAwareFragment {
             handler.post(() -> {
                 if (!isAdded() || binding == null) return;
                 Context ctx = requireContext();
-                setTemp(binding.cardCpuTemp,     binding.gaugeCpuTemp,  cpu,   ctx);
-                setTemp(binding.cardGpuTemp,     binding.gaugeGpuTemp,  gpu,   ctx);
-                setTemp(binding.cardSkinTemp,    binding.gaugeSkinTemp, skin,  ctx);
-                setTemp(binding.cardModemTemp,   null, modem, ctx);
-                setTemp(binding.cardWifiTemp,    null, wifi,  ctx);
-                setTemp(binding.cardChargerTemp, null, chgr,  ctx);
-                setTemp(binding.cardNpuTemp,     null, npu,   ctx);
+                setTemp(binding.cardCpuTemp,     cpu,   ctx);
+                setTemp(binding.cardGpuTemp,     gpu,   ctx);
+                setTemp(binding.cardSkinTemp,    skin,  ctx);
+                setTemp(binding.cardModemTemp,   modem, ctx);
+                setTemp(binding.cardWifiTemp,    wifi,  ctx);
+                setTemp(binding.cardChargerTemp, chgr,  ctx);
+                setTemp(binding.cardNpuTemp,     npu,   ctx);
                 ThermalAlerts.checkAndNotify(ctx, cpu);
                 vm.pushCpuTemp(cpu);
                 binding.sparkCpuTemp.setValues(vm.cpuHistory());
@@ -235,17 +234,15 @@ public class SystemFragment extends ModeAwareFragment {
         });
     }
 
-    private void setTemp(SensorCardView card, @Nullable GaugeCardView gauge, float celsius, Context ctx) {
+    private void setTemp(SensorCardView card, float celsius, Context ctx) {
         if (celsius > 0) {
             String v = String.format(Locale.US, "%.1f", AppPrefs.temp(celsius, ctx));
             String state = getString(celsius > 65 ? R.string.temp_state_hot
                                    : celsius > 45 ? R.string.temp_state_warm : R.string.temp_state_ok);
-            card.setReading(v, AppPrefs.tempUnit(ctx), state);
-            if (gauge != null) gauge.setReading(celsius, v, AppPrefs.tempUnit(ctx), state);
+            card.setReading(v, AppPrefs.tempUnit(ctx), state);
         } else {
             String na = getString(R.string.status_na);
-            card.setStatus(na);
-            if (gauge != null) gauge.setUnavailable(na);
+            card.setStatus(na);
         }
     }
 
@@ -254,8 +251,7 @@ public class SystemFragment extends ModeAwareFragment {
         if (!isAdded()) return;
         String brand = cap(Build.MANUFACTURER), model = Build.MODEL;
         cachedDevice = brand + " " + model;
-        binding.cardDevice.setReading(model, null, brand);
-        binding.cardVisDevice.setReading(model, null, brand + " · Android " + Build.VERSION.RELEASE);
+        binding.cardDevice.setReading(model, null, brand);
 
         cachedAndroid = getString(R.string.spec_android, Build.VERSION.RELEASE, Build.VERSION.SDK_INT);
         binding.cardAndroid.setReading(Build.VERSION.RELEASE, null, "API " + Build.VERSION.SDK_INT
@@ -273,9 +269,7 @@ public class SystemFragment extends ModeAwareFragment {
         int ramPct = (int) ((tMB - fMB) * 100 / Math.max(tMB, 1));
         cachedRam = tMB + " MB total | " + fMB + " MB free | " + ramPct + "% used";
         binding.cardRam.setReading(String.format(Locale.US, "%.1f", tMB / 1024f), "GB",
-                getString(R.string.spec_free_pct, fMB + " MB", ramPct + "%"));
-        binding.gaugeRam.setReading(ramPct, ramPct + "%", null,
-                getString(R.string.spec_free_of, fMB + " MB", tMB + " MB"));
+                getString(R.string.spec_free_pct, fMB + " MB", ramPct + "%"));
 
         try {
             StatFs sf = new StatFs(Environment.getDataDirectory().getPath());
@@ -285,8 +279,7 @@ public class SystemFragment extends ModeAwareFragment {
             int sp = (int) ((tB - fB) * 100 / Math.max(tB, 1));
             cachedStorage = total + " total | " + free + " free | " + sp + "% used";
             binding.cardStorage.setReading(Formatters.gigabytes(tB), "GB",
-                    getString(R.string.spec_free_pct, free, sp + "%"));
-            binding.gaugeStorage.setReading(sp, sp + "%", null, getString(R.string.spec_free_of, free, total));
+                    getString(R.string.spec_free_pct, free, sp + "%"));
         } catch (Exception e) {
             binding.cardStorage.setStatus(getString(R.string.status_na));
         }
@@ -366,13 +359,13 @@ public class SystemFragment extends ModeAwareFragment {
         try {
             // C2: ms precision so two taps in the same second don't overwrite
             String ts = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date());
-            String filename = "PhoneLab_Specs_" + ts + ".txt";
+            String filename = "Senstrument_Specs_" + ts + ".txt";
             File out = new File(exportDir(), filename);
             Context ctx = requireContext();
 
             StringBuilder sb = new StringBuilder();
             sb.append("══════════════════════════════\n");
-            sb.append("  PhoneLab v").append(BuildConfig.VERSION_NAME).append(" — System Spec Report\n");
+            sb.append("  Senstrument v").append(BuildConfig.VERSION_NAME).append(" — System Spec Report\n");
             sb.append("  Generated: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date())).append("\n");
             sb.append("══════════════════════════════\n\n");
             sb.append("Device\n").append(cachedDevice).append("\n\n");
@@ -391,7 +384,7 @@ public class SystemFragment extends ModeAwareFragment {
                         labels[i] + ":", AppPrefs.temp(temps[i], ctx), AppPrefs.tempUnit(ctx)));
             }
             sb.append("\n──────────────────────────────\n");
-            sb.append("Generated by PhoneLab v").append(BuildConfig.VERSION_NAME).append("\n");
+            sb.append("Generated by Senstrument v").append(BuildConfig.VERSION_NAME).append("\n");
             sb.append("com.sensolab.devicemonitor\n");
 
             try (FileWriter fw = new FileWriter(out)) { fw.write(sb.toString()); }
@@ -407,11 +400,11 @@ public class SystemFragment extends ModeAwareFragment {
         if (!isAdded() || binding == null) return;
         try {
             String ts = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date());
-            String filename = "PhoneLab_Specs_" + ts + ".json";
+            String filename = "Senstrument_Specs_" + ts + ".json";
             File out = new File(exportDir(), filename);
 
             org.json.JSONObject root = new org.json.JSONObject();
-            root.put("app", "PhoneLab");
+            root.put("app", "Senstrument");
             root.put("version", BuildConfig.VERSION_NAME);
             root.put("generated", new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).format(new Date()));
             root.put("device", cachedDevice);
@@ -468,13 +461,13 @@ public class SystemFragment extends ModeAwareFragment {
     /** Y4: copy the spec snapshot as plain text, without writing a file. */
     private void copySpecsToClipboard() {
         if (!isAdded() || binding == null) return;
-        String text = "PhoneLab v" + BuildConfig.VERSION_NAME + " — Specs\n\n"
+        String text = "Senstrument v" + BuildConfig.VERSION_NAME + " — Specs\n\n"
                 + cachedDevice + "\n" + cachedAndroid + "\n" + cachedCpu + "\n"
                 + (cachedGpu.isEmpty() ? "" : cachedGpu + "\n")
                 + cachedRam + "\n" + cachedStorage + "\n" + cachedScreen + "\n" + cachedAbi;
         ClipboardManager cm = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
         if (cm != null) {
-            cm.setPrimaryClip(ClipData.newPlainText("PhoneLab Specs", text));
+            cm.setPrimaryClip(ClipData.newPlainText("Senstrument Specs", text));
             binding.tvExportStatus.setText(R.string.export_copied);
         }
     }
