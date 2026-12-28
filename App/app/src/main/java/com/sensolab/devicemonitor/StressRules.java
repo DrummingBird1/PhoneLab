@@ -5,7 +5,7 @@ public final class StressRules {
     private StressRules() {}
 
     public static final float BATTERY_LIMIT_C = 45f;
-    public static final float CPU_LIMIT_C = 85f;
+    public static final float CPU_LIMIT_C = 95f;
     public static final int DURATION_S = 300;
 
     /** Unknown temperatures (NaN or not positive) never count as too hot. */

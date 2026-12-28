@@ -10,7 +10,8 @@ import org.junit.Test;
 public class StressRulesTest {
     @Test public void stopsAtEitherLimitAndIgnoresUnknown() {
         assertTrue(StressRules.tooHot(45f, 0f));
-        assertTrue(StressRules.tooHot(30f, 85f));
+        assertTrue(StressRules.tooHot(30f, 95f));
+        assertFalse(StressRules.tooHot(30f, 94f));
         assertFalse(StressRules.tooHot(Float.NaN, -1f));
     }
 
