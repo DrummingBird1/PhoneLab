@@ -2,6 +2,7 @@ package com.sensolab.devicemonitor;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -15,11 +16,14 @@ import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import com.sensolab.devicemonitor.databinding.FragmentToolsBinding;
+import java.util.Arrays;
 import java.util.Locale;
 
 /**
@@ -29,7 +33,13 @@ import java.util.Locale;
  */
 public class ToolsFragment extends Fragment implements SensorEventListener {
 
-    private static final int TOOL_LEVEL = 0, TOOL_COMPASS = 1, TOOL_METAL = 2, TOOL_VIBRATION = 3;
+    private static final int TOOL_LEVEL = 0, TOOL_COMPASS = 1, TOOL_METAL = 2, TOOL_VIBRATION = 3,
+            TOOL_INCLINE = 4, TOOL_RULER = 5, TOOL_LIGHT = 6, TOOL_SPECTRUM = 7;
+    private static final String KEY_RULER = "ruler_correction";
+    private float luxMin = Float.NaN, luxMax = Float.NaN;
+    private SoundMeter spectrumMeter;
+    private final ActivityResultLauncher<String> micPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> { if (granted && isResumed()) startTool(); });
     private static final String STATE_TOOL = "tool";
     private static final String KEY_LEVEL_ROLL = "level_zero_roll", KEY_LEVEL_PITCH = "level_zero_pitch";
 
@@ -76,6 +86,16 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         binding.btnLevelReset.setOnClickListener(v -> saveLevelZero(0f, 0f));
         binding.btnMetalZero.setOnClickListener(v -> metalBaseline = Float.NaN);
         binding.btnVibReset.setOnClickListener(v -> resetVibration());
+        float correction = Math.max(0.8f, Math.min(1.2f,
+                AppPrefs.get(requireContext()).getFloat(KEY_RULER, 1f)));
+        binding.sliderRuler.setValue(correction);
+        binding.ruler.setCorrection(correction);
+        binding.sliderRuler.addOnChangeListener((slider, value, fromUser) -> {
+            binding.ruler.setCorrection(value);
+            AppPrefs.get(requireContext()).edit().putFloat(KEY_RULER, value).apply();
+        });
+        binding.btnSpectrumPermission.setOnClickListener(v ->
+                micPermission.launch(android.Manifest.permission.RECORD_AUDIO));
         binding.gaugeMetal.setRange(0f, METAL_GAUGE_MAX);
         binding.gaugeMetal.setBands(METAL_BEEP_DELTA, 80f);
         showPanel(tool);
@@ -115,13 +135,27 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         binding.panelCompass.setVisibility(t == TOOL_COMPASS ? View.VISIBLE : View.GONE);
         binding.panelMetal.setVisibility(t == TOOL_METAL ? View.VISIBLE : View.GONE);
         binding.panelVibration.setVisibility(t == TOOL_VIBRATION ? View.VISIBLE : View.GONE);
+        binding.panelIncline.setVisibility(t == TOOL_INCLINE ? View.VISIBLE : View.GONE);
+        binding.panelRuler.setVisibility(t == TOOL_RULER ? View.VISIBLE : View.GONE);
+        binding.panelLight.setVisibility(t == TOOL_LIGHT ? View.VISIBLE : View.GONE);
+        binding.panelSpectrum.setVisibility(t == TOOL_SPECTRUM ? View.VISIBLE : View.GONE);
         binding.tvToolMissing.setVisibility(View.GONE);
     }
 
     private void startTool() {
         Sensor s;
         int rate = SensorManager.SENSOR_DELAY_UI;
+        if (tool == TOOL_RULER) return;
+        if (tool == TOOL_SPECTRUM) {
+            startSpectrum();
+            return;
+        }
         switch (tool) {
+            case TOOL_LIGHT:
+                luxMin = luxMax = Float.NaN;
+                s = sm.getDefaultSensor(Sensor.TYPE_LIGHT);
+                break;
+            case TOOL_INCLINE:
             case TOOL_LEVEL:
                 s = sm.getDefaultSensor(Sensor.TYPE_GRAVITY);
                 if (s == null) s = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
@@ -153,14 +187,21 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
 
     private void stopTool() {
         if (sm != null) sm.unregisterListener(this);
+        if (spectrumMeter != null) spectrumMeter.stop();
         ui.removeCallbacks(statsTick);
         if (tone != null) { tone.release(); tone = null; }
     }
 
     // ── Sensor events ─────────────────────────────────────────────────────
     @Override public void onSensorChanged(SensorEvent ev) {
-        if (binding == null || ev.values == null || ev.values.length < 3) return;
+        if (binding == null || ev.values == null) return;
+        if (tool == TOOL_LIGHT && ev.values.length > 0) {
+            onLight(ev.values[0]);
+            return;
+        }
+        if (ev.values.length < 3) return;
         switch (tool) {
+            case TOOL_INCLINE:   onIncline(ev.values); break;
             case TOOL_LEVEL:     onLevel(ev.values); break;
             case TOOL_COMPASS:   onCompass(ev.values, ev.accuracy); break;
             case TOOL_METAL:     onMetal(ev.values); break;
@@ -172,6 +213,55 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {
         if (tool == TOOL_COMPASS && binding != null && sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
             showAccuracy(accuracy);
+        }
+    }
+
+    /** How far each edge of the phone is from horizontal. */
+    private void onIncline(float[] g) {
+        float norm = SensorReadouts.mag3(g[0], g[1], g[2]);
+        if (norm < 1f) return;
+        double longEdge = Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, g[1] / norm))));
+        double shortEdge = Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, g[0] / norm))));
+        binding.tvIncline.setText(String.format(Locale.US, "%.1f°", Math.abs(longEdge)));
+        double grade = Math.abs(longEdge) < 89 ? Math.abs(Math.tan(Math.toRadians(longEdge))) * 100 : 0;
+        binding.tvInclineDetail.setText(getString(R.string.incline_detail, grade, Math.abs(shortEdge)));
+    }
+
+    private void onLight(float lux) {
+        luxMin = Float.isNaN(luxMin) ? lux : Math.min(luxMin, lux);
+        luxMax = Float.isNaN(luxMax) ? lux : Math.max(luxMax, lux);
+        binding.tvLux.setText(String.format(Locale.US, "%.0f lx", lux));
+        // Exposure value at ISO 100 for an incident-light reading.
+        String ev = lux > 0 ? String.format(Locale.US, "%.1f", Math.log(lux / 2.5) / Math.log(2)) : "--";
+        binding.tvLuxDetail.setText(getString(R.string.light_meter_detail, ev, luxMin, luxMax));
+    }
+
+    private void startSpectrum() {
+        boolean granted = ContextCompat.checkSelfPermission(requireContext(), android.Manifest.permission.RECORD_AUDIO)
+                == PackageManager.PERMISSION_GRANTED;
+        binding.btnSpectrumPermission.setVisibility(granted ? View.GONE : View.VISIBLE);
+        if (!granted) return;
+        if (spectrumMeter == null) {
+            spectrumMeter = new SoundMeter(new SoundMeter.Listener() {
+                private double level;
+                @Override public void onLevel(double db) { level = db; }
+                @Override public void onError(String message) {
+                    if (binding != null) binding.tvSpectrum.setText(R.string.status_not_available);
+                }
+                @Override public boolean wantsWindow() { return true; }
+                @Override public void onWindow(float[] samples, int sampleRate) {
+                    if (binding == null) return;
+                    float[] magnitude = Fft.magnitudes(samples, SoundMeter.WINDOW);
+                    // Speech and most everyday sounds sit below 5.5 kHz: show that quarter.
+                    binding.graphSpectrum.setData(Arrays.copyOf(magnitude, magnitude.length / 4));
+                    binding.tvSpectrum.setText(getString(R.string.spectrum_info,
+                            Fft.peakBin(magnitude) * sampleRate / (float) SoundMeter.WINDOW, level));
+                }
+            });
+        }
+        if (ContextCompat.checkSelfPermission(requireContext(), android.Manifest.permission.RECORD_AUDIO)
+                == PackageManager.PERMISSION_GRANTED) {
+            spectrumMeter.start();
         }
     }
 
@@ -291,6 +381,10 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
             case TOOL_COMPASS:   return R.id.chip_compass;
             case TOOL_METAL:     return R.id.chip_metal;
             case TOOL_VIBRATION: return R.id.chip_vibration;
+            case TOOL_INCLINE:   return R.id.chip_incline;
+            case TOOL_RULER:     return R.id.chip_ruler;
+            case TOOL_LIGHT:     return R.id.chip_light;
+            case TOOL_SPECTRUM:  return R.id.chip_spectrum;
             default:             return R.id.chip_level;
         }
     }
@@ -299,6 +393,10 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         if (chipId == R.id.chip_compass)   return TOOL_COMPASS;
         if (chipId == R.id.chip_metal)     return TOOL_METAL;
         if (chipId == R.id.chip_vibration) return TOOL_VIBRATION;
+        if (chipId == R.id.chip_incline)   return TOOL_INCLINE;
+        if (chipId == R.id.chip_ruler)     return TOOL_RULER;
+        if (chipId == R.id.chip_light)     return TOOL_LIGHT;
+        if (chipId == R.id.chip_spectrum)  return TOOL_SPECTRUM;
         return TOOL_LEVEL;
     }
 }

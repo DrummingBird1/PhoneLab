@@ -580,4 +580,14 @@
     <string name="diag_report_pdf">PDF</string>
     <string name="diag_report_text">نص</string>
     <string name="diag_report_failed">تعذر إنشاء التقرير</string>
+    <string name="tool_incline">مقياس الميل</string>
+    <string name="tool_ruler">المسطرة</string>
+    <string name="tool_light">مقياس الإضاءة</string>
+    <string name="tool_spectrum">طيف الصوت</string>
+    <string name="incline_hint">أوقف الهاتف على حافته السفلية أو ألصق جانبه الطويل بالسطح.</string>
+    <string name="incline_detail">ميل الحافة الطويلة %1$.0f%% · القصيرة %2$.1f°</string>
+    <string name="ruler_calibrate">ضع مسطرة حقيقية بجانب الشاشة واسحب حتى تتطابق العلامات</string>
+    <string name="light_meter_detail">EV100 %1$s · أدنى %2$.0f · أقصى %3$.0f لكس</string>
+    <string name="light_meter_hint">وجّه واجهة الهاتف نحو مصدر الضوء. قياس مستشعر الهاتف تقريبي.</string>
+    <string name="spectrum_info">أقوى نغمة %1$.0f هرتز · نحو %2$.0f ديسيبل · الرسم 0–5.5 كيلوهرتز</string>
 </resources>

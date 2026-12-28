@@ -23,7 +23,12 @@ public final class SoundMeter {
         void onLevel(double db);
         /** Main thread. */
         void onError(String message);
+        /** Main thread: the newest {@link #WINDOW} samples in -1..1. Only if wanted. */
+        default void onWindow(float[] samples, int sampleRate) {}
+        default boolean wantsWindow() { return false; }
     }
+
+    public static final int WINDOW = 2048;
 
     private static final int SAMPLE_RATE = 44100;
     private static final long POST_INTERVAL_NS = 200_000_000L; // ~5 Hz UI updates
@@ -61,7 +66,7 @@ public final class SoundMeter {
         thread = new Thread(() -> {
             try {
                 rec.startRecording();
-                short[] buf = new short[bufSize];
+                short[] buf = new short[Math.max(bufSize, WINDOW)];
                 long lastPostNs = 0L;
                 while (running && !Thread.interrupted()) {
                     int read = rec.read(buf, 0, buf.length);
@@ -70,6 +75,11 @@ public final class SoundMeter {
                     long now = System.nanoTime();
                     if (now - lastPostNs < POST_INTERVAL_NS) continue;
                     lastPostNs = now;
+                    if (listener.wantsWindow() && read >= WINDOW) {
+                        final float[] window = new float[WINDOW];
+                        for (int i = 0; i < WINDOW; i++) window[i] = buf[read - WINDOW + i] / 32768f;
+                        main.post(() -> { if (running) listener.onWindow(window, SAMPLE_RATE); });
+                    }
                     final double db = dbFromSamples(buf, read);
                     main.post(() -> { if (running) listener.onLevel(db); });
                 }

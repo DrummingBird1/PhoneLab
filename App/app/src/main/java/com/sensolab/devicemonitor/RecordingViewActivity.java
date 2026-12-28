@@ -128,23 +128,10 @@ public class RecordingViewActivity extends AppCompatActivity {
         binding.spectrum.setVisibility(visibility);
         binding.spectrumInfo.setVisibility(visibility);
         if (!enough) return;
-        float mean = 0f;
-        for (int i = 0; i < FFT_SIZE; i++) mean += values[i];
-        mean /= FFT_SIZE;
-        float[] re = new float[FFT_SIZE], im = new float[FFT_SIZE];
-        for (int i = 0; i < FFT_SIZE; i++) {
-            re[i] = (float) ((values[i] - mean) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (FFT_SIZE - 1))));
-        }
-        Fft.transform(re, im);
-        float[] magnitude = new float[FFT_SIZE / 2];
-        int peak = 1;
-        for (int k = 0; k < magnitude.length; k++) {
-            magnitude[k] = (float) Math.hypot(re[k], im[k]) * 2f / FFT_SIZE;
-            if (k > 0 && magnitude[k] > magnitude[peak]) peak = k;
-        }
+        float[] magnitude = Fft.magnitudes(values, FFT_SIZE);
         binding.spectrum.setData(magnitude);
         binding.spectrumInfo.setText(getString(R.string.rec_spectrum_info,
-                peak * rate / FFT_SIZE, rate / 2f));
+                Fft.peakBin(magnitude) * rate / FFT_SIZE, rate / 2f));
     }
 
     private String columnName(int c) {

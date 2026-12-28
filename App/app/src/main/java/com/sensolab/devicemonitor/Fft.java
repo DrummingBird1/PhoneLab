@@ -40,6 +40,32 @@ public final class Fft {
     }
 
     /**
+     * Amplitude per frequency bin (length n/2) of the first {@code n} samples, after removing
+     * the mean and applying a Hann window. {@code n} must be a power of two.
+     */
+    public static float[] magnitudes(float[] samples, int n) {
+        float mean = 0f;
+        for (int i = 0; i < n; i++) mean += samples[i];
+        mean /= n;
+        float[] re = new float[n], im = new float[n];
+        for (int i = 0; i < n; i++) {
+            re[i] = (float) ((samples[i] - mean) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1))));
+        }
+        transform(re, im);
+        float[] out = new float[n / 2];
+        // The Hann window halves the amplitude, hence 4/n rather than 2/n.
+        for (int k = 0; k < out.length; k++) out[k] = (float) Math.hypot(re[k], im[k]) * 4f / n;
+        return out;
+    }
+
+    /** Index of the largest bin, ignoring the DC bin. */
+    public static int peakBin(float[] magnitudes) {
+        int peak = 1;
+        for (int k = 2; k < magnitudes.length; k++) if (magnitudes[k] > magnitudes[peak]) peak = k;
+        return peak;
+    }
+
+    /**
      * Strongest non-DC frequency (Hz) in a real signal sampled at {@code sampleRateHz}.
      * Applies a Hann window and removes the mean first. Returns 0 for a flat signal.
      * {@code samples.length} must be a power of two.

@@ -582,5 +582,15 @@
     <string name="diag_report_pdf">PDF</string>
     <string name="diag_report_text">טקסט</string>
     <string name="diag_report_failed">לא ניתן ליצור את הדוח</string>
+    <string name="tool_incline">מד שיפוע</string>
+    <string name="tool_ruler">סרגל</string>
+    <string name="tool_light">מד אור</string>
+    <string name="tool_spectrum">ספקטרום קול</string>
+    <string name="incline_hint">העמד את הטלפון על הקצה התחתון או הצמד את הצד הארוך למשטח.</string>
+    <string name="incline_detail">שיפוע הצד הארוך %1$.0f%% · הצד הקצר %2$.1f°</string>
+    <string name="ruler_calibrate">הצמד סרגל אמיתי למסך וגרור עד שהסימונים מתאימים</string>
+    <string name="light_meter_detail">EV100 %1$s · מינימום %2$.0f · מקסימום %3$.0f lx</string>
+    <string name="light_meter_hint">כוון את חזית הטלפון אל מקור האור. חיישני אור בטלפון אינם מדויקים לגמרי.</string>
+    <string name="spectrum_info">הצליל החזק ביותר %1$.0f הרץ · בערך %2$.0f dB · גרף 0–5.5 קילו־הרץ</string>
 </resources>
 
