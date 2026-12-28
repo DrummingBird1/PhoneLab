@@ -157,7 +157,9 @@ public class RecordingsFragment extends Fragment implements RecordingController.
                 .setView(input)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     String name = Recordings.cleanName(input.getText().toString());
-                    File target = name == null ? null : new File(file.getParentFile(), name);
+                    // cleanName() removes separators; checked again where the path is built.
+                    File target = name == null || name.contains("/") || name.contains("\\")
+                            || name.startsWith("..") ? null : new File(file.getParentFile(), new File(name).getName());
                     // Never overwrite another recording.
                     if (target == null || target.exists() || !file.renameTo(target)) {
                         if (getView() != null) {
