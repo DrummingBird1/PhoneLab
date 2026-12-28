@@ -35,10 +35,10 @@ export const ar: Record<string, string> = {
   "✅ Link copied!": "✅ تم نسخ الرابط!",
   "Link ready — see prompt": "الرابط جاهز — انظر النافذة",
   "Copy this link:": "انسخ هذا الرابط:",
-  "Mirrors the 24 hardware sensors in the PhoneLab Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
-    "يعكس مستشعرات العتاد الـ24 في تطبيق PhoneLab لأندرويد — بحسب ما تتيحه منصة الويب فعلًا — إضافةً إلى حاسبة رحلة مبنية على GPS.",
+  "Mirrors the 24 hardware sensors in the Senstrument Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
+    "يعكس مستشعرات العتاد الـ24 في تطبيق Senstrument لأندرويد — بحسب ما تتيحه منصة الويب فعلًا — إضافةً إلى حاسبة رحلة مبنية على GPS.",
   "Everything runs locally in your browser — no readings are sent anywhere.": "كل شيء يعمل محليًا في متصفحك — لا تُرسَل أي قراءة إلى أي مكان.",
-  "Get the PhoneLab Android app →": "احصل على تطبيق PhoneLab لأندرويد ←",
+  "Get the Senstrument Android app →": "احصل على تطبيق Senstrument لأندرويد ←",
   "Viewing a snapshot shared {when}": "عرض لقطة تمت مشاركتها في {when}",
   "The live cards below show this device, not the one that was shared.": "البطاقات المباشرة أدناه تعرض هذا الجهاز، وليس الجهاز الذي شارك اللقطة.",
   "Dismiss": "إغلاق",
@@ -50,7 +50,8 @@ export const ar: Record<string, string> = {
   "{title} path trail": "مسار {title}",
   "Enable": "تفعيل",
   "Device Snapshot": "لقطة الجهاز",
-  "SensoLab snapshot": "لقطة SensoLab",
+  "Share Text Report": "مشاركة تقرير نصي",
+  "Senstrument snapshot": "لقطة Senstrument",
   "everything stays on your device": "كل شيء يبقى على جهازك",
   "Trail will appear as fixes come in": "سيظهر المسار عند وصول المواقع",
 
@@ -257,4 +258,6 @@ export const ar: Record<string, string> = {
     "يتحقق من وجود Face ID / Touch ID / Windows Hello / قارئ بصمة عبر WebAuthn — مثل فحص القياسات الحيوية في تبويب العتاد بالتطبيق. لا يبدأ أي مصادقة.",
   "Device Posture API — reports folded/continuous state on foldable phones. Chrome/Android on supported foldables only.":
     "Device Posture API — يبيّن ما إذا كان الهاتف القابل للطي مطويًا أو مفتوحًا. فقط في Chrome لأندرويد على الأجهزة القابلة للطي المدعومة.",
+  "Stop Location": "إيقاف الموقع",
+  "Stop Microphone": "إيقاف الميكروفون",
 };

@@ -1,0 +1,1 @@
+PhoneLab is now Senstrument: new design and bottom navigation, sensor graphs, a recordings screen with analysis, 18 device tests with PDF reports, new tools (ruler, inclinometer, light meter, sound spectrum), battery lab, stress test, device details, battery widget and many fixes.

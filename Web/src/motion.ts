@@ -46,10 +46,32 @@ export function initMotion() {
   let lastStepAt = 0;
   const stepTimes: number[] = [];
 
+  const PAINT_INTERVAL_MS = 100;
+  let lastPaint = 0;
+
+  /** Step detection needs every sample; the DOM does not. */
+  function detectStep(mag: number, now: number) {
+    if (mag > STEP_HIGH && !aboveThreshold && now - lastStepAt > STEP_MIN_INTERVAL_MS) {
+      aboveThreshold = true;
+      lastStepAt = now;
+      stepCount++;
+      stepTimes.push(now);
+    } else if (mag < STEP_LOW) {
+      aboveThreshold = false;
+    }
+    while (stepTimes.length && now - stepTimes[0] > 60000) stepTimes.shift();
+  }
+
   function onMotion(e: DeviceMotionEvent) {
     const g = e.accelerationIncludingGravity;
     const lin = e.acceleration;
     const rot = e.rotationRate;
+    const now = Date.now();
+    if (g && (g.x != null || g.y != null || g.z != null)) {
+      detectStep(Math.hypot(g.x ?? 0, g.y ?? 0, g.z ?? 0), now);
+    }
+    if (now - lastPaint < PAINT_INTERVAL_MS) return;
+    lastPaint = now;
 
     if (g && (g.x != null || g.y != null || g.z != null)) {
       const x = g.x ?? 0,
@@ -80,16 +102,6 @@ export function initMotion() {
         );
       }
 
-      const now = Date.now();
-      if (mag > STEP_HIGH && !aboveThreshold && now - lastStepAt > STEP_MIN_INTERVAL_MS) {
-        aboveThreshold = true;
-        lastStepAt = now;
-        stepCount++;
-        stepTimes.push(now);
-      } else if (mag < STEP_LOW) {
-        aboveThreshold = false;
-      }
-      while (stepTimes.length && now - stepTimes[0] > 60000) stepTimes.shift();
       setStatus("steps", "live");
       setFields("steps", { count: String(stepCount), cadence: `${stepTimes.length}/min` });
       setGauge("steps", Math.min(100, (stepTimes.length / 150) * 100), String(stepCount));

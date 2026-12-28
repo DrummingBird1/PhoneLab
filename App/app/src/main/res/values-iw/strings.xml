@@ -2,46 +2,36 @@
 <resources>
     <!-- ════ אפליקציה ════ -->
     <!-- שם האפליקציה נשאר באנגלית — שם מותג -->
-    <string name="app_name">PhoneLab</string>
+    <string name="app_name">Senstrument</string>
     <string name="app_tagline">מוניטור חיישנים וניתוח חומרה</string>
     <string name="app_version_line">v%1$s  •  %2$s</string>
 
     <!-- ════ טאבים ════ -->
-    <string name="tab_sensors">חיישנים</string>
-    <string name="tab_system">מערכת</string>
-    <string name="tab_hardware">חומרה</string>
     <string name="tab_about">אודות</string>
     <string name="tab_settings">הגדרות</string>
 
     <!-- ════ מסך אודות ════ -->
-    <string name="about_title">אודות PhoneLab</string>
-    <string name="about_body">PhoneLab נותן לך גישה בזמן אמת לכל החומרה במכשיר שלך.\n\n✅  קריאות חיות מכל חיישני החומרה, כולל מדים גרפיים\n✅  8 אזורי טמפרטורה, בריאות הסוללה והספק הטעינה\n✅  בדיקת מכשיר: מגע, מסך, רמקול, מיקרופון ועוד — עם דוח לשיתוף\n✅  כלים: פלס, כיול מצפן, גלאי מתכות, מנתח רעידות\n✅  התראות מותאמות כשקריאה חוצה סף שבחרת\n✅  בנצ׳מרק, ייצוא מפרט (טקסט / JSON) והקלטת חיישנים (CSV)\n✅  ווידג׳ט, אריח בהגדרות המהירות וצבעי Material You\n✅  נתוני החיישנים שלך לא יוצאים מהמכשיר</string>
+    <string name="about_title">אודות Senstrument</string>
+    <string name="about_body">Senstrument נותן לך גישה בזמן אמת לכל החומרה במכשיר שלך.\n\n✅  קריאות חיות מכל חיישני החומרה, כולל מדים גרפיים\n✅  8 אזורי טמפרטורה, בריאות הסוללה והספק הטעינה\n✅  בדיקת מכשיר: מגע, מסך, רמקול, מיקרופון ועוד — עם דוח לשיתוף\n✅  כלים: פלס, כיול מצפן, גלאי מתכות, מנתח רעידות\n✅  התראות מותאמות כשקריאה חוצה סף שבחרת\n✅  בנצ׳מרק, ייצוא מפרט (טקסט / JSON) והקלטת חיישנים (CSV)\n✅  ווידג׳ט, אריח בהגדרות המהירות וצבעי Material You\n✅  נתוני החיישנים שלך לא יוצאים מהמכשיר</string>
     <string name="about_btn_rate">דרגו ב־Google Play</string>
     <string name="about_btn_share">שתפו עם חברים</string>
     <string name="about_btn_source">קוד המקור (GitHub)</string>
-    <string name="about_share_body_foss">כדאי לנסות את PhoneLab — מוניטור חיישנים חינמי בקוד פתוח לאנדרואיד!\n%1$s</string>
+    <string name="about_share_body_foss">כדאי לנסות את Senstrument — מוניטור חיישנים חינמי בקוד פתוח לאנדרואיד!\n%1$s</string>
     <string name="about_btn_email">משוב ותמיכה</string>
     <string name="about_made_with">נוצר באהבה ❤️  לחובבי אנדרואיד</string>
-    <string name="about_copyright">© 2026 PhoneLab</string>
-    <string name="about_share_subject">PhoneLab - מוניטור חיישני מכשיר</string>
-    <string name="about_share_body">בדקו את PhoneLab — מוניטור חיישני המכשיר האולטימטיבי לאנדרואיד!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
-    <string name="about_share_chooser">שתף את PhoneLab</string>
-    <string name="about_email_subject">משוב על PhoneLab</string>
-    <string name="about_email_chooser">שלח אימייל</string>
+    <string name="about_copyright">© 2026 Senstrument</string>
+    <string name="about_share_subject">Senstrument - מוניטור חיישני מכשיר</string>
+    <string name="about_share_body">בדקו את Senstrument — מוניטור חיישני המכשיר האולטימטיבי לאנדרואיד!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="about_share_chooser">שתף את Senstrument</string>
     <string name="about_no_browser">לא ניתן לפתוח את הדפדפן</string>
-    <string name="about_no_email_app">לא נמצאה אפליקציית דואר</string>
 
     <!-- ════ מסך הגדרות ════ -->
-    <string name="settings_title">הגדרות</string>
     <string name="settings_section_appearance">מראה</string>
-    <string name="settings_section_display_mode">מצב תצוגה</string>
     <string name="settings_section_units">מערכת יחידות</string>
     <string name="settings_section_thermal">התראות חום</string>
     <string name="settings_btn_to_dark">🌙  עבור למצב כהה</string>
     <string name="settings_btn_to_light">☀️  עבור למצב בהיר</string>
     <string name="settings_btn_to_system">🌓  עקוב אחר המערכת</string>
-    <string name="settings_btn_to_textual">📝  עבור למצב טקסטואלי</string>
-    <string name="settings_btn_to_visual">🎨  עבור למצב ויזואלי</string>
     <string name="settings_btn_to_metric">🌍  עבור ליחידות מטריות (אירופאיות)</string>
     <string name="settings_btn_to_imperial">🇺🇸  עבור ליחידות אמריקאיות</string>
     <string name="settings_btn_thermal_disable">🔕  כבה התראות</string>
@@ -49,8 +39,6 @@
     <string name="settings_now_dark">כרגע: 🌙 מצב כהה</string>
     <string name="settings_now_light">כרגע: ☀️ מצב בהיר</string>
     <string name="settings_now_system">כרגע: 🌓 עוקב אחר המערכת</string>
-    <string name="settings_now_textual">כרגע: 📝 מצב טקסטואלי</string>
-    <string name="settings_now_visual">כרגע: 🎨 מצב ויזואלי</string>
     <string name="settings_now_metric">כרגע: 🌍 מטרי\n°C · קמ״ש · מ׳ · hPa</string>
     <string name="settings_now_imperial">כרגע: 🇺🇸 אמריקאי\n°F · mph · ft · inHg</string>
     <string name="settings_now_thermal_on">כרגע: 🔔 התראות פעילות</string>
@@ -60,9 +48,7 @@
 
     <!-- ════ מסך מערכת ════ -->
     <string name="system_section_temps">טמפרטורות רכיבים</string>
-    <string name="system_section_temps_short">טמפרטורות</string>
     <string name="system_section_specs">מפרט המכשיר</string>
-    <string name="system_section_device">מכשיר</string>
     <string name="system_section_benchmark">בנצ׳מרק ביצועים</string>
     <string name="system_section_export">ייצוא</string>
     <string name="system_btn_run_benchmark">הרץ בנצ׳מרק</string>
@@ -73,22 +59,19 @@
     <string name="system_benchmark_intro">לחצו על ״הרץ בנצ׳מרק״ כדי להתחיל.\n4 שלבים: שלמים · נקודה צפה · זיכרון · מולטי־ליבה</string>
 
     <!-- ════ מסך חיישנים ════ -->
-    <string name="sensors_section_live_compass">מצפן חי</string>
-    <string name="cd_compass">חוגת מצפן חי</string>
-    <string name="cd_app_icon">אייקון אפליקציית PhoneLab</string>
+    <string name="cd_app_icon">אייקון אפליקציית Senstrument</string>
 
     <!-- ════ סטטוס כללי ════ -->
     <string name="status_not_available">לא זמין</string>
-    <string name="status_permission_needed">נדרשת הרשאה</string>
     <string name="status_na">—</string>
     <string name="status_waiting">ממתין…</string>
     <string name="status_gps_disabled">GPS כבוי</string>
 
     <!-- ════ Contextual permission requests ════ -->
-    <string name="perm_rationale_location">PhoneLab משתמשת במיקום כדי להציג מהירות וגובה GPS.</string>
-    <string name="perm_rationale_audio">PhoneLab משתמשת במיקרופון כדי למדוד רמת רעש סביבתית.</string>
-    <string name="perm_rationale_body_sensors">PhoneLab משתמשת בחיישני גוף כדי לקרוא את קצב הלב שלך.</string>
-    <string name="perm_rationale_activity_recognition">PhoneLab משתמשת בזיהוי פעילות כדי לספור את הצעדים שלך.</string>
+    <string name="perm_rationale_location">Senstrument משתמשת במיקום כדי להציג מהירות וגובה GPS.</string>
+    <string name="perm_rationale_audio">Senstrument משתמשת במיקרופון כדי למדוד רמת רעש סביבתית.</string>
+    <string name="perm_rationale_body_sensors">Senstrument משתמשת בחיישני גוף כדי לקרוא את קצב הלב שלך.</string>
+    <string name="perm_rationale_activity_recognition">Senstrument משתמשת בזיהוי פעילות כדי לספור את הצעדים שלך.</string>
     <string name="perm_rationale_continue">המשך</string>
     <string name="perm_denied_open_settings">ההרשאה נדחתה — פתח את הגדרות המערכת כדי לאשר אותה</string>
     <string name="perm_action_settings">הגדרות</string>
@@ -197,15 +180,13 @@
     <string name="hinge_state_flat">שטוח</string>
 
     <!-- ════ הקלטת CSV ════ -->
-    <string name="sensors_section_recording">הקלטת חיישנים</string>
     <string name="rec_btn_start">התחל הקלטה</string>
     <string name="rec_btn_stop">עצור · %1$s · %2$d דגימות</string>
     <string name="rec_status_idle">אין הקלטה פעילה</string>
     <string name="rec_status_active">🔴 מקליט · %1$s · %2$d דגימות</string>
-    <string name="rec_status_saved">✅ נשמר: %1$s\n%2$d דגימות — לחץ Share לשליחה</string>
-    <string name="rec_status_failed">❌ ההקלטה נכשלה: %1$s</string>
+    <string name="rec_status_saved">✅ נשמר: %1$s\n%2$d דגימות</string>
     <string name="rec_csv_header">timestamp_ns,sensor,v1,v2,v3,v4,v5,v6</string>
-    <string name="rec_share_subject">הקלטת חיישנים מ-PhoneLab</string>
+    <string name="rec_share_subject">הקלטת חיישנים מ-Senstrument</string>
     <string name="rec_notif_channel_name">הקלטת חיישנים</string>
     <string name="rec_notif_channel_desc">מציגה התראה מתמשכת בזמן הקלטת נתוני חיישנים</string>
     <string name="rec_notif_title">מקליט נתוני חיישנים</string>
@@ -284,7 +265,7 @@
     <string name="export_success">✅ יוצא: %1$s\nנשמר ב-Documents/</string>
     <string name="export_failed">❌ הייצוא נכשל: %1$s</string>
     <string name="export_chooser">ייצוא / שיתוף מפרט</string>
-    <string name="export_share_subject">מפרט מערכת PhoneLab</string>
+    <string name="export_share_subject">מפרט מערכת Senstrument</string>
     <!-- S2: אזהרת פרטיות שמופיעה אחרי ייצוא -->
     <string name="export_privacy_note">ℹ️ הקובץ מכיל מודל מכשיר, ABI ונתוני טמפרטורה — שיתופו חושף טביעת אצבע של הטלפון.</string>
 
@@ -311,8 +292,7 @@
 
     <!-- ════ v1.3: tools, device check, alerts, battery health ════ -->
     <string name="tab_tools">כלים</string>
-    <string name="tab_diagnostics">בדיקת מכשיר</string>
-    <string name="about_btn_web">PhoneLab Web (גרסת דפדפן)</string>
+    <string name="about_btn_web">Senstrument Web (גרסת דפדפן)</string>
     <string name="settings_dynamic_color">שימוש בצבעי הטפט (Material You)</string>
     <string name="settings_app_language">שפת האפליקציה</string>
     <string name="settings_section_alerts">התראות חיישנים מותאמות</string>
@@ -324,7 +304,7 @@
     <string name="settings_alerts_delete">מחיקת התראה</string>
     <string name="settings_section_battery_history">היסטוריית סוללה</string>
     <string name="settings_battery_history">תיעוד רמת הסוללה ברקע</string>
-    <string name="settings_battery_history_desc">דגימה אחת בערך כל 15 דקות, ל־24 השעות האחרונות, נשמרת רק במכשיר הזה.</string>
+    <string name="settings_battery_history_desc">דגימה אחת בערך כל 15 דקות, ל־7 הימים האחרונים, נשמרת רק במכשיר הזה.</string>
     <string name="settings_battery_history_clear">ניקוי ההיסטוריה</string>
     <string name="settings_battery_history_cleared">היסטוריית הסוללה נמחקה</string>
     <string name="alert_metric_cpu_temp">טמפרטורת המעבד</string>
@@ -351,12 +331,6 @@
     <string name="temp_state_warm">חם</string>
     <string name="temp_state_hot">לוהט</string>
     <string name="battery_charging_via">בטעינה %1$s</string>
-    <string name="sensors_section_motion">תנועה</string>
-    <string name="sensors_section_orientation">כיוון</string>
-    <string name="sensors_section_environment">סביבה</string>
-    <string name="sensors_section_activity">פעילות וגוף</string>
-    <string name="sensors_section_location">מיקום</string>
-    <string name="gauge_tilt_title">הטיה</string>
     <string name="geomag_detail">ללא ג׳ירוסקופ — חוסך סוללה</string>
     <string name="linear_accel_detail">ללא כבידה</string>
     <string name="game_rotation_detail">ללא מגנטומטר — כיוון יחסי</string>
@@ -373,7 +347,6 @@
     <string name="spec_gpu">מעבד גרפי</string>
     <string name="spec_cores_unit">ליבות</string>
     <string name="spec_free_pct">%1$s פנויים · %2$s</string>
-    <string name="spec_free_of">%1$s פנויים מתוך %2$s</string>
     <string name="hw_cpu_peak">הליבה המהירה כרגע</string>
     <string name="hw_batt_health">בריאות</string>
     <string name="hw_batt_power">הספק</string>
@@ -422,14 +395,14 @@
     <string name="vibration_hint">הניחו את הטלפון על המשטח הרוטט. התדר הוא הרכיב החזק ביותר (FFT).</string>
     <string name="diag_header_title">בדיקת מכשיר</string>
     <string name="diag_header_body">קונים או מוכרים טלפון יד שנייה? הריצו את הבדיקות המהירות האלה ושתפו דוח עבר/נכשל.</string>
-    <string name="diag_btn_start_all">התחל בדיקה מלאה</string>
+    <string name="diag_btn_start_all">התחל בדיקה</string>
     <string name="diag_btn_share">שיתוף הדוח</string>
     <string name="diag_btn_reset">איפוס</string>
     <string name="diag_reset_confirm">למחוק את כל תוצאות הבדיקות?</string>
     <string name="diag_section_tests">בדיקות</string>
     <string name="diag_summary">%1$d עברו · %2$d נכשלו · %3$d דולגו · %4$d לא הורצו</string>
-    <string name="diag_report_title">בדיקת מכשיר של PhoneLab</string>
-    <string name="diag_report_footer">נוצר עם PhoneLab v%1$s — כל הבדיקות רצו על המכשיר עצמו.</string>
+    <string name="diag_report_title">בדיקת מכשיר של Senstrument</string>
+    <string name="diag_report_footer">נוצר עם Senstrument v%1$s — כל הבדיקות רצו על המכשיר עצמו.</string>
     <string name="diag_result_not_run">לא הורצה</string>
     <string name="diag_result_pass">עברה</string>
     <string name="diag_result_fail">נכשלה</string>
@@ -485,5 +458,143 @@
     <string name="diag_sensors_instructions">בודק שכל חיישן מדווח נתונים — השאירו את הטלפון יציב.</string>
     <string name="diag_battery_title">בריאות הסוללה</string>
     <string name="diag_battery_desc">מצב בריאות, מחזורי טעינה, קיבולת משוערת</string>
+    <string name="rec_saved_title">ההקלטה נשמרה. הקש לשיתוף</string>
+    <string name="diag_btn_stop_run">עצור בדיקה מלאה</string>
+    <string name="alert_foreground_only">נבדק רק כש-Senstrument פתוחה</string>
+    <string name="group_motion">תנועה</string>
+    <string name="group_orientation">כיוון</string>
+    <string name="group_environment">סביבה</string>
+    <string name="group_location">מיקום</string>
+    <string name="group_body">גוף</string>
+    <string name="group_other">אחר</string>
+    <string name="group_raw">חיישנים גולמיים</string>
+    <string name="sensor_baro_altitude">גובה לפי ברומטר</string>
+    <string name="baro_altitude_detail">הערכה לפי לחץ האוויר</string>
+    <string name="measure_search">חיפוש</string>
+    <string name="measure_tools">כלים</string>
+    <string name="card_move_up">הזז קדימה</string>
+    <string name="card_move_down">הזז אחורה</string>
+    <string name="card_hide">הסתר</string>
+    <string name="card_show_hidden">הצג כרטיסים מוסתרים</string>
+    <string name="graph_empty">עדיין אין נתונים</string>
+    <string name="graph_summary">גרף. נמוך ביותר %1$s, גבוה ביותר %2$s, אחרון %3$s</string>
+    <string name="stat_min">מינימום</string>
+    <string name="stat_avg">ממוצע</string>
+    <string name="stat_max">מקסימום</string>
+    <string name="detail_freeze">הקפא</string>
+    <string name="detail_resume">המשך</string>
+    <string name="detail_reset">אפס</string>
+    <string name="detail_zoom_hint">צביטה להגדלה, גרירה לגלילה</string>
+    <string name="nav_back">חזרה</string>
+    <string name="tab_measure">מדידה</string>
+    <string name="tab_check">בדיקה</string>
+    <string name="tab_record">הקלטה</string>
+    <string name="tab_monitor">מעקב</string>
+    <string name="tab_device">המכשיר</string>
+    <string name="rec_mark">סמן את הרגע</string>
+    <string name="rec_marked">נוסף סימון</string>
+    <string name="rec_setup">מה להקליט</string>
+    <string name="rec_sensors">חיישנים</string>
+    <string name="rec_sensors_count">חיישנים: %1$d</string>
+    <string name="rec_rate">קצב</string>
+    <string name="rec_rate_now">קצב: %1$s</string>
+    <string name="rec_rate_slow">איטי (חוסך סוללה)</string>
+    <string name="rec_rate_normal">רגיל</string>
+    <string name="rec_rate_fast">מהיר</string>
+    <string name="rec_wait_motion">התחל לכתוב כשהטלפון זז</string>
+    <string name="rec_waiting_motion">מוכן: ממתין לתנועה</string>
+    <string name="rec_saved_list">הקלטות שמורות</string>
+    <string name="rec_none">עדיין לא הוקלט כלום</string>
+    <string name="rec_actions">פעולות להקלטה</string>
+    <string name="rec_share">שתף</string>
+    <string name="rec_rename">שנה שם</string>
+    <string name="rec_rename_failed">לא ניתן לשנות שם. ייתכן שהשם תפוס.</string>
+    <string name="rec_compare">השווה ל…</string>
+    <string name="rec_compare_none">אין הקלטה נוספת להשוואה</string>
+    <string name="rec_delete">מחק</string>
+    <string name="rec_delete_confirm">למחוק את %1$s? אין אפשרות לשחזר.</string>
+    <string name="rec_delete_failed">לא ניתן למחוק את הקובץ</string>
+    <string name="rec_empty_file">בהקלטה הזו אין נתונים קריאים</string>
+    <string name="rec_summary">%1$s · %2$d דגימות · %3$.1f הרץ · %4$d סימונים</string>
+    <string name="rec_magnitude">עוצמה</string>
+    <string name="rec_spectrum">ספקטרום תדרים</string>
+    <string name="rec_spectrum_info">החזק ביותר: %1$.2f הרץ · הגרף מ־0 עד %2$.1f הרץ</string>
+    <string name="diag_earpiece_title">אפרכסת</string>
+    <string name="diag_earpiece_desc">צליל דרך רמקול השיחה</string>
+    <string name="diag_earpiece_instructions">קרב את הטלפון לאוזן. נשמע צליל ברור מהרמקול העליון?</string>
+    <string name="diag_stereo_title">רמקול שמאלי וימני</string>
+    <string name="diag_stereo_desc">צד אחד בכל פעם</string>
+    <string name="diag_stereo_instructions">החזק את הטלפון לרוחב. הצליל עבר מצד אחד לשני?</string>
+    <string name="diag_stereo_left">שמאל</string>
+    <string name="diag_stereo_right">ימין</string>
+    <string name="diag_camera_title">מצלמות</string>
+    <string name="diag_camera_desc">כל העדשות, באפליקציית המצלמה</string>
+    <string name="diag_camera_instructions">פתח את המצלמה, צלם עם כל עדשה ועם המצלמה הקדמית וחזור לכאן. חפש כתמים, טשטוש וסדקים.</string>
+    <string name="diag_action_camera">פתח מצלמה</string>
+    <string name="diag_charging_title">טעינה</string>
+    <string name="diag_charging_desc">שקע טעינה או טעינה אלחוטית</string>
+    <string name="diag_charging_instructions">חבר מטען או הנח על משטח אלחוטי. אם הטלפון כבר בטעינה, הבדיקה עוברת מיד.</string>
+    <string name="diag_gps_title">GPS</string>
+    <string name="diag_gps_desc">מקבל מיקום</string>
+    <string name="diag_gps_instructions">עמוד ליד חלון או בחוץ. הבדיקה עוברת במיקום הראשון, וזה יכול לקחת דקה.</string>
+    <string name="diag_gps_status">לוויינים בטווח: %1$d</string>
+    <string name="diag_gps_note">מיקום מ־%1$d לוויינים, ±%2$.0f מ׳</string>
+    <string name="diag_nfc_title">NFC</string>
+    <string name="diag_nfc_desc">קורא תג או כרטיס</string>
+    <string name="diag_nfc_instructions">הצמד כרטיס ללא מגע או תג NFC לגב הטלפון. שום דבר מהכרטיס לא נקרא ולא נשמר.</string>
+    <string name="diag_nfc_off">‏NFC כבוי</string>
+    <string name="diag_action_settings">פתח הגדרות</string>
+    <string name="diag_biometric_title">טביעת אצבע או פנים</string>
+    <string name="diag_biometric_desc">חיישן הזיהוי מגיב</string>
+    <string name="diag_biometric_instructions">אשר בטביעת אצבע או בזיהוי פנים.</string>
+    <string name="diag_note_no_biometric">לא מוגדרת במכשיר טביעת אצבע או זיהוי פנים</string>
+    <string name="diag_note_no_hardware">לא קיים במכשיר הזה</string>
+    <string name="diag_display_next">הצג את הצבע הבא</string>
+    <string name="diag_track_quick">בדיקה מהירה</string>
+    <string name="diag_track_full">בדיקה מלאה</string>
+    <string name="diag_track_buying">קניית טלפון משומש</string>
+    <string name="diag_track_item">%1$s · %2$d בדיקות</string>
+    <string name="diag_history">בדיקות קודמות</string>
+    <string name="diag_history_empty">ריצות שהושלמו יופיעו כאן</string>
+    <string name="diag_changed">השתנה: %1$s עכשיו %2$s</string>
+    <string name="diag_score">ציון %1$d%% (%2$d מתוך %3$d עברו)</string>
+    <string name="diag_report_image">תמונה</string>
+    <string name="diag_report_pdf">PDF</string>
+    <string name="diag_report_text">טקסט</string>
+    <string name="diag_report_failed">לא ניתן ליצור את הדוח</string>
+    <string name="tool_incline">מד שיפוע</string>
+    <string name="tool_ruler">סרגל</string>
+    <string name="tool_light">מד אור</string>
+    <string name="tool_spectrum">ספקטרום קול</string>
+    <string name="incline_hint">הנח אחד מקצות הטלפון על המשטח שאתה מודד.</string>
+    <string name="incline_detail">שיפוע %1$.0f%% · צד ארוך %2$.1f° · צד קצר %3$.1f°</string>
+    <string name="ruler_calibrate">הצמד סרגל אמיתי למסך וגרור עד שהסימונים מתאימים</string>
+    <string name="light_meter_detail">EV100 %1$s · מינימום %2$.0f · מקסימום %3$.0f lx</string>
+    <string name="light_meter_hint">כוון את חזית הטלפון אל מקור האור. חיישני אור בטלפון אינם מדויקים לגמרי.</string>
+    <string name="spectrum_info">הצליל החזק ביותר %1$.0f הרץ · בערך %2$.0f dB · גרף 0–5.5 קילו־הרץ</string>
+    <string name="battery_lab">מעבדת סוללה</string>
+    <string name="battery_session">מאז הפתיחה (%1$s): %2$d%% · עברו %3$.1f mAh</string>
+    <string name="battery_week">רמת הסוללה ב־7 הימים האחרונים</string>
+    <string name="battery_drain">צריכה ממוצעת: %1$.1f%% לשעה, בערך %2$.0f שעות מטעינה מלאה</string>
+    <string name="battery_drain_unknown">עדיין אין מספיק היסטוריה. היא מתמלאת כשהיסטוריית הסוללה מופעלת.</string>
+    <string name="stress_test">בדיקת עומס</string>
+    <string name="stress_intro">מריץ את כל הליבות בעומס מלא במשך %1$d דקות כדי לראות אם הטלפון מאט כשהוא מתחמם. נעצר ב־%2$d°C בסוללה או %3$d°C במעבד. הטלפון יתחמם ויצרוך סוללה.</string>
+    <string name="stress_start">התחל</string>
+    <string name="stress_stop">עצור</string>
+    <string name="stress_stopped">נעצר</string>
+    <string name="stress_done">הסתיים</string>
+    <string name="stress_too_hot">נעצר: הטמפרטורה הגיעה לגבול</string>
+    <string name="stress_already_hot">הטלפון כבר חם מדי. תן לו להתקרר קודם.</string>
+    <string name="stress_sustained">שמר על %1$d%% מהמהירות המרבית</string>
+    <string name="stress_speed">מהירות</string>
+    <string name="stress_temperature">טמפרטורה (°C)</string>
+    <string name="details_title">כל פרטי המכשיר</string>
+    <string name="details_share">שתף את הפרטים</string>
+    <string name="bench_storage">אחסון: כתיבה %1$d MB/s · קריאה %2$d MB/s</string>
+    <string name="widget_battery_label">סוללה</string>
+    <string name="about_btn_crash">שתף את דוח הקריסה האחרון</string>
+    <string name="welcome_title">ברוכים הבאים ל־Senstrument</string>
+    <string name="welcome_body">\u200FPhoneLab נקרא עכשיו Senstrument.\n\n• מדידה: כל החיישנים, עם היסטוריה וגרפים\n• בדיקה: בודקים את החומרה, למשל לפני קניית טלפון משומש\n• הקלטה: שומרים מדידות ומסתכלים עליהן אחר כך\n\nהכול נשאר בטלפון: לאפליקציה אין גישה לאינטרנט. הרשאה מתבקשת רק כשלוחצים על משהו שצריך אותה.</string>
+    <string name="welcome_ok">בוא נתחיל</string>
 </resources>
 

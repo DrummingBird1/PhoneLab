@@ -35,6 +35,18 @@ public final class Formatters {
         return gigabytes(bytes) + " GB";
     }
 
+    /** The number a formatted value starts with ("48.8", "12°"), or {@code fallback}. */
+    public static float leadingNumber(String s, float fallback) {
+        if (s == null) return fallback;
+        int end = 0;
+        while (end < s.length() && "+-.0123456789".indexOf(s.charAt(end)) >= 0) end++;
+        try {
+            return Float.parseFloat(s.substring(0, end));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
     /**
      * Escape one CSV field: wrap in double quotes and double any internal quote
      * iff it contains a comma, quote, CR or LF. RFC-4180 style.

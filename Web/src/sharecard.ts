@@ -21,19 +21,19 @@ export const STATS: Stat[] = [
 ];
 
 function drawRadarMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
-  ctx.strokeStyle = "#6ee7ff";
+  ctx.strokeStyle = "#4fd8c4";
   ctx.lineWidth = r * 0.1;
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = "#a78bfa";
+  ctx.strokeStyle = "#7fb5ad";
   ctx.globalAlpha = 0.6;
   ctx.lineWidth = r * 0.06;
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.6, 0, Math.PI * 2);
   ctx.stroke();
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "#6ee7ff";
+  ctx.fillStyle = "#4fd8c4";
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.18, 0, Math.PI * 2);
   ctx.fill();
@@ -49,19 +49,19 @@ export function exportShareCard() {
   if (!ctx) return;
 
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#0d1220");
-  bg.addColorStop(1, "#090c15");
+  bg.addColorStop(0, "#14181a");
+  bg.addColorStop(1, "#0e1112");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   const glow = ctx.createRadialGradient(W * 0.18, H * 0.06, 0, W * 0.18, H * 0.06, 620);
-  glow.addColorStop(0, "rgba(110,231,255,0.15)");
-  glow.addColorStop(1, "rgba(110,231,255,0)");
+  glow.addColorStop(0, "rgba(79, 216, 196,0.15)");
+  glow.addColorStop(1, "rgba(79, 216, 196,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
   const glow2 = ctx.createRadialGradient(W * 0.95, H * 0.9, 0, W * 0.95, H * 0.9, 500);
-  glow2.addColorStop(0, "rgba(167,139,250,0.14)");
-  glow2.addColorStop(1, "rgba(167,139,250,0)");
+  glow2.addColorStop(0, "rgba(79, 216, 196,0.14)");
+  glow2.addColorStop(1, "rgba(79, 216, 196,0)");
   ctx.fillStyle = glow2;
   ctx.fillRect(0, 0, W, H);
 
@@ -76,8 +76,8 @@ export function exportShareCard() {
   ctx.textAlign = "start";
   ctx.fillStyle = "#eef2ff";
   ctx.font = "800 46px -apple-system, 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("SensoLab", fromStart(148), 84);
-  ctx.fillStyle = "#6ee7ff";
+  ctx.fillText("Senstrument", fromStart(148), 84);
+  ctx.fillStyle = "#4fd8c4";
   ctx.font = "600 22px -apple-system, 'Segoe UI', Arial, sans-serif";
   ctx.fillText(t("Device Snapshot"), fromStart(150), 122);
 
@@ -139,7 +139,7 @@ export function exportShareCard() {
     ctx.fillText(truncated, valueX, y + 142);
     if (stat.unit) {
       ctx.font = unitFont;
-      ctx.fillStyle = "#6ee7ff";
+      ctx.fillStyle = "#4fd8c4";
       ctx.fillText(stat.unit, valueX + valueW + 10, y + 142);
     }
     ctx.direction = dir;
@@ -153,16 +153,17 @@ export function exportShareCard() {
 
   canvas.toBlob(async (blob) => {
     if (!blob) return;
-    const filename = `SensoLab-snapshot-${Date.now()}.png`;
+    const filename = `Senstrument-snapshot-${Date.now()}.png`;
     const file = new File([blob], filename, { type: "image/png" });
 
     const nav = navigator as any;
     if (nav.share && nav.canShare?.({ files: [file] })) {
       try {
-        await nav.share({ files: [file], title: t("SensoLab snapshot") });
+        await nav.share({ files: [file], title: t("Senstrument snapshot") });
         return;
-      } catch {
-        // User cancelled the share sheet, or it failed — fall through to a plain download.
+      } catch (err) {
+        // Cancelled by the user: do nothing. Any other failure falls back to a download.
+        if ((err as Error)?.name === "AbortError") return;
       }
     }
 

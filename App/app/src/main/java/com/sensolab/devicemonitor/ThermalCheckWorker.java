@@ -41,6 +41,7 @@ public class ThermalCheckWorker extends Worker {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, CpuTempWidgetProvider.class));
         for (int id : ids) CpuTempWidgetProvider.updateWidget(ctx, mgr, id);
+        BatteryWidgetProvider.updateAll(ctx);
         return Result.success();
     }
 
@@ -62,6 +63,7 @@ public class ThermalCheckWorker extends Worker {
 
     private static boolean hasActiveWidgets(Context ctx) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-        return mgr.getAppWidgetIds(new ComponentName(ctx, CpuTempWidgetProvider.class)).length > 0;
+        return mgr.getAppWidgetIds(new ComponentName(ctx, CpuTempWidgetProvider.class)).length > 0
+                || BatteryWidgetProvider.ids(ctx).length > 0;
     }
 }

@@ -1,42 +1,41 @@
-PhoneLab shows what your phone's hardware is doing right now: every sensor, temperature and system stat, live, in one app.
+Senstrument (formerly PhoneLab) turns your phone into a measuring instrument: see what every sensor reads, test the hardware, record data and study it later.
 
-<b>Sensors</b>
+<b>Measure</b>
 <ul>
-<li>Live readings from up to 24 hardware sensors: accelerometer, gyroscope, magnetometer, gravity, rotation vectors, barometer, light, proximity, humidity, ambient temperature, heart rate, step counter, hinge angle and more</li>
-<li>GPS speed and altitude, plus a sound-level meter</li>
-<li>Textual cards with full precision, or a visual mode with gauges and a live compass</li>
-<li>Record a session to CSV; recording keeps running in the background</li>
-</ul>
-
-<b>System and hardware</b>
-<ul>
-<li>8 thermal zones (CPU, GPU, battery, skin, modem, Wi-Fi, charger, NPU) with a CPU temperature trend</li>
-<li>Battery health: status, charging power in watts, estimated capacity, charge cycles and a 24-hour level history</li>
-<li>Per-core CPU frequencies, display refresh rate and HDR, hardware capabilities</li>
-<li>Device specs including the GPU, with text or JSON export</li>
-<li>A 4-phase CPU benchmark</li>
+<li>Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level</li>
+<li>Full-screen graph per sensor with pinch zoom</li>
+<li>Search, reorder and hide cards</li>
 </ul>
 
 <b>Tools</b>
 <ul>
-<li>Bubble level</li>
-<li>Compass calibration</li>
-<li>Magnetometer metal detector</li>
-<li>Vibration seismograph with frequency analysis</li>
+<li>Bubble level, inclinometer and screen ruler</li>
+<li>Compass calibration and metal detector</li>
+<li>Light meter, vibration and sound spectrum</li>
 </ul>
 
 <b>Device check</b>
-Buying or selling a used phone? Run 11 guided tests (touch screen, multi-touch, display, speaker, microphone, vibration, volume buttons, proximity, flashlight, motion sensors and battery) and share a pass/fail report.
-
-<b>Alerts and extras</b>
 <ul>
-<li>Custom alerts when a reading crosses your threshold, and CPU temperature alerts</li>
-<li>Home-screen widget and Quick Settings tile for CPU temperature</li>
-<li>Material 3 design, dark and light themes, optional Material You colors</li>
-<li>English, Hebrew, Spanish and Arabic; metric or imperial units</li>
+<li>18 guided tests in a quick, full or used-phone-buying track</li>
+<li>Keeps past results and shares a report as text, picture or PDF</li>
+</ul>
+
+<b>Record</b>
+<ul>
+<li>Choose sensors and rate, add markers, or start when the phone moves</li>
+<li>View, compare and analyse recordings in the app, or share them as CSV</li>
+</ul>
+
+<b>Monitor and device</b>
+<ul>
+<li>Battery lab: charge and discharge rate and a week of history</li>
+<li>Stress test that shows thermal slowdown and stops at a temperature limit</li>
+<li>Temperatures, CPU frequencies, benchmark including storage speed</li>
+<li>Cameras, codecs, display modes, DRM level and every sensor, as shareable text</li>
+<li>Alerts, widgets for CPU temperature and battery, Quick Settings tile</li>
 </ul>
 
 <b>Privacy</b>
-No ads, no account, no tracking. This build has no internet permission, so your sensor data never leaves your device. Permissions are requested only when you tap a feature that needs them.
+No ads, no account, no tracking and no internet permission: your data cannot leave the phone unless you share it. Permissions are asked only when you use a feature that needs them.
 
-Sensors available vary by device; the app clearly marks what your hardware doesn't have.
+Available sensors differ between devices; the app marks what yours lacks. English, Hebrew, Spanish and Arabic. Free and open source (GPL-3.0). Built with the help of AI and reviewed by the developer.

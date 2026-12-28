@@ -6,15 +6,16 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Rolling 24 h battery log (level + temperature), one sample per background-worker tick
- * (~15 min → up to 96 rows). Stored as newline-separated "epochMs|level|tempDeciC" rows in
+ * Rolling seven-day battery log (level + temperature), one sample per background-worker tick
+ * (~15 min → up to 672 rows). Stored as newline-separated "epochMs|level|tempDeciC" rows in
  * SharedPreferences — tiny, and nothing ever leaves the device.
  */
 public final class BatteryHistory {
     private BatteryHistory() {}
 
     static final String KEY = "battery_history";
-    static final int MAX_ROWS = 96;
+    static final int MAX_ROWS = 96 * 7;
+    public static final long DAY_MS = 24 * 60 * 60 * 1000L;
     /** Skip a sample if the previous one is younger than this (app-open + worker overlap). */
     private static final long MIN_SPACING_MS = 10 * 60 * 1000L;
 
@@ -39,6 +40,31 @@ public final class BatteryHistory {
     /** Oldest first. */
     public static List<Sample> load(Context ctx) {
         return parse(AppPrefs.get(ctx).getString(KEY, ""));
+    }
+
+    /** Samples newer than {@code since}, oldest first. */
+    static List<Sample> since(List<Sample> rows, long since) {
+        List<Sample> out = new ArrayList<>();
+        for (Sample s : rows) if (s.timeMs >= since) out.add(s);
+        return out;
+    }
+
+    /**
+     * Average discharge in percent per hour over every gap where the level fell, or NaN with
+     * under half an hour of discharging data. Gaps longer than an hour are ignored: the
+     * phone may have been charged in between.
+     */
+    static float drainPerHour(List<Sample> rows) {
+        long time = 0;
+        int drop = 0;
+        for (int i = 1; i < rows.size(); i++) {
+            long dt = rows.get(i).timeMs - rows.get(i - 1).timeMs;
+            int dl = rows.get(i - 1).level - rows.get(i).level;
+            if (dl < 0 || dt <= 0 || dt > 60 * 60 * 1000L) continue;
+            time += dt;
+            drop += dl;
+        }
+        return time < 30 * 60 * 1000L ? Float.NaN : drop * 3_600_000f / time;
     }
 
     public static void clear(Context ctx) {

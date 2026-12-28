@@ -1,21 +1,30 @@
 package com.sensolab.devicemonitor;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.sensolab.devicemonitor.databinding.FragmentDiagnosticsBinding;
 import com.sensolab.devicemonitor.databinding.ItemDiagTestBinding;
+import java.io.File;
+import java.io.IOException;
+import java.text.DateFormat;
+import java.util.Date;
+import java.util.List;
 
 /**
  * "Check this phone" mode: guided hardware tests (touch, display, speaker, mic, vibration,
@@ -29,6 +38,8 @@ public class DiagnosticsFragment extends Fragment {
     private FragmentDiagnosticsBinding binding;
     /** Index of the next test in a "Start full check" run, or -1 when not running a sequence. */
     private int sequenceIndex = -1;
+    private DiagTrack track = DiagTrack.FULL;
+    private static final String STATE_TRACK = "sequence_track";
 
     private final ActivityResultLauncher<Intent> runTest = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), this::onTestFinished);
@@ -36,12 +47,13 @@ public class DiagnosticsFragment extends Fragment {
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inf, @Nullable ViewGroup c, @Nullable Bundle s) {
         binding = FragmentDiagnosticsBinding.inflate(inf, c, false);
-        if (s != null) sequenceIndex = s.getInt(STATE_SEQUENCE, -1);
-        binding.btnDiagStart.setOnClickListener(v -> {
-            sequenceIndex = 0;
-            launchNext();
-        });
-        binding.btnDiagShare.setOnClickListener(v -> shareReport());
+        if (s != null) {
+            sequenceIndex = s.getInt(STATE_SEQUENCE, -1);
+            track = DiagTrack.values()[s.getInt(STATE_TRACK, DiagTrack.FULL.ordinal())];
+        }
+        binding.btnDiagStart.setOnClickListener(v -> chooseTrack());
+        binding.btnDiagShare.setOnClickListener(v -> chooseReport());
+        binding.btnDiagHistory.setOnClickListener(v -> showHistory());
         binding.btnDiagReset.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
                 .setMessage(R.string.diag_reset_confirm)
                 .setPositiveButton(R.string.diag_btn_reset, (d, w) -> {
@@ -56,6 +68,7 @@ public class DiagnosticsFragment extends Fragment {
     @Override public void onSaveInstanceState(@NonNull Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt(STATE_SEQUENCE, sequenceIndex);
+        out.putInt(STATE_TRACK, track.ordinal());
     }
 
     @Override public void onResume() {
@@ -119,19 +132,101 @@ public class DiagnosticsFragment extends Fragment {
             return;
         }
         sequenceIndex++;
-        if (sequenceIndex >= DiagTest.values().length) {
+        if (sequenceIndex >= track.size()) {
             sequenceIndex = -1;
+            DiagnosticsStore.archive(requireContext());
             return;
         }
         launchNext();
     }
 
     private void launchNext() {
-        if (sequenceIndex < 0 || sequenceIndex >= DiagTest.values().length) return;
-        runTest.launch(DiagnosticTestActivity.intent(requireContext(), DiagTest.values()[sequenceIndex]));
+        if (sequenceIndex < 0 || sequenceIndex >= track.size()) return;
+        runTest.launch(DiagnosticTestActivity.sequenceIntent(requireContext(), track.get(sequenceIndex)));
     }
 
-    private void shareReport() {
+    private void chooseTrack() {
+        CharSequence[] names = new CharSequence[DiagTrack.values().length];
+        for (DiagTrack t : DiagTrack.values()) {
+            names[t.ordinal()] = getString(R.string.diag_track_item, getString(t.title), t.size());
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.diag_btn_start_all)
+                .setItems(names, (d, which) -> {
+                    // A new run starts clean, so the report never mixes two runs or two phones.
+                    DiagnosticsStore.clear(requireContext());
+                    render();
+                    track = DiagTrack.values()[which];
+                    sequenceIndex = 0;
+                    launchNext();
+                })
+                .show();
+    }
+
+    private void chooseReport() {
+        CharSequence[] kinds = {getString(R.string.diag_report_image), getString(R.string.diag_report_pdf),
+                getString(R.string.diag_report_text)};
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.diag_btn_share)
+                .setItems(kinds, (d, which) -> {
+                    if (which == 2) shareText();
+                    else shareFile(which == 1);
+                })
+                .show();
+    }
+
+    private void shareFile(boolean pdf) {
+        Context ctx = requireContext();
+        try {
+            File file = pdf ? ReportRenderer.pdf(ctx) : ReportRenderer.png(ctx);
+            Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
+            Intent send = new Intent(Intent.ACTION_SEND)
+                    .setType(pdf ? "application/pdf" : "image/png")
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            send.setClipData(ClipData.newRawUri("", uri));
+            startActivity(Intent.createChooser(send, getString(R.string.diag_btn_share)));
+        } catch (IOException e) {
+            Toast.makeText(ctx, R.string.diag_report_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showHistory() {
+        List<DiagHistory.Entry> history = DiagnosticsStore.history(requireContext());
+        StringBuilder sb = new StringBuilder();
+        DateFormat format = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
+        for (int i = 0; i < history.size(); i++) {
+            DiagHistory.Entry e = history.get(i);
+            int pass = 0, fail = 0;
+            for (String r : e.results.values()) {
+                if (DiagnosticsStore.Result.PASS.name().equals(r)) pass++;
+                else if (DiagnosticsStore.Result.FAIL.name().equals(r)) fail++;
+            }
+            sb.append(format.format(new Date(e.time))).append('\n')
+              .append(getString(R.string.diag_score, Math.max(DiagHistory.score(pass, fail), 0), pass, pass + fail));
+            if (i + 1 < history.size()) {
+                for (String name : DiagHistory.changed(e, history.get(i + 1))) {
+                    DiagTest test = testNamed(name);
+                    if (test == null) continue;
+                    DiagnosticsStore.Result now = DiagnosticsStore.Result.valueOf(e.results.get(name));
+                    sb.append('\n').append(getString(R.string.diag_changed, getString(test.title), getString(now.label)));
+                }
+            }
+            sb.append("\n\n");
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.diag_history)
+                .setMessage(history.isEmpty() ? getString(R.string.diag_history_empty) : sb.toString().trim())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    @Nullable private static DiagTest testNamed(String name) {
+        for (DiagTest t : DiagTest.values()) if (t.name().equals(name)) return t;
+        return null;
+    }
+
+    private void shareText() {
         Intent i = new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.diag_report_title))

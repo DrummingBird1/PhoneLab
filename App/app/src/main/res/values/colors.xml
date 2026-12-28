@@ -1,52 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- LIGHT theme (default / day mode) — Material 3 color roles around the brand blue -->
-    <color name="primary">#1565C0</color>
+    <color name="primary">#006B5E</color>
     <color name="onPrimary">#FFFFFF</color>
-    <color name="primaryContainer">#D6E3FF</color>
-    <color name="onPrimaryContainer">#001B3E</color>
-    <color name="secondary">#545F71</color>
+    <color name="primaryContainer">#B4EFE3</color>
+    <color name="onPrimaryContainer">#00201B</color>
+    <color name="secondary">#4A635E</color>
     <color name="onSecondary">#FFFFFF</color>
-    <color name="secondaryContainer">#D8E3F8</color>
-    <color name="onSecondaryContainer">#111C2B</color>
-    <color name="tertiary">#006A60</color>
+    <color name="secondaryContainer">#CDE8E1</color>
+    <color name="onSecondaryContainer">#06201B</color>
+    <color name="tertiary">#3F5F90</color>
     <color name="onTertiary">#FFFFFF</color>
-    <color name="tertiaryContainer">#9EF2E4</color>
-    <color name="onTertiaryContainer">#00201C</color>
+    <color name="tertiaryContainer">#D6E3FF</color>
+    <color name="onTertiaryContainer">#001B3E</color>
     <color name="error">#BA1A1A</color>
     <color name="onError">#FFFFFF</color>
     <color name="errorContainer">#FFDAD6</color>
     <color name="onErrorContainer">#410002</color>
 
-    <color name="background">#F0F4F8</color>
-    <color name="surface">#F0F4F8</color>
-    <color name="onSurface">#1A1A2E</color>
-    <color name="surfaceVariant">#E3EAF4</color>
-    <color name="onSurfaceVariant">#4A5568</color>
+    <color name="background">#F4F5F6</color>
+    <color name="surface">#F4F5F6</color>
+    <color name="onSurface">#171A1C</color>
+    <color name="surfaceVariant">#E4E7E9</color>
+    <color name="onSurfaceVariant">#454B50</color>
     <color name="surfaceContainerLowest">#FFFFFF</color>
     <color name="surfaceContainerLow">#FFFFFF</color>
-    <color name="surfaceContainer">#F4F7FB</color>
-    <color name="surfaceContainerHigh">#EBEFF5</color>
-    <color name="surfaceContainerHighest">#E3EAF4</color>
-    <color name="outline">#74777F</color>
-    <color name="outlineVariant">#C4C6D0</color>
+    <color name="surfaceContainer">#FAFBFB</color>
+    <color name="surfaceContainerHigh">#ECEEF0</color>
+    <color name="surfaceContainerHighest">#E4E7E9</color>
+    <color name="outline">#6F767C</color>
+    <color name="outlineVariant">#C6CBCF</color>
 
     <!-- Gauge status bands (fixed — must read the same in both themes) -->
     <color name="gauge_ok">#2E9E5B</color>
-    <color name="gauge_warn">#E0A100</color>
+    <color name="gauge_warn">#8A6100</color>
     <color name="gauge_hot">#D93B3B</color>
 
-    <color name="ic_launcher_background">#1565C0</color>
-
-    <!-- CompassView — fixed colors (device-like look, theme-independent) -->
-    <color name="compass_background">#1A1F2E</color>
-    <color name="compass_ring">#58A6FF</color>
-    <color name="compass_tick">#8B949E</color>
-    <color name="compass_label">#8B949E</color>
-    <color name="compass_cardinal">#58A6FF</color>
-    <color name="compass_needle_north">#FF4444</color>
-    <color name="compass_needle_north_shadow">#88FF0000</color>
-    <color name="compass_needle_south">#4488FF</color>
-    <color name="compass_center">#FFFFFF</color>
-    <color name="compass_text">#FFFFFF</color>
+    <color name="ic_launcher_background">#15181B</color>
 </resources>

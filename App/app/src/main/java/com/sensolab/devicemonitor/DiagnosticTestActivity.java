@@ -1,8 +1,10 @@
 package com.sensolab.devicemonitor;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.hardware.Sensor;
@@ -12,13 +14,21 @@ import android.hardware.SensorManager;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
+import android.location.GnssStatus;
+import android.location.LocationListener;
+import android.location.LocationManager;
 import android.media.AudioAttributes;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
+import android.nfc.NfcAdapter;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.MediaStore;
+import android.provider.Settings;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
@@ -28,10 +38,14 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
+
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -81,8 +95,26 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
             new ActivityResultContracts.RequestPermission(),
             granted -> { if (granted) startMicrophone(); else finishWith(Result.SKIPPED, getString(R.string.diag_note_no_permission)); });
 
+    private AudioDeviceInfo earpiece;
+    private LocationListener gpsListener;
+    private GnssStatus.Callback gnss;
+    private int satellites;
+    private boolean askedPermission;
+    private final ActivityResultLauncher<String[]> locationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                if (locationGranted()) startGps();
+                else finishWith(Result.SKIPPED, getString(R.string.diag_note_no_permission));
+            });
+
+    private static final String EXTRA_IN_SEQUENCE = "in_sequence";
+
     public static Intent intent(Context ctx, DiagTest test) {
         return new Intent(ctx, DiagnosticTestActivity.class).putExtra(EXTRA_TEST, test.name());
+    }
+
+    /** A test that is part of a full run, so the user can stop the whole run from it. */
+    public static Intent sequenceIntent(Context ctx, DiagTest test) {
+        return intent(ctx, test).putExtra(EXTRA_IN_SEQUENCE, true);
     }
 
     @Override
@@ -91,6 +123,8 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         try { test = DiagTest.valueOf(name == null ? "" : name); }
         catch (IllegalArgumentException e) { test = DiagTest.TOUCH; }
         super.onCreate(savedInstanceState);
+        // Rotating mid-test would rebuild the screen and lose the progress.
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
         EdgeToEdge.enable(this); // after super.onCreate() — see MainActivity
         binding = ActivityDiagTestBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -129,6 +163,9 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         if (finished) return;
         if (test == DiagTest.PROXIMITY || test == DiagTest.SENSORS) registerTestSensors();
         if (test == DiagTest.MICROPHONE) maybeStartMicrophone();
+        if (test == DiagTest.CHARGING) main.post(chargingTick);
+        if (test == DiagTest.GPS) startGps();
+        if (test == DiagTest.NFC) startNfc();
     }
 
     @Override protected void onDestroy() {
@@ -151,6 +188,13 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
             case FLASHLIGHT: setUpFlashlight(); break;
             case SENSORS:    setUpSensors(); break;
             case BATTERY:    runBatteryCheck(); break;
+            case EARPIECE:   setUpEarpiece(); break;
+            case STEREO:     setUpManual(R.string.diag_stereo_instructions, R.string.diag_action_play, this::playStereo, true); break;
+            case CAMERA:     setUpManual(R.string.diag_camera_instructions, R.string.diag_action_camera, this::openCamera, false); break;
+            case CHARGING:   setUpCharging(); break;
+            case GPS:        setUpGps(); break;
+            case NFC:        setUpNfc(); break;
+            case BIOMETRIC:  setUpBiometric(); break;
         }
     }
 
@@ -183,7 +227,8 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
 
     private void setUpDisplay() {
         View colorPanel = new View(this);
-        colorPanel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        // Screen-reader users need something to focus and activate, or they are stuck here.
+        colorPanel.setContentDescription(getString(R.string.diag_display_next));
         binding.testArea.addView(colorPanel);
         binding.tvDiagInstructions.setText(R.string.diag_display_instructions);
         binding.btnDiagPass.setVisibility(View.GONE);
@@ -333,6 +378,184 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         finishWith(b.isHealthy() ? Result.PASS : Result.FAIL, DiagnosticsReport.batteryNote(this, b));
     }
 
+    // ── Audio outputs ─────────────────────────────────────────────────────
+    private void setUpEarpiece() {
+        AudioManager audio = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        for (AudioDeviceInfo device : audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+            if (device.getType() == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) earpiece = device;
+        }
+        if (earpiece == null) {
+            finishWith(Result.SKIPPED, getString(R.string.diag_note_no_hardware));
+            return;
+        }
+        setUpManual(R.string.diag_earpiece_instructions, R.string.diag_action_play, this::playEarpiece, true);
+    }
+
+    private void playEarpiece() {
+        short[] pcm = sine(TONE_RATE);
+        playPcm(pcm, AudioFormat.CHANNEL_OUT_MONO, AudioAttributes.USAGE_VOICE_COMMUNICATION, earpiece);
+    }
+
+    /** One second on the left channel only, then one second on the right. */
+    private void playStereo() {
+        short[] tone = sine(TONE_RATE);
+        short[] pcm = new short[tone.length * 4];
+        for (int i = 0; i < tone.length; i++) {
+            pcm[2 * i] = tone[i];
+            pcm[2 * (tone.length + i) + 1] = tone[i];
+        }
+        playPcm(pcm, AudioFormat.CHANNEL_OUT_STEREO, AudioAttributes.USAGE_MEDIA, null);
+        showStatus(getString(R.string.diag_stereo_left));
+        main.postDelayed(() -> showStatus(getString(R.string.diag_stereo_right)), 1000);
+    }
+
+    // ── Camera: handled by the phone's own camera app, so no camera permission ──
+    private void openCamera() {
+        try {
+            startActivity(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            finishWith(Result.SKIPPED, getString(R.string.diag_note_no_hardware));
+        }
+    }
+
+    // ── Charging ──────────────────────────────────────────────────────────
+    private final Runnable chargingTick = new Runnable() {
+        @Override public void run() {
+            if (finished) return;
+            BatteryInfo b = BatteryInfo.read(DiagnosticTestActivity.this);
+            if (b.plugged != 0) {
+                finishWith(Result.PASS, DiagnosticsReport.batteryNote(DiagnosticTestActivity.this, b));
+                return;
+            }
+            main.postDelayed(this, 1000);
+        }
+    };
+
+    private void setUpCharging() {
+        binding.tvDiagInstructions.setText(R.string.diag_charging_instructions);
+        binding.btnDiagPass.setVisibility(View.GONE);
+        showStatus(getString(R.string.status_waiting));
+    }
+
+    // ── GPS ───────────────────────────────────────────────────────────────
+    private void setUpGps() {
+        if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_LOCATION_GPS)) {
+            finishWith(Result.SKIPPED, getString(R.string.diag_note_no_hardware));
+            return;
+        }
+        binding.tvDiagInstructions.setText(R.string.diag_gps_instructions);
+        binding.btnDiagPass.setVisibility(View.GONE);
+        showStatus(getString(R.string.status_waiting));
+    }
+
+    private boolean locationGranted() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void startGps() {
+        if (!locationGranted()) {
+            if (!askedPermission) {
+                askedPermission = true;
+                locationPermission.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION});
+            }
+            return;
+        }
+        LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        if (!lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            showStatus(getString(R.string.status_gps_disabled));
+            return;
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED) {
+            gpsListener = location -> finishWith(Result.PASS, getString(R.string.diag_gps_note,
+                    satellites, location.getAccuracy()));
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, gpsListener, Looper.getMainLooper());
+            gnss = new GnssStatus.Callback() {
+                @Override public void onSatelliteStatusChanged(GnssStatus status) {
+                    satellites = status.getSatelliteCount();
+                    showStatus(getString(R.string.diag_gps_status, satellites));
+                }
+            };
+            lm.registerGnssStatusCallback(gnss, main);
+        }
+    }
+
+    private void stopGps() {
+        LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        if (gpsListener != null) lm.removeUpdates(gpsListener);
+        if (gnss != null) lm.unregisterGnssStatusCallback(gnss);
+        gpsListener = null;
+        gnss = null;
+    }
+
+    // ── NFC ───────────────────────────────────────────────────────────────
+    private void setUpNfc() {
+        if (NfcAdapter.getDefaultAdapter(this) == null) {
+            finishWith(Result.SKIPPED, getString(R.string.diag_note_no_hardware));
+            return;
+        }
+        binding.tvDiagInstructions.setText(R.string.diag_nfc_instructions);
+        binding.btnDiagPass.setVisibility(View.GONE);
+    }
+
+    private boolean nfcReading;
+
+    private void startNfc() {
+        NfcAdapter nfc = NfcAdapter.getDefaultAdapter(this);
+        if (nfc == null || finished) return;
+        if (!nfc.isEnabled()) {
+            showStatus(getString(R.string.diag_nfc_off));
+            binding.btnDiagAction.setVisibility(View.VISIBLE);
+            binding.btnDiagAction.setText(R.string.diag_action_settings);
+            binding.btnDiagAction.setOnClickListener(v -> {
+                try { startActivity(new Intent(Settings.ACTION_NFC_SETTINGS)); }
+                catch (ActivityNotFoundException ignored) {}
+            });
+            return;
+        }
+        binding.btnDiagAction.setVisibility(View.GONE);
+        showStatus(getString(R.string.status_waiting));
+        nfcReading = true;
+        nfc.enableReaderMode(this, tag -> runOnUiThread(() -> finishWith(Result.PASS, null)),
+                NfcAdapter.FLAG_READER_NFC_A | NfcAdapter.FLAG_READER_NFC_B
+                        | NfcAdapter.FLAG_READER_NFC_F | NfcAdapter.FLAG_READER_NFC_V, null);
+    }
+
+    private void stopNfc() {
+        // Android throws if reader mode is turned off on a destroyed activity, and
+        // releaseHardware() runs again from onDestroy.
+        if (!nfcReading) return;
+        nfcReading = false;
+        NfcAdapter nfc = NfcAdapter.getDefaultAdapter(this);
+        if (nfc != null) nfc.disableReaderMode(this);
+    }
+
+    // ── Fingerprint / face ────────────────────────────────────────────────
+    private void setUpBiometric() {
+        int allowed = BiometricManager.Authenticators.BIOMETRIC_WEAK;
+        if (BiometricManager.from(this).canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) {
+            finishWith(Result.SKIPPED, getString(R.string.diag_note_no_biometric));
+            return;
+        }
+        setUpManual(R.string.diag_biometric_instructions, R.string.diag_action_start, this::askBiometric, true);
+        binding.btnDiagPass.setVisibility(View.GONE);
+    }
+
+    private void askBiometric() {
+        if (finished || isFinishing()) return;
+        new BiometricPrompt(this, ContextCompat.getMainExecutor(this), new BiometricPrompt.AuthenticationCallback() {
+            @Override public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                finishWith(Result.PASS, null);
+            }
+        }).authenticate(new BiometricPrompt.PromptInfo.Builder()
+                .setTitle(getString(R.string.diag_biometric_title))
+                .setNegativeButtonText(getString(android.R.string.cancel))
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                .build());
+    }
+
     // ── Sensors (proximity + sensor presence check) ──────────────────────
     private void registerTestSensors() {
         if (test == DiagTest.PROXIMITY) {
@@ -366,27 +589,37 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {}
 
     // ── Actions: tone / vibration / torch ─────────────────────────────────
-    /** 1 s, 1 kHz sine on the media stream. */
-    private void playTone() {
-        stopTone();
-        int rate = 44100, n = rate;
-        short[] pcm = new short[n];
-        for (int i = 0; i < n; i++) {
-            double env = Math.min(1.0, Math.min(i, n - i) / (rate * 0.02)); // 20 ms fade in/out, no clicks
+    private static final int TONE_RATE = 44100;
+
+    /** One second of 1 kHz with 20 ms fades, so it doesn't click. */
+    private static short[] sine(int rate) {
+        short[] pcm = new short[rate];
+        for (int i = 0; i < rate; i++) {
+            double env = Math.min(1.0, Math.min(i, rate - i) / (rate * 0.02));
             pcm[i] = (short) (Math.sin(2 * Math.PI * 1000 * i / rate) * 0.8 * env * Short.MAX_VALUE);
         }
+        return pcm;
+    }
+
+    private void playTone() {
+        playPcm(sine(TONE_RATE), AudioFormat.CHANNEL_OUT_MONO, AudioAttributes.USAGE_MEDIA, null);
+    }
+
+    private void playPcm(short[] pcm, int channels, int usage, @Nullable AudioDeviceInfo device) {
+        stopTone();
         toneTrack = new AudioTrack.Builder()
                 .setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setUsage(usage)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                 .setAudioFormat(new AudioFormat.Builder()
-                        .setSampleRate(rate)
+                        .setSampleRate(TONE_RATE)
                         .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                .setBufferSizeInBytes(n * 2)
+                        .setChannelMask(channels).build())
+                .setBufferSizeInBytes(pcm.length * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build();
-        toneTrack.write(pcm, 0, n);
+        if (device != null) toneTrack.setPreferredDevice(device);
+        toneTrack.write(pcm, 0, pcm.length);
         toneTrack.play();
     }
 
@@ -433,6 +666,9 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
     private void releaseHardware() {
         if (sm != null) sm.unregisterListener(this);
         if (soundMeter != null) soundMeter.stop();
+        main.removeCallbacks(chargingTick);
+        stopGps();
+        stopNfc();
         stopTone();
         torchOff();
     }
@@ -457,13 +693,22 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
     private void askOnBack() {
         if (finished) { finish(); return; }
         binding.panel.setVisibility(View.VISIBLE);
-        new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(test.title)
                 .setMessage(R.string.diag_back_question)
                 .setPositiveButton(R.string.diag_btn_fail, (d, w) -> finishWith(Result.FAIL, passNote()))
-                .setNeutralButton(R.string.diag_btn_skip, (d, w) -> finishWith(Result.SKIPPED, null))
-                .setNegativeButton(R.string.diag_btn_continue, null)
-                .show();
+                .setNegativeButton(R.string.diag_btn_skip, (d, w) -> finishWith(Result.SKIPPED, null));
+        if (getIntent().getBooleanExtra(EXTRA_IN_SEQUENCE, false)) {
+            dialog.setNeutralButton(R.string.diag_btn_stop_run, (d, w) -> {
+                finished = true;
+                releaseHardware();
+                setResult(RESULT_CANCELED);
+                finish();
+            });
+        } else {
+            dialog.setNeutralButton(R.string.diag_btn_continue, null);
+        }
+        dialog.show();
     }
 
     private void finishWith(Result result, @Nullable String note) {

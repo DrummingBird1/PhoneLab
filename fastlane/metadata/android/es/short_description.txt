@@ -1,1 +1,1 @@
-Sensores en vivo, temperaturas, salud de batería, herramientas y diagnóstico
+Todos los sensores, pruebas, grabaciones y herramientas. Sin internet.

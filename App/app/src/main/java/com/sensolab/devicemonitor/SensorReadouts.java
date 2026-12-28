@@ -222,6 +222,13 @@ public final class SensorReadouts {
                 detail, null, (float) loc.getAltitude());
     }
 
+    /** Height above mean sea level estimated from air pressure; weather moves it. */
+    public static Readout baroAltitude(Context c, float hpa) {
+        float metres = (float) (44330 * (1 - Math.pow(hpa / 1013.25, 0.1903)));
+        return new Readout(f("%.0f", AppPrefs.altitude(metres, c)), AppPrefs.altUnit(c),
+                c.getString(R.string.baro_altitude_detail), null, metres);
+    }
+
     /** Compass heading from the latest accelerometer + magnetometer vectors, or NaN. */
     public static float heading(float[] accel, float[] mag) {
         float[] r = new float[9], i = new float[9];

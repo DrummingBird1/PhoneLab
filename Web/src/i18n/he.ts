@@ -35,10 +35,10 @@ export const he: Record<string, string> = {
   "✅ Link copied!": "✅ הקישור הועתק!",
   "Link ready — see prompt": "הקישור מוכן — ראו בחלון",
   "Copy this link:": "העתיקו את הקישור:",
-  "Mirrors the 24 hardware sensors in the PhoneLab Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
-    "משקף את 24 חיישני החומרה של אפליקציית PhoneLab לאנדרואיד — לפי מה שפלטפורמת הווב באמת חושפת — ובנוסף מחשב נסיעה מבוסס GPS.",
+  "Mirrors the 24 hardware sensors in the Senstrument Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
+    "משקף את 24 חיישני החומרה של אפליקציית Senstrument לאנדרואיד — לפי מה שפלטפורמת הווב באמת חושפת — ובנוסף מחשב נסיעה מבוסס GPS.",
   "Everything runs locally in your browser — no readings are sent anywhere.": "הכול רץ מקומית בדפדפן — שום קריאה לא נשלחת לשום מקום.",
-  "Get the PhoneLab Android app →": "להורדת אפליקציית PhoneLab לאנדרואיד ←",
+  "Get the Senstrument Android app →": "להורדת אפליקציית Senstrument לאנדרואיד ←",
   "Viewing a snapshot shared {when}": "צפייה במצב ששותף ב־{when}",
   "The live cards below show this device, not the one that was shared.": "הכרטיסים החיים למטה מציגים את המכשיר הזה, לא את המכשיר ששיתף.",
   "Dismiss": "סגירה",
@@ -50,7 +50,8 @@ export const he: Record<string, string> = {
   "{title} path trail": "מסלול של {title}",
   "Enable": "הפעלה",
   "Device Snapshot": "תמונת מצב של המכשיר",
-  "SensoLab snapshot": "תמונת מצב של SensoLab",
+  "Share Text Report": "שיתוף דוח טקסט",
+  "Senstrument snapshot": "תמונת מצב של Senstrument",
   "everything stays on your device": "הכול נשאר במכשיר שלך",
   "Trail will appear as fixes come in": "המסלול יופיע כשיתקבלו מיקומים",
 
@@ -257,4 +258,6 @@ export const he: Record<string, string> = {
     "בודק אם יש Face ID / Touch ID / Windows Hello / חיישן טביעת אצבע דרך WebAuthn — כמו בדיקת הביומטריה בלשונית החומרה באפליקציה. לא מפעיל אימות.",
   "Device Posture API — reports folded/continuous state on foldable phones. Chrome/Android on supported foldables only.":
     "Device Posture API — מדווח אם טלפון מתקפל מקופל או פתוח. רק ב־Chrome לאנדרואיד במכשירים מתקפלים נתמכים.",
+  "Stop Location": "הפסק מיקום",
+  "Stop Microphone": "הפסק מיקרופון",
 };

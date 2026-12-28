@@ -1,1 +1,1 @@
-Live sensors, temperatures, battery health, tools and a full device check
+Every sensor, hardware tests, recordings and tools. No internet permission.

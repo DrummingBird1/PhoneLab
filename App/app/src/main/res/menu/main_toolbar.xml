@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/menu_settings" android:icon="@drawable/ic_tab_settings"
+        android:title="@string/tab_settings" app:showAsAction="always" />
+    <item android:id="@+id/menu_about" android:icon="@drawable/ic_tab_about"
+        android:title="@string/tab_about" app:showAsAction="always" />
+</menu>

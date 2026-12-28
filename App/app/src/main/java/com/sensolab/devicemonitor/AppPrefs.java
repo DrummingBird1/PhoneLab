@@ -10,13 +10,12 @@ import androidx.appcompat.app.AppCompatDelegate;
  * P5: unit-system flag is read for every sensor sample (60+ Hz when on the
  * Sensors tab), so it is cached in a volatile field. Caller code should not
  * write to SharedPreferences directly — go through {@link #setUnitSystem},
- * {@link #setTheme}, {@link #setDisplayMode} so the cache stays consistent.
+ * {@link #setTheme} so the cache stays consistent.
  */
 public class AppPrefs {
     private static final String PREFS = "sensolab_prefs";
 
     public static final String KEY_THEME        = "theme";
-    public static final String KEY_DISPLAY_MODE = "display_mode";
     public static final String KEY_UNIT_SYSTEM  = "unit_system";
 
     // R4: persisted session counters (survive app kill)
@@ -37,8 +36,6 @@ public class AppPrefs {
     // User-defined sensor threshold alerts (AlertRules), JSON array
     public static final String KEY_ALERT_RULES = "alert_rules";
 
-    public static final String MODE_TEXTUAL   = "textual";
-    public static final String MODE_VISUAL    = "visual";
     public static final String THEME_DARK     = "dark";
     public static final String THEME_LIGHT    = "light";
     public static final String THEME_SYSTEM   = "system"; // N1
@@ -52,11 +49,9 @@ public class AppPrefs {
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    public static String getDisplayMode(Context ctx) { return get(ctx).getString(KEY_DISPLAY_MODE, MODE_TEXTUAL); }
     public static String getTheme(Context ctx)       { return get(ctx).getString(KEY_THEME, THEME_DARK); }
     public static String getUnitSystem(Context ctx)  { return get(ctx).getString(KEY_UNIT_SYSTEM, UNITS_METRIC); }
 
-    public static boolean isVisual(Context ctx)   { return MODE_VISUAL.equals(getDisplayMode(ctx)); }
     public static boolean isDark(Context ctx)     { return THEME_DARK.equals(getTheme(ctx)); }
     public static boolean isFollowSystem(Context ctx) { return THEME_SYSTEM.equals(getTheme(ctx)); }
 
@@ -95,9 +90,6 @@ public class AppPrefs {
     }
     public static void setTheme(Context ctx, String value) {
         get(ctx).edit().putString(KEY_THEME, value).apply();
-    }
-    public static void setDisplayMode(Context ctx, String value) {
-        get(ctx).edit().putString(KEY_DISPLAY_MODE, value).apply();
     }
 
     // Y5: thermal alerts can be silenced from notification ("Don't show again")

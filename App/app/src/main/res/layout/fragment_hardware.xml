@@ -8,6 +8,22 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_battery_lab"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/battery_lab" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_stress"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/stress_test" />
     <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/hw_section_battery" />
     <GridLayout style="@style/Widget.PhoneLab.Grid">
         <com.sensolab.devicemonitor.SensorCardView android:id="@+id/card_batt_level" style="@style/Widget.PhoneLab.GridCard"

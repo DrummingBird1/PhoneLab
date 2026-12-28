@@ -15,7 +15,14 @@ public enum DiagTest {
     PROXIMITY  (R.string.diag_proximity_title,  R.string.diag_proximity_desc,  R.drawable.ic_proximity,   false),
     FLASHLIGHT (R.string.diag_flashlight_title, R.string.diag_flashlight_desc, R.drawable.ic_flashlight,  false),
     SENSORS    (R.string.diag_sensors_title,    R.string.diag_sensors_desc,    R.drawable.ic_tab_sensors, false),
-    BATTERY    (R.string.diag_battery_title,    R.string.diag_battery_desc,    R.drawable.ic_battery,     false);
+    BATTERY    (R.string.diag_battery_title,    R.string.diag_battery_desc,    R.drawable.ic_battery,     false),
+    EARPIECE   (R.string.diag_earpiece_title,   R.string.diag_earpiece_desc,   R.drawable.ic_speaker,     false),
+    STEREO     (R.string.diag_stereo_title,     R.string.diag_stereo_desc,     R.drawable.ic_speaker,     false),
+    CAMERA     (R.string.diag_camera_title,     R.string.diag_camera_desc,     R.drawable.ic_screen,      false),
+    CHARGING   (R.string.diag_charging_title,   R.string.diag_charging_desc,   R.drawable.ic_charger,     false),
+    GPS        (R.string.diag_gps_title,        R.string.diag_gps_desc,        R.drawable.ic_location,    false),
+    NFC        (R.string.diag_nfc_title,        R.string.diag_nfc_desc,        R.drawable.ic_modem,       false),
+    BIOMETRIC  (R.string.diag_biometric_title,  R.string.diag_biometric_desc,  R.drawable.ic_touch,       false);
 
     @StringRes public final int title;
     @StringRes public final int description;

@@ -1,0 +1,1 @@
+PhoneLab ahora es Senstrument: nuevo diseño y navegación inferior, gráficos de sensores, pantalla de grabaciones con análisis, 18 pruebas con informe PDF, herramientas nuevas (regla, inclinómetro, luxómetro, espectro), laboratorio de batería, prueba de estrés, detalles del dispositivo, widget de batería y muchas correcciones.

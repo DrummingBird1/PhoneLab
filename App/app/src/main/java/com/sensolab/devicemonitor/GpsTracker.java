@@ -6,6 +6,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.os.SystemClock;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresPermission;
 
@@ -28,9 +29,17 @@ public final class GpsTracker {
     private final LocationManager lm;
     private final Listener listener;
     private boolean registered = false;
+    private long lastGpsFixMs = -1L;
+    /** Network fixes carry no speed; ignore them while GPS is delivering. */
+    private static final long GPS_FRESH_MS = 15_000L;
 
     private final LocationListener systemListener = new LocationListener() {
-        @Override public void onLocationChanged(@NonNull Location loc) { listener.onLocation(loc); }
+        @Override public void onLocationChanged(@NonNull Location loc) {
+            long now = SystemClock.elapsedRealtime();
+            if (LocationManager.GPS_PROVIDER.equals(loc.getProvider())) lastGpsFixMs = now;
+            else if (lastGpsFixMs >= 0 && now - lastGpsFixMs < GPS_FRESH_MS) return;
+            listener.onLocation(loc);
+        }
         @Override public void onProviderDisabled(@NonNull String provider) {
             if (LocationManager.GPS_PROVIDER.equals(provider)) listener.onGpsDisabled();
         }

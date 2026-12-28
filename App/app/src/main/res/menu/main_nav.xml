@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_measure" android:icon="@drawable/ic_tab_sensors" android:title="@string/tab_measure" />
+    <item android:id="@+id/nav_check" android:icon="@drawable/ic_tab_diagnostics" android:title="@string/tab_check" />
+    <item android:id="@+id/nav_record" android:icon="@drawable/ic_recording" android:title="@string/tab_record" />
+    <item android:id="@+id/nav_monitor" android:icon="@drawable/ic_chart" android:title="@string/tab_monitor" />
+    <item android:id="@+id/nav_device" android:icon="@drawable/ic_device" android:title="@string/tab_device" />
+</menu>

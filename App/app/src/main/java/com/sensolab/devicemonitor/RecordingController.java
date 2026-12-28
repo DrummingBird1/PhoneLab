@@ -96,13 +96,22 @@ public final class RecordingController {
             stopTicking();
             showingRecording = false;
             ui.showSaved(CsvRecordingService.getLastFileName(), CsvRecordingService.getLastSampleCount());
+            java.io.File file = CsvRecordingService.getLastFile();
+            if (file != null) {
+                try {
+                    appCtx.startActivity(CsvRecorder.shareIntent(appCtx, file));
+                } catch (Exception ignored) {
+                    // The file is still on disk and listed under recordings.
+                }
+            }
         }
     }
 
-    /** Trigger sensors are owned by the fragment; forward their events into a live recording. */
-    public void forwardTrigger(String sensorName, long timestampNs) {
-        if (service != null) service.appendTrigger(sensorName, timestampNs);
+    public void mark() {
+        if (service != null) service.mark();
     }
+
+    public boolean isWaitingForMotion() { return service != null && service.isWaitingForMotion(); }
 
     /** The recording ended without our Stop button: show what the service saved, if anything. */
     private void showStopped() {

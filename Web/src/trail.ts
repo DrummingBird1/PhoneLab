@@ -77,7 +77,7 @@ export class Trail {
       return [pad + x * (w - pad * 2), pad + y * (h - pad * 2)];
     };
 
-    ctx.strokeStyle = "#6ee7ff";
+    ctx.strokeStyle = "#4fd8c4";
     ctx.lineWidth = 2;
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
@@ -97,7 +97,7 @@ export class Trail {
 
     const last = this.points[this.points.length - 1];
     const [ex, ey] = toXY(last.lat, last.lon);
-    ctx.fillStyle = "#a78bfa";
+    ctx.fillStyle = "#7fb5ad";
     ctx.beginPath();
     ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
     ctx.fill();

@@ -29,12 +29,13 @@ export function setFields(cardId: string, values: Record<string, string>) {
 export function addAction(cardId: string, label: string, onClick: () => void, once = true) {
   const card = document.getElementById(`card-${cardId}`);
   const actions = card?.querySelector<HTMLElement>('[data-role="actions"]');
-  if (!actions) return;
+  if (!actions) return null;
   const btn = document.createElement("button");
   btn.className = "enable-btn";
   btn.textContent = t(label);
   btn.addEventListener("click", onClick, { once });
   actions.appendChild(btn);
+  return btn;
 }
 
 export function clearActions(cardId: string) {
@@ -56,7 +57,12 @@ export function getTrailCanvas(cardId: string): HTMLCanvasElement | null {
 export function setNeedle(cardId: string, degrees: number) {
   const card = document.getElementById(`card-${cardId}`);
   const needle = card?.querySelector<HTMLElement>('[data-role="needle"]');
-  if (needle) needle.style.transform = `rotate(${degrees}deg)`;
+  if (!needle) return;
+  // Keep turning the short way: 359° to 1° must not spin the needle all the way back.
+  const previous = Number(needle.dataset.deg ?? degrees);
+  const next = previous + ((((degrees - previous) % 360) + 540) % 360) - 180;
+  needle.dataset.deg = String(next);
+  needle.style.transform = `rotate(${next}deg)`;
 }
 
 export function setBubble(cardId: string, xPct: number, yPct: number, hot: boolean) {
@@ -66,8 +72,8 @@ export function setBubble(cardId: string, xPct: number, yPct: number, hot: boole
   bubble.style.left = `${50 + xPct}%`;
   bubble.style.top = `${50 + yPct}%`;
   bubble.style.background = hot
-    ? "radial-gradient(circle at 35% 30%, #fff, #f472b6 60%, #a78bfa)"
-    : "radial-gradient(circle at 35% 30%, #fff, #6ee7ff 60%, #a78bfa)";
+    ? "radial-gradient(circle at 35% 30%, #fff, #e0a100 60%, #7fb5ad)"
+    : "radial-gradient(circle at 35% 30%, #fff, #4fd8c4 60%, #7fb5ad)";
 }
 
 export function setMeter(cardId: string, pct: number) {

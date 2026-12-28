@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.display.DisplayManager;
 import android.nfc.NfcAdapter;
+import android.text.TextUtils;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -53,6 +54,10 @@ public class HardwareFragment extends Fragment {
         binding.cardCaps.setReading(capsSummary(requireContext()), null, cachedCaps);
         showDisplay(requireContext());
         showBatteryHistory();
+        binding.btnBatteryLab.setOnClickListener(v -> startActivity(
+                new android.content.Intent(requireContext(), BatteryLabActivity.class)));
+        binding.btnStress.setOnClickListener(v -> startActivity(
+                new android.content.Intent(requireContext(), StressActivity.class)));
         return binding.getRoot();
     }
 
@@ -139,7 +144,8 @@ public class HardwareFragment extends Fragment {
             binding.tvBattHistory.setText(R.string.hw_batt_history_off);
             return;
         }
-        List<BatteryHistory.Sample> rows = BatteryHistory.load(c);
+        List<BatteryHistory.Sample> rows = BatteryHistory.since(BatteryHistory.load(c),
+                System.currentTimeMillis() - BatteryHistory.DAY_MS);
         float[] levels = new float[rows.size()];
         for (int i = 0; i < levels.length; i++) levels[i] = rows.get(i).level;
         binding.sparkBattHistory.setValues(levels);
@@ -175,6 +181,7 @@ public class HardwareFragment extends Fragment {
         StringBuilder sb = new StringBuilder(256);
         for (int i = 0; i < f.cur.length; i++) {
             sb.append(getString(R.string.hw_cpu_core, i)).append("  ");
+            sb.append('\u2066'); // keep "1.36 GHz / 3.53" left-to-right in Hebrew and Arabic
             if (f.cur[i] > 0) {
                 peak = Math.max(peak, f.cur[i]);
                 sb.append(String.format(Locale.US, "%.2f GHz", f.cur[i] / 1_000_000.0));
@@ -183,6 +190,7 @@ public class HardwareFragment extends Fragment {
             } else {
                 sb.append("—");
             }
+            sb.append('\u2069');
             if (i < f.cur.length - 1) sb.append("\n");
         }
         binding.cardCpuFreq.setReading(peak > 0 ? String.format(Locale.US, "%.2f", peak / 1_000_000.0) : "—",
@@ -210,14 +218,14 @@ public class HardwareFragment extends Fragment {
         }
         Display.Mode cur = d.getMode();
         StringBuilder sb = new StringBuilder();
-        sb.append(cur.getPhysicalWidth()).append("×").append(cur.getPhysicalHeight()).append("\n");
+        sb.append('\u2066').append(cur.getPhysicalWidth()).append("×").append(cur.getPhysicalHeight()).append("\u2069\n");
         Display.Mode[] modes = d.getSupportedModes();
         sb.append(getString(R.string.hw_disp_supported)).append("  ");
-        for (int i = 0; i < modes.length; i++) {
-            sb.append(String.format(Locale.US, "%.0f", modes[i].getRefreshRate()));
-            if (i < modes.length - 1) sb.append(", ");
-        }
-        sb.append(" Hz\n").append(getString(R.string.hw_disp_hdr)).append("  ");
+        // One entry per rate: phones list every rate again for each resolution.
+        java.util.TreeSet<Integer> rates = new java.util.TreeSet<>();
+        for (Display.Mode m : modes) rates.add(Math.round(m.getRefreshRate()));
+        sb.append('\u2066').append(TextUtils.join(", ", rates));
+        sb.append(" Hz\u2069\n").append(getString(R.string.hw_disp_hdr)).append("  ");
         Display.HdrCapabilities hdr = d.getHdrCapabilities();
         int[] types = (hdr != null) ? hdr.getSupportedHdrTypes() : null;
         if (types == null || types.length == 0) {

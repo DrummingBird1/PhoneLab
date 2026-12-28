@@ -35,7 +35,7 @@ public final class AlertNotifier {
             return; // user declined notifications — nothing to show
         }
         Intent open = new Intent(ctx, MainActivity.class)
-                .putExtra(MainActivity.EXTRA_START_TAB, MainActivity.TAB_SETTINGS)
+                .putExtra(MainActivity.EXTRA_SCREEN, MainActivity.SCREEN_SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(ctx, (int) rule.id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

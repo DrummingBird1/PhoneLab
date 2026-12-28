@@ -10,7 +10,7 @@ import com.google.android.material.color.MaterialColors;
 
 /**
  * Small reusable line-chart view — following the same custom-View pattern as
- * {@link CompassView}: Paint/Path objects preallocated in init() and reused across
+ * the other custom views: Paint/Path objects preallocated in init() and reused across
  * onDraw() calls, no per-frame allocation. Call {@link #setValues(float[])} whenever
  * the data changes; empty/null data just draws a flat baseline.
  */

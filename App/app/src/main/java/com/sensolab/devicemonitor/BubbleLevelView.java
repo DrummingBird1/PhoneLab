@@ -12,7 +12,7 @@ import com.google.android.material.color.MaterialColors;
 /**
  * Round spirit level. {@link #setTilt(float, float)} takes roll / pitch in degrees; the
  * bubble moves opposite to the tilt (like a real vial) and turns green within ±1°.
- * Same contract as {@link CompassView}: preallocated paints, smoothing, main thread.
+ * Same contract as the other custom views: preallocated paints, smoothing, main thread.
  */
 public class BubbleLevelView extends View {
 

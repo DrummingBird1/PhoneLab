@@ -33,7 +33,7 @@ function initCompassAndAttitude() {
       setNeedle("compass", wk);
     } else if (e.alpha != null) {
       const abs = forceAbsolute || (e as any).absolute === true;
-      const heading = abs ? (360 - e.alpha) % 360 : e.alpha;
+      const heading = (360 - e.alpha + (screen.orientation?.angle ?? 0)) % 360;
       setStatus("compass", "live");
       setFields("compass", {
         heading: heading.toFixed(0),
@@ -66,6 +66,7 @@ function initCompassAndAttitude() {
     // separately from "deviceorientation" — prefer it for a true compass heading,
     // and stop trusting the relative stream once it shows up.
     window.addEventListener("deviceorientationabsolute", (e) => {
+      if ((e as DeviceOrientationEvent).alpha == null) return;
       usingAbsoluteStream = true;
       onOrientation(e as DeviceOrientationEvent, true);
     });

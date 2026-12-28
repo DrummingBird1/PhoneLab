@@ -15,6 +15,7 @@ import android.widget.ArrayAdapter;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
@@ -49,7 +50,8 @@ public class SettingsFragment extends Fragment {
         binding.btnTheme.setOnClickListener(x -> {
             // N1: cycle dark → light → system → dark
             AppPrefs.setTheme(requireContext(), AppPrefs.nextTheme(requireContext()));
-            ((MainActivity) requireActivity()).recreateWithTheme();
+            AppCompatDelegate.setDefaultNightMode(AppPrefs.getNightMode(requireContext()));
+            requireActivity().recreate();
         });
 
         if (DynamicColors.isDynamicColorAvailable()) {
@@ -72,12 +74,6 @@ public class SettingsFragment extends Fragment {
                 try { startActivity(i); } catch (Exception ignored) {}
             });
         }
-
-        binding.btnDisplayMode.setOnClickListener(x -> {
-            boolean vis = AppPrefs.isVisual(requireContext());
-            AppPrefs.setDisplayMode(requireContext(), vis ? AppPrefs.MODE_TEXTUAL : AppPrefs.MODE_VISUAL);
-            updateUI();
-        });
 
         binding.btnUnits.setOnClickListener(x -> {
             boolean imp = AppPrefs.isImperial(requireContext());
@@ -125,7 +121,6 @@ public class SettingsFragment extends Fragment {
     private void updateUI() {
         if (!isAdded() || binding == null) return;
         Context ctx = requireContext();
-        boolean vis = AppPrefs.isVisual(ctx);
         boolean imp = AppPrefs.isImperial(ctx);
 
         // N1: label shows where the next tap goes; cycle is dark → light → system → dark.
@@ -143,8 +138,6 @@ public class SettingsFragment extends Fragment {
                 binding.tvThemeDesc.setText(R.string.settings_now_dark);
                 break;
         }
-        binding.btnDisplayMode.setText(vis ? R.string.settings_btn_to_textual : R.string.settings_btn_to_visual);
-        binding.tvModeDesc.setText(vis ? R.string.settings_now_visual : R.string.settings_now_textual);
         binding.btnUnits.setText(imp ? R.string.settings_btn_to_metric : R.string.settings_btn_to_imperial);
         binding.tvUnitsDesc.setText(imp ? R.string.settings_now_imperial : R.string.settings_now_metric);
         boolean thermalOn = AppPrefs.isThermalAlertsEnabled(ctx);
@@ -162,7 +155,9 @@ public class SettingsFragment extends Fragment {
         LayoutInflater inf = LayoutInflater.from(ctx);
         for (AlertRule rule : rules) {
             ItemAlertRuleBinding row = ItemAlertRuleBinding.inflate(inf, binding.alertRulesList, false);
-            row.switchRule.setText(rule.describe(ctx));
+            row.switchRule.setText(rule.metric.needsForeground()
+                    ? rule.describe(ctx) + "\n" + getString(R.string.alert_foreground_only)
+                    : rule.describe(ctx));
             row.switchRule.setChecked(rule.enabled);
             row.switchRule.setOnCheckedChangeListener((b, on) -> {
                 AlertRules.replace(requireContext(), rule.withEnabled(on));

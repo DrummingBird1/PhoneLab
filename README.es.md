@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="Assets/PhoneLab_icon_512x512.png" width="96" alt="PhoneLab icon">
+<img src="Assets/PhoneLab_icon_512x512.png" width="96" alt="Senstrument icon">
 
-# PhoneLab
+# Senstrument
+
+*PhoneLab → Senstrument (2.0)*
 
 **Cada sensor de hardware, estadística del sistema y zona térmica de tu teléfono — en vivo, en una sola pantalla.**
 
@@ -17,48 +19,60 @@
 
 ---
 
-## ¿Qué es PhoneLab?
+## ¿Qué es Senstrument?
 
-PhoneLab es una app de Android de una sola pantalla para quien quiera saber exactamente qué está haciendo el hardware de su dispositivo en este momento — desarrolladores que prueban el comportamiento de sensores, entusiastas de la tecnología, jugadores vigilando la temperatura, o cualquiera con curiosidad por lo que hay dentro de su teléfono.
+Senstrument es una app de Android de una sola pantalla para quien quiera saber exactamente qué está haciendo el hardware de su dispositivo en este momento — desarrolladores que prueban el comportamiento de sensores, entusiastas de la tecnología, jugadores vigilando la temperatura, o cualquiera con curiosidad por lo que hay dentro de su teléfono.
 
 Sin anuncios. Sin cuenta. Sin servicios en segundo plano cuando no estás usando la app. La aplicación solo lee sensores y archivos del sistema a los que cualquier app de Android ya tiene acceso y **no tiene permiso de internet**, ni en Google Play ni en GitHub / F-Droid. Todos los detalles en la [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/).
 
-PhoneLab se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
+Senstrument se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
 
 ## Capturas de pantalla
 
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_sensors.png" width="180" alt="Pestaña Sensores (modo visual)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_hardware.png" width="180" alt="Pestaña Hardware">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="Diagnóstico">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Pestaña Herramientas">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_system.png" width="180" alt="Pestaña Sistema (modo visual)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="180" alt="Pestaña Ajustes">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="180" alt="Medir">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="180" alt="Monitor">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="Revisión">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Herramientas">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="180" alt="Dispositivo">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="180" alt="Grabaciones">
 </div>
 
 ## Funciones
 
-**📡 Pestaña Sensores** — lecturas en vivo de 24 sensores (acelerómetro, giroscopio, magnetómetro, gravedad, vectores de rotación, barómetro, luz, proximidad, humedad, temperatura ambiente, ritmo cardíaco, contador de pasos, detectores de inclinación y movimiento, y más), además de velocidad GPS y un medidor de nivel de sonido en vivo. La disponibilidad de sensores varía según el dispositivo — la app indica claramente qué no tiene tu hardware.
+**Medir**
 
-**⚙️ Pestaña Sistema** — modelo del dispositivo, versión de Android, CPU/RAM/almacenamiento, temperaturas de zonas térmicas (CPU/GPU/batería/carcasa y más) con alertas codificadas por color, un benchmark de rendimiento en 4 fases, grabación de sesión en CSV que sigue funcionando en segundo plano mediante un servicio en primer plano, y exportación de especificaciones a un archivo de texto.
+- Lecturas en vivo e historial gráfico de hasta 24 sensores, velocidad y altitud GPS y nivel de sonido
+- Gráfico a pantalla completa por sensor, con zoom
+- Busca, ordena y oculta tarjetas
 
-**🔧 Pestaña Hardware** — frecuencia de CPU en vivo por núcleo, estadísticas detalladas de batería, capacidades de pantalla (frecuencia de actualización, HDR), e indicadores de capacidades de hardware (NFC, Bluetooth, número de cámaras, registro biométrico).
+**Herramientas**
 
-**🧰 Pestaña Herramientas** — nivel de burbuja, calibración de la brújula, un detector de metales con el magnetómetro y un sismógrafo de vibraciones con análisis de frecuencia.
+- Nivel de burbuja, inclinómetro y regla en pantalla
+- Calibración de brújula y detector de metales
+- Luxómetro, vibración y espectro de sonido
 
-**✅ Diagnóstico del dispositivo** — 11 pruebas de hardware guiadas (pantalla táctil, multitáctil, pantalla, altavoz, micrófono, vibración, botones, proximidad, linterna, sensores de movimiento, batería) con un informe de aprobado/fallido para compartir — útil al comprar o vender un teléfono usado.
+**Revisión del dispositivo**
 
-**🔋 Salud de la batería** — estado, potencia de carga en vatios, capacidad estimada, ciclos de carga e historial de nivel de 24 horas.
+- 18 pruebas guiadas en recorrido rápido, completo o de compra de un teléfono usado
+- Guarda resultados y comparte un informe en texto, imagen o PDF
 
-**🏠 Widget de pantalla de inicio y mosaico de ajustes rápidos** — consulta la temperatura de la CPU sin abrir la app.
+**Grabar**
 
-**🔔 Alertas** — reglas personalizadas para cualquier lectura ("avísame cuando X supere Y") y alertas de temperatura de la CPU, todas con histéresis para no saturarte de avisos.
+- Elige sensores y frecuencia, añade marcas o empieza al moverse el teléfono
+- Ve, compara y analiza grabaciones en la app, o compártelas en CSV
 
-**🎨 Dos modos de visualización** — Textual (números en bruto, ideal para desarrolladores) o Visual (iconos, medidores, barras de progreso) — cambia con un toque.
+**Monitor y dispositivo**
 
-**✨ Material 3** con colores Material You opcionales, **🌙 temas claro y oscuro**, **🌐 4 idiomas** (inglés, hebreo, español, árabe, con soporte completo de RTL), **📐 unidades métricas/imperiales**.
+- Laboratorio de batería: ritmo de carga y descarga y una semana de historial
+- Prueba de estrés que muestra la ralentización por calor y para en un límite de temperatura
+- Temperaturas, frecuencias de CPU y prueba de rendimiento con almacenamiento
+- Cámaras, códecs, modos de pantalla, nivel DRM y todos los sensores, como texto
+- Alertas, widgets de temperatura y batería y mosaico de Ajustes rápidos
 
-## PhoneLab Web
+Los sensores varían según el dispositivo; la app indica los que faltan. Inglés, hebreo, español y árabe. Gratis y de código abierto (GPL-3.0). Creada con ayuda de IA y revisada por el desarrollador.
+
+## Senstrument Web
 
 Un panel de sensores complementario basado en el navegador vive en este repositorio, dentro de [`Web/`](Web/), y funciona en vivo en **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)** — sin instalación. Refleja lo que la plataforma web expone en tu navegador/dispositivo actual: sensores de movimiento y orientación, GPS, luz ambiente, un test de velocidad de internet, y exportación a CSV/PNG de todo lo que lee. Todo se ejecuta en el cliente; no se envía nada a ningún sitio.
 
@@ -106,7 +120,7 @@ PhoneLab/
 
 ## Licencia
 
-PhoneLab es software libre bajo la **[Licencia Pública General GNU v3.0](LICENSE)** (GPL-3.0-only). Puedes usarlo, estudiarlo, compartirlo y modificarlo; las versiones modificadas que distribuyas deben mantener la misma licencia con su código fuente disponible.
+Senstrument es software libre bajo la **[Licencia Pública General GNU v3.0](LICENSE)** (GPL-3.0-only). Puedes usarlo, estudiarlo, compartirlo y modificarlo; las versiones modificadas que distribuyas deben mantener la misma licencia con su código fuente disponible.
 
 <!-- solvaris-links:start -->
 

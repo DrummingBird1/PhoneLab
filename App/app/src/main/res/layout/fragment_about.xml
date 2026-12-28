@@ -68,6 +68,13 @@
             android:layout_marginTop="12dp"
             android:text="@string/about_btn_rate" />
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_crash"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_btn_crash"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_share"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"

@@ -8,13 +8,20 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-<!-- ══════════════ TEXTUAL ══════════════ -->
+
 <LinearLayout
-    android:id="@+id/sys_layout_textual"
-    android:layout_width="match_parent"
+        android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_details"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/details_title" />
     <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/system_section_temps" />
     <GridLayout style="@style/Widget.PhoneLab.Grid">
         <com.sensolab.devicemonitor.SensorCardView android:id="@+id/card_batt_temp" style="@style/Widget.PhoneLab.GridCard"
@@ -152,46 +159,6 @@
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardUnit" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-</LinearLayout>
-
-<!-- ══════════════ VISUAL ══════════════ -->
-<LinearLayout
-    android:id="@+id/sys_layout_visual"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:visibility="gone">
-
-    <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/system_section_temps_short" />
-    <GridLayout style="@style/Widget.PhoneLab.Grid" android:columnCount="@integer/gauge_grid_columns">
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_batt_temp" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_battery" app:sensorTitle="@string/temp_battery"
-            app:gaugeType="radial" app:gaugeMin="0" app:gaugeMax="80" app:gaugeWarn="40" app:gaugeHot="45" />
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_cpu_temp" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_chip" app:sensorTitle="@string/temp_cpu"
-            app:gaugeType="radial" app:gaugeMin="0" app:gaugeMax="110" app:gaugeWarn="45" app:gaugeHot="65" />
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_gpu_temp" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_gpu" app:sensorTitle="@string/temp_gpu"
-            app:gaugeType="radial" app:gaugeMin="0" app:gaugeMax="110" app:gaugeWarn="45" app:gaugeHot="65" />
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_skin_temp" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_device" app:sensorTitle="@string/temp_skin"
-            app:gaugeType="radial" app:gaugeMin="0" app:gaugeMax="80" app:gaugeWarn="40" app:gaugeHot="48" />
-    </GridLayout>
-
-    <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/system_section_device" />
-    <com.sensolab.devicemonitor.SensorCardView
-        android:id="@+id/card_vis_device"
-        style="@style/Widget.PhoneLab.WideCard"
-        app:sensorIcon="@drawable/ic_device"
-        app:sensorTitle="@string/spec_device" />
-    <GridLayout style="@style/Widget.PhoneLab.Grid" android:columnCount="@integer/gauge_grid_columns">
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_ram" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_chip" app:sensorTitle="@string/spec_ram"
-            app:gaugeType="bar" app:gaugeMin="0" app:gaugeMax="100" app:gaugeWarn="80" app:gaugeHot="92" />
-        <com.sensolab.devicemonitor.GaugeCardView android:id="@+id/gauge_storage" style="@style/Widget.PhoneLab.GridCard"
-            app:sensorIcon="@drawable/ic_storage" app:sensorTitle="@string/spec_storage"
-            app:gaugeType="bar" app:gaugeMin="0" app:gaugeMax="100" app:gaugeWarn="85" app:gaugeHot="95" />
-    </GridLayout>
 </LinearLayout>
 
 </LinearLayout>

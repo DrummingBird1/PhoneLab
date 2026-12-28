@@ -21,6 +21,10 @@ import android.location.LocationManager;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.PowerManager;
+import android.os.SystemClock;
 import android.os.IBinder;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,23 +32,14 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
+import java.io.File;
 import java.io.IOException;
 
 /**
- * Foreground service that owns CSV sensor recording end-to-end, independent of
- * SensorsFragment's lifecycle — recording now continues correctly whether the Sensors
- * tab is visible, another tab is open, or the app is fully backgrounded. Replaces the
- * old behaviour where leaving the Sensors tab silently stopped an active recording.
- *
- * <p>v1 scope: independently registers the "core" continuous motion/environmental
- * sensors plus GPS. It does NOT register the one-shot trigger sensors (Stationary /
- * Motion / Significant-Motion Detect) or the permission-gated ones (Heart Rate, Step
- * Detector/Counter) — duplicating {@link SensorsFragment}'s full 23-sensor registration
- * here was judged out of scope alongside the deferred SensorsFragment split. Trigger
- * events are instead forwarded into an active recording by SensorsFragment itself via
- * {@link #appendTrigger} whenever it happens to be bound — so those specific events are
- * only captured while the Sensors tab is visible, a natural and honest limitation
- * rather than a silent gap.
+ * Foreground service that owns CSV sensor recording end-to-end, so a recording continues
+ * whatever screen is open or with the app in the background. Which sensors, how fast and
+ * whether to wait for movement come from {@link RecordingSetup}. The microphone is not
+ * recorded.
  */
 public class CsvRecordingService extends Service implements SensorEventListener, LocationListener {
 
@@ -57,6 +52,13 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     private LocationManager lm;
     private CsvRecorder recorder;
     private long startedAtMs;
+    /** Rows are formatted and written here, not on the main thread. */
+    private HandlerThread ioThread;
+    private PowerManager.WakeLock wakeLock;
+    private volatile boolean armed;
+    private static final float MOTION_THRESHOLD = 1.5f; // m/s²
+    private static final long MAX_WAKE_MS = 6L * 60L * 60L * 1000L;
+    private static final int SAVED_NOTIFICATION_ID = 2002;
 
     public class LocalBinder extends Binder {
         CsvRecordingService getService() { return CsvRecordingService.this; }
@@ -102,15 +104,21 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     // ── Recording lifecycle ──────────────────────────────────────────────
 
     private void beginRecording() {
+        // A service started with startForegroundService() must call startForeground() even
+        // when it is about to give up, or Android crashes the app.
+        enterForeground();
         try {
             recorder = CsvRecorder.start(this);
         } catch (IOException e) {
+            stopForeground(true);
             stopSelf();
             return;
         }
         active = true;
         startedAtMs = System.currentTimeMillis();
-        enterForeground();
+        ioThread = new HandlerThread("PhoneLab-Csv");
+        ioThread.start();
+        acquireWakeLock();
         registerSensorsInternal();
         registerGpsInternal();
     }
@@ -146,22 +154,38 @@ public class CsvRecordingService extends Service implements SensorEventListener,
      *  recorder, so a same-process caller (the Fragment, via the binder) can still read
      *  them immediately after calling {@link #stopRecording()}. */
     private void doStop() {
-        if (sm != null) sm.unregisterListener(this);
+        doStop(true);
+    }
+
+    /** @param notify post a "saved" notification; false when the UI offers the share sheet itself. */
+    private void doStop(boolean notify) {
+        if (sm != null) {
+            sm.unregisterListener(this);
+            sm.unregisterListener(motionTrigger);
+        }
+        armed = false;
         if (lm != null) {
             try { lm.removeUpdates(this); } catch (SecurityException ignored) {}
         }
         if (recorder != null) {
             lastFileName = recorder.file().getName();
-            lastSampleCount = recorder.stopAndShare(this);
+            lastFile = recorder.file();
+            lastSampleCount = recorder.stop();
             recorder = null;
             active = false;
+            if (notify) postSavedNotification(lastFile);
         }
+        if (ioThread != null) {
+            ioThread.quitSafely();
+            ioThread = null;
+        }
+        releaseWakeLock();
         stopForeground(true);
         stopSelf();
     }
 
     /** Called by the bound Fragment's Stop button. */
-    public void stopRecording() { doStop(); }
+    public void stopRecording() { doStop(false); }
 
     public int     getSampleCount()   { return recorder != null ? recorder.sampleCount() : 0; }
     public long    getStartedAtMs()   { return startedAtMs; }
@@ -173,50 +197,93 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     private static boolean active;
     private static String  lastFileName;
     private static int     lastSampleCount;
+    private static File    lastFile;
 
     public static boolean isRecording()       { return active; }
     /** The most recent recording saved in this process; set before {@link #stopRecording()} returns. */
     public static String  getLastFileName()   { return lastFileName; }
     public static int     getLastSampleCount(){ return lastSampleCount; }
+    static File           getLastFile()       { return lastFile; }
 
-    /** Forwarded by SensorsFragment for the trigger sensors it owns (see class doc). */
-    public void appendTrigger(String sensorName, long timestampNs) {
-        if (recorder != null) recorder.appendTrigger(sensorName, timestampNs);
+    /** Without this the CPU sleeps with the screen off and the recording gets holes. */
+    private void acquireWakeLock() {
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (pm == null) return;
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PhoneLab:recording");
+        wakeLock.setReferenceCounted(false);
+        wakeLock.acquire(MAX_WAKE_MS);
+    }
+
+    private void releaseWakeLock() {
+        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        wakeLock = null;
+    }
+
+    /** A service may not open the share sheet on Android 10+, so offer it from a notification. */
+    private void postSavedNotification(File file) {
+        PendingIntent share = PendingIntent.getActivity(this, 1,
+                CsvRecorder.shareIntent(this, file),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        try {
+            nm.notify(SAVED_NOTIFICATION_ID, new NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.drawable.ic_recording)
+                    .setContentTitle(getString(R.string.rec_saved_title))
+                    .setContentText(file.getName())
+                    .setContentIntent(share)
+                    .setAutoCancel(true)
+                    .build());
+        } catch (SecurityException ignored) {
+            // Notifications not allowed — the file is still on disk and listed in the app.
+        }
+    }
+
+    /** True while waiting for movement before writing anything. */
+    public boolean isWaitingForMotion() { return armed; }
+
+    public void mark() {
+        if (recorder != null) recorder.appendMarker(SystemClock.elapsedRealtimeNanos());
     }
 
     // ── Sensors (core continuous set — see class doc for what's excluded) ──
 
     private void registerSensorsInternal() {
         sm = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-        int ui = SensorManager.SENSOR_DELAY_UI, normal = SensorManager.SENSOR_DELAY_NORMAL;
-        regIfPresent(Sensor.TYPE_ACCELEROMETER, ui);
-        regIfPresent(Sensor.TYPE_MAGNETIC_FIELD, ui);
-        regIfPresent(Sensor.TYPE_GYROSCOPE, ui);
-        regIfPresent(Sensor.TYPE_LIGHT, ui);
-        regIfPresent(Sensor.TYPE_PRESSURE, ui);
-        regIfPresent(Sensor.TYPE_GRAVITY, ui);
-        regIfPresent(Sensor.TYPE_LINEAR_ACCELERATION, ui);
-        regIfPresent(Sensor.TYPE_ROTATION_VECTOR, ui);
-        regIfPresent(Sensor.TYPE_GAME_ROTATION_VECTOR, ui);
-        regIfPresent(Sensor.TYPE_GYROSCOPE_UNCALIBRATED, ui);
-        regIfPresent(Sensor.TYPE_ACCELEROMETER_UNCALIBRATED, ui);
-        regIfPresent(Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED, ui);
-        regIfPresent(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR, ui);
-        regIfPresent(Sensor.TYPE_PROXIMITY, normal);
-        regIfPresent(Sensor.TYPE_RELATIVE_HUMIDITY, normal);
-        regIfPresent(Sensor.TYPE_AMBIENT_TEMPERATURE, normal);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            regIfPresent(Sensor.TYPE_HINGE_ANGLE, normal);
+        Handler handler = new Handler(ioThread.getLooper());
+        int delay = RecordingSetup.delayUs(this);
+        for (Probe p : RecordingSetup.probes(this)) {
+            if (p.sensorType == Probe.VIRTUAL || p.isTrigger() || !allowed(p)) continue;
+            Sensor s = sm.getDefaultSensor(p.sensorType);
+            if (s != null) sm.registerListener(this, s, delay, handler);
+        }
+        armed = RecordingSetup.waitsForMotion(this);
+        if (armed) {
+            Sensor motion = sm.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION);
+            if (motion == null) armed = false;
+            else sm.registerListener(motionTrigger, motion, SensorManager.SENSOR_DELAY_GAME, handler);
         }
     }
 
-    private void regIfPresent(int type, int delay) {
-        Sensor s = sm.getDefaultSensor(type);
-        if (s != null) sm.registerListener(this, s, delay);
+    private boolean allowed(Probe p) {
+        String permission = p.permission();
+        return permission == null
+                || ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
     }
 
+    /** Holds rows back until the phone is actually moved. */
+    private final SensorEventListener motionTrigger = new SensorEventListener() {
+        @Override public void onSensorChanged(SensorEvent ev) {
+            float x = ev.values[0], y = ev.values[1], z = ev.values[2];
+            if (x * x + y * y + z * z < MOTION_THRESHOLD * MOTION_THRESHOLD) return;
+            armed = false;
+            sm.unregisterListener(this);
+        }
+        @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+    };
+
     @Override public void onSensorChanged(SensorEvent ev) {
-        if (recorder != null) recorder.append(ev);
+        if (recorder != null && !armed) recorder.append(ev);
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { /* not needed here */ }
@@ -224,20 +291,22 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     // ── GPS ───────────────────────────────────────────────────────────────
 
     private void registerGpsInternal() {
+        java.util.Set<Probe> chosen = RecordingSetup.probes(this);
+        if (!chosen.contains(Probe.SPEED) && !chosen.contains(Probe.ALTITUDE)) return;
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
                 != PackageManager.PERMISSION_GRANTED) {
             return; // no permission — recording still proceeds for the sensors above
         }
         lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         try {
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 5f, this);
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 5f, this, ioThread.getLooper());
         } catch (Exception ignored) {
             // Provider unavailable on this device — recording proceeds without GPS rows.
         }
     }
 
     @Override public void onLocationChanged(@NonNull Location loc) {
-        if (recorder != null) {
+        if (recorder != null && !armed) {
             recorder.appendLocation(loc.getLatitude(), loc.getLongitude(),
                     loc.hasAltitude() ? loc.getAltitude() : Double.NaN,
                     loc.getElapsedRealtimeNanos());
