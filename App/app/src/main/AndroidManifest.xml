@@ -72,6 +72,23 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_battery_info" />
         </receiver>
         <activity android:name=".PanelActivity" android:exported="false" />
+        <!-- Widget for a sensor of the user's choice. The launcher opens the chooser. -->
+        <receiver android:name=".ProbeWidgetProvider" android:exported="false"
+            android:label="@string/widget_probe_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_probe_info" />
+        </receiver>
+        <activity android:name=".ProbeWidgetConfigActivity" android:exported="true"
+            android:theme="@style/Theme.PhoneLab.Dialog">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ProbeWidgetRefreshActivity" android:exported="false"
+            android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".ProbeActivity" android:exported="false" />
         <activity android:name=".RecordingViewActivity" android:exported="false" />
 

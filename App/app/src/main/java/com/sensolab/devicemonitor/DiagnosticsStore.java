@@ -53,6 +53,16 @@ public final class DiagnosticsStore {
     }
 
     private static final String KEY_HISTORY = "history";
+    private static final String KEY_SUMMARY = "device_summary";
+
+    /** The used-phone check's measurements, or "" when the current results have none. */
+    public static String deviceSummary(Context ctx) {
+        return prefs(ctx).getString(KEY_SUMMARY, "");
+    }
+
+    public static void setDeviceSummary(Context ctx, String summary) {
+        prefs(ctx).edit().putString(KEY_SUMMARY, summary).apply();
+    }
 
     /** Forgets the current results; the history of past runs is kept. */
     public static void clear(Context ctx) {

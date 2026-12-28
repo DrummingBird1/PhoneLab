@@ -3,6 +3,7 @@ package com.sensolab.devicemonitor;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.os.BatteryManager;
 import android.os.Build;
 import androidx.annotation.Nullable;
@@ -46,7 +47,9 @@ public final class BatteryInfo {
             String tech = i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY);
             b.technology = tech == null ? "" : tech;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                b.cycleCount = i.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1);
+                // Some phones (Samsung) send 0 for "not known"; a real battery is past 0 quickly.
+                int cycles = i.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1);
+                if (cycles > 0) b.cycleCount = cycles;
             }
         }
         BatteryManager bm = (BatteryManager) ctx.getSystemService(Context.BATTERY_SERVICE);
@@ -54,17 +57,35 @@ public final class BatteryInfo {
             int counter = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER);
             if (counter != Integer.MIN_VALUE && counter > 0) b.chargeCounterMah = counter / 1000;
             int cur = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW);
-            if (cur != Integer.MIN_VALUE && cur != 0) b.currentMa = normalizeCurrentMa(cur);
+            if (cur != Integer.MIN_VALUE && cur != 0) {
+                SharedPreferences prefs = AppPrefs.get(ctx);
+                boolean microAmps = prefs.getBoolean(KEY_MICROAMPS, false);
+                if (!microAmps && Math.abs(cur) > MAX_PLAUSIBLE_MA) {
+                    microAmps = true; // no phone moves 20 A, so this one reports µA
+                    prefs.edit().putBoolean(KEY_MICROAMPS, true).apply();
+                }
+                b.currentMa = normalizeCurrentMa(cur, microAmps,
+                        b.status == BatteryManager.BATTERY_STATUS_FULL);
+            }
             long energy = bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER);
             if (energy != Long.MIN_VALUE && energy > 0) b.energyMwh = energy / 1_000_000L;
         }
         return b;
     }
 
-    /** CURRENT_NOW is specified in µA, but some OEMs report mA. Phone currents are tens to
-     *  thousands of mA, so anything under 20 000 is almost certainly already mA. */
-    static float normalizeCurrentMa(int raw) {
-        return Math.abs(raw) > 20_000 ? raw / 1000f : raw;
+    private static final String KEY_MICROAMPS = "battery_current_microamps";
+    private static final int MAX_PLAUSIBLE_MA = 20_000;
+
+    /**
+     * CURRENT_NOW is specified in µA, but some OEMs report mA. A value over 20 000 can only be
+     * µA. A smaller one is ambiguous: a µA phone reads a few thousand when almost nothing flows.
+     * It is µA if this phone has shown that before, or if the battery is full, where amps of
+     * current are not possible.
+     */
+    static float normalizeCurrentMa(int raw, boolean microAmps, boolean full) {
+        int size = Math.abs(raw);
+        boolean micro = microAmps || size > MAX_PLAUSIBLE_MA || (full && size >= 1000);
+        return micro ? raw / 1000f : raw;
     }
 
     public boolean isCharging() {

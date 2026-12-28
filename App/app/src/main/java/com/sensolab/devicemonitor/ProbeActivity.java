@@ -3,9 +3,14 @@ package com.sensolab.devicemonitor;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.slider.Slider;
 import com.sensolab.devicemonitor.databinding.ActivityProbeBinding;
 import java.util.EnumSet;
 import java.util.Locale;
@@ -48,7 +53,42 @@ public class ProbeActivity extends AppCompatActivity implements ProbeHub.Listene
             ProbeHub.history(probe).reset();
             render();
         });
+        if (probe == Probe.SOUND) {
+            binding.btnCalibrate.setVisibility(View.VISIBLE);
+            binding.btnCalibrate.setOnClickListener(v -> calibrateSound());
+        }
         hub = new ProbeHub(this, this);
+    }
+
+    /** Shifts the estimate until it agrees with a sound meter the user trusts. */
+    private void calibrateSound() {
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        body.setPadding(pad, pad / 3, pad, 0);
+        TextView label = new TextView(this);
+        Slider slider = new Slider(this);
+        slider.setValueFrom(-AppPrefs.SOUND_OFFSET_MAX);
+        slider.setValueTo(AppPrefs.SOUND_OFFSET_MAX);
+        slider.setStepSize(1f);
+        slider.setValue(AppPrefs.soundOffset(this));
+        slider.setContentDescription(getString(R.string.sound_calibrate));
+        label.setText(getString(R.string.sound_calibrate_hint, (int) slider.getValue()));
+        // Applied as the slider moves, so the value behind the dialog is the one to compare.
+        slider.addOnChangeListener((s, value, fromUser) -> {
+            AppPrefs.setSoundOffset(this, (int) value);
+            label.setText(getString(R.string.sound_calibrate_hint, (int) value));
+        });
+        body.addView(label);
+        body.addView(slider);
+        int before = AppPrefs.soundOffset(this);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.sound_calibrate)
+                .setView(body)
+                .setPositiveButton(android.R.string.ok, null)
+                .setNegativeButton(android.R.string.cancel, (d, w) -> AppPrefs.setSoundOffset(this, before))
+                .setOnCancelListener(d -> AppPrefs.setSoundOffset(this, before))
+                .show();
     }
 
     @Override protected void onSaveInstanceState(@NonNull Bundle out) {

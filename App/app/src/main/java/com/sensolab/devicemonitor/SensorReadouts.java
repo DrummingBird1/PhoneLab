@@ -194,13 +194,17 @@ public final class SensorReadouts {
         return new Readout(f("%.0f", deg), "°", s, s, deg);
     }
 
-    public static Readout sound(Context c, double db) {
+    public static Readout sound(Context c, double measured) {
+        int offset = AppPrefs.soundOffset(c);
+        double db = measured + offset;
         int noiseRes = db < 40 ? R.string.sound_silent :
                        db < 55 ? R.string.sound_quiet  :
                        db < 70 ? R.string.sound_normal :
                        db < 85 ? R.string.sound_loud   : R.string.sound_very_loud;
         String noise = c.getString(noiseRes);
-        return new Readout(f("%.0f", db), "dB", c.getString(R.string.sound_uncalibrated_note), noise, (float) db);
+        String note = offset == 0 ? c.getString(R.string.sound_uncalibrated_note)
+                : c.getString(R.string.sound_calibrated_note, offset);
+        return new Readout(f("%.0f", db), "dB", note, noise, (float) db);
     }
 
     /** B6: "--" when speed is unknown instead of a misleading 0. Gauge is km/h. */

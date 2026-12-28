@@ -35,6 +35,8 @@ public final class DiagnosticsReport {
             String note = DiagnosticsStore.note(ctx, t);
             if (!note.isEmpty()) sb.append("    ").append(note.replace("\n", "\n    ")).append("\n");
         }
+        String device = DiagnosticsStore.deviceSummary(ctx);
+        if (!device.isEmpty()) sb.append("\n").append(device).append("\n");
         sb.append("\n").append(ctx.getString(R.string.diag_summary, pass, fail, skipped, notRun)).append("\n\n");
         sb.append(ctx.getString(R.string.diag_report_footer, BuildConfig.VERSION_NAME));
         return sb.toString();
@@ -44,9 +46,14 @@ public final class DiagnosticsReport {
         StringBuilder sb = new StringBuilder(ctx.getString(b.healthLabel()));
         if (b.cycleCount >= 0) sb.append(" · ").append(ctx.getString(R.string.hw_batt_cycles_fmt, b.cycleCount));
         int est = b.estimatedFullCapacityMah();
-        if (est > 0) sb.append(" · ≈").append(est).append(" mAh");
-        if (!Float.isNaN(b.tempC)) sb.append(String.format(Locale.US, " · %.1f°C", b.tempC));
+        if (est > 0) sb.append(" · ").append(ltr("≈" + est + " mAh"));
+        if (!Float.isNaN(b.tempC)) sb.append(" · ").append(ltr(String.format(Locale.US, "%.1f°C", b.tempC)));
         return sb.toString();
+    }
+
+    /** Keeps a number and its unit together, in order, inside a Hebrew or Arabic line. */
+    private static String ltr(String measurement) {
+        return '\u2066' + measurement + '\u2069';
     }
 
     private static String symbol(DiagnosticsStore.Result r) {

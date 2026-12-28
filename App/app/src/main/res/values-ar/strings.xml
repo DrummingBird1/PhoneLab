@@ -11,7 +11,7 @@
 
     <!-- ════ شاشة "حول" ════ -->
     <string name="about_title">حول Senstrument</string>
-    <string name="about_body">يمنحك Senstrument رؤية كاملة في الوقت الفعلي لعتاد جهازك.\n\n✅  قراءات حية من كل مستشعرات العتاد، مع مؤشرات مرئية\n✅  8 مناطق حرارية، وصحة البطارية وقدرة الشحن\n✅  فحص الجهاز: اللمس والشاشة والسماعة والميكروفون والمزيد، مع تقرير قابل للمشاركة\n✅  أدوات: ميزان تسوية، معايرة البوصلة، كاشف المعادن، محلل الاهتزاز\n✅  تنبيهات مخصصة عندما تتجاوز قراءةٌ الحدَّ الذي تختاره\n✅  اختبار أداء، وتصدير المواصفات (نص / JSON)، وتسجيل المستشعرات (CSV)\n✅  أداة للشاشة الرئيسية، ومربع في الإعدادات السريعة، وألوان Material You\n✅  بيانات المستشعرات لا تغادر جهازك أبدًا</string>
+    <string name="about_body">يمنحك Senstrument رؤية كاملة في الوقت الفعلي لعتاد جهازك.\n\n✅  قراءات حية من كل مستشعرات العتاد، مع مؤشرات مرئية\n✅  8 مناطق حرارية، وصحة البطارية وقدرة الشحن\n✅  فحص الجهاز: اللمس والشاشة والسماعة والميكروفون والمزيد، مع تقرير قابل للمشاركة\n✅  أدوات: ميزان تسوية، البوصلة، كاشف المعادن، محلل الاهتزاز\n✅  تنبيهات مخصصة عندما تتجاوز قراءةٌ الحدَّ الذي تختاره\n✅  اختبار أداء، وتصدير المواصفات (نص / JSON)، وتسجيل المستشعرات (CSV)\n✅  أداة للشاشة الرئيسية، ومربع في الإعدادات السريعة، وألوان Material You\n✅  بيانات المستشعرات لا تغادر جهازك أبدًا</string>
     <string name="about_btn_rate">قَيِّم على Google Play</string>
     <string name="about_btn_share">شارك مع الأصدقاء</string>
     <string name="about_btn_source">الشيفرة المصدرية (GitHub)</string>
@@ -368,7 +368,7 @@
     <string name="batt_status_full">ممتلئة</string>
     <string name="batt_status_not_charging">لا يشحن</string>
     <string name="tool_level">ميزان التسوية</string>
-    <string name="tool_compass_cal">معايرة البوصلة</string>
+    <string name="tool_compass">البوصلة</string>
     <string name="tool_metal">كاشف المعادن</string>
     <string name="tool_vibration">الاهتزاز</string>
     <string name="tool_sensor_missing">لا يحتوي هذا الجهاز على المستشعر الذي تحتاجه هذه الأداة.</string>
@@ -599,4 +599,33 @@
     <string name="welcome_title">مرحبًا بك في Senstrument</string>
     <string name="welcome_body">\u200Fتغيّر اسم PhoneLab إلى Senstrument.\n\n• القياس: كل المستشعرات مع السجل والرسوم\n• الفحص: اختبر العتاد، مثلًا قبل شراء هاتف مستعمل\n• التسجيل: احفظ القراءات وراجعها لاحقًا\n\nكل شيء يبقى على هاتفك: التطبيق لا يتصل بالإنترنت. لا يُطلب إذن إلا عند الضغط على ما يحتاجه.</string>
     <string name="welcome_ok">ابدأ</string>
+    <string name="compass_true_heading">الشمال الحقيقي: %1$d°</string>
+    <string name="sound_calibrate">معايرة</string>
+    <string name="sound_calibrate_hint">قارن بمقياس صوت تثق به وحرّك المنزلق حتى يتطابقا. التصحيح: %1$+d dB</string>
+    <string name="sound_calibrated_note">تقدير مع تصحيح %1$+d dB</string>
+    <string name="charge_channel">تنبيه الشحن</string>
+    <string name="charge_alert">نبهني عند %1$d%%</string>
+    <string name="charge_target">مستوى الشحن للتنبيه</string>
+    <string name="charge_power_title">القدرة منذ فتح الشاشة</string>
+    <string name="charge_eta">الشحن بنحو %1$.0f%% في الساعة · %2$d%% خلال %3$s تقريبًا</string>
+    <string name="charge_reached_title">البطارية عند %1$d%%</string>
+    <string name="charge_reached_text">يمكنك فصل الشاحن.</string>
+    <string name="widget_probe_label">مستشعر</string>
+    <string name="widget_probe_choose">أي مستشعر؟</string>
+    <string name="widget_probe_tap">اضغط للقراءة</string>
+    <string name="rec_limit">مدة التسجيل</string>
+    <string name="rec_limit_now">المدة: %1$s</string>
+    <string name="rec_limit_none">حتى الإيقاف</string>
+    <string name="rec_limit_minutes">%1$d د</string>
+    <string name="rec_route">المسار من الأعلى</string>
+    <string name="used_check">فحص هاتف مستعمل وتقرير</string>
+    <string name="used_check_measuring">يجري قياس التخزين والبطارية والأداء. يستغرق ذلك نحو دقيقة؛ أبقِ هذه الشاشة مفتوحة.</string>
+    <string name="summary_memory">الذاكرة RAM</string>
+    <string name="summary_storage">التخزين</string>
+    <string name="summary_storage_value">%1$s إجمالًا، %2$s متاحة</string>
+    <string name="summary_screen">الشاشة</string>
+    <string name="summary_security_patch">تحديث الأمان</string>
+    <string name="summary_battery">البطارية</string>
+    <string name="summary_benchmark">نتيجة اختبار الأداء</string>
+    <string name="summary_write_speed">سرعة الكتابة</string>
 </resources>

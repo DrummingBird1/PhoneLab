@@ -12,7 +12,7 @@
 
     <!-- ════ מסך אודות ════ -->
     <string name="about_title">אודות Senstrument</string>
-    <string name="about_body">Senstrument נותן לך גישה בזמן אמת לכל החומרה במכשיר שלך.\n\n✅  קריאות חיות מכל חיישני החומרה, כולל מדים גרפיים\n✅  8 אזורי טמפרטורה, בריאות הסוללה והספק הטעינה\n✅  בדיקת מכשיר: מגע, מסך, רמקול, מיקרופון ועוד — עם דוח לשיתוף\n✅  כלים: פלס, כיול מצפן, גלאי מתכות, מנתח רעידות\n✅  התראות מותאמות כשקריאה חוצה סף שבחרת\n✅  בנצ׳מרק, ייצוא מפרט (טקסט / JSON) והקלטת חיישנים (CSV)\n✅  ווידג׳ט, אריח בהגדרות המהירות וצבעי Material You\n✅  נתוני החיישנים שלך לא יוצאים מהמכשיר</string>
+    <string name="about_body">Senstrument נותן לך גישה בזמן אמת לכל החומרה במכשיר שלך.\n\n✅  קריאות חיות מכל חיישני החומרה, כולל מדים גרפיים\n✅  8 אזורי טמפרטורה, בריאות הסוללה והספק הטעינה\n✅  בדיקת מכשיר: מגע, מסך, רמקול, מיקרופון ועוד — עם דוח לשיתוף\n✅  כלים: פלס, מצפן, גלאי מתכות, מנתח רעידות\n✅  התראות מותאמות כשקריאה חוצה סף שבחרת\n✅  בנצ׳מרק, ייצוא מפרט (טקסט / JSON) והקלטת חיישנים (CSV)\n✅  ווידג׳ט, אריח בהגדרות המהירות וצבעי Material You\n✅  נתוני החיישנים שלך לא יוצאים מהמכשיר</string>
     <string name="about_btn_rate">דרגו ב־Google Play</string>
     <string name="about_btn_share">שתפו עם חברים</string>
     <string name="about_btn_source">קוד המקור (GitHub)</string>
@@ -370,7 +370,7 @@
     <string name="batt_status_full">מלאה</string>
     <string name="batt_status_not_charging">לא נטענת</string>
     <string name="tool_level">פלס</string>
-    <string name="tool_compass_cal">כיול מצפן</string>
+    <string name="tool_compass">מצפן</string>
     <string name="tool_metal">גלאי מתכות</string>
     <string name="tool_vibration">רעידות</string>
     <string name="tool_sensor_missing">אין במכשיר הזה את החיישן שהכלי הזה צריך.</string>
@@ -601,5 +601,34 @@
     <string name="welcome_title">ברוכים הבאים ל־Senstrument</string>
     <string name="welcome_body">\u200FPhoneLab נקרא עכשיו Senstrument.\n\n• מדידה: כל החיישנים, עם היסטוריה וגרפים\n• בדיקה: בודקים את החומרה, למשל לפני קניית טלפון משומש\n• הקלטה: שומרים מדידות ומסתכלים עליהן אחר כך\n\nהכול נשאר בטלפון: לאפליקציה אין גישה לאינטרנט. הרשאה מתבקשת רק כשלוחצים על משהו שצריך אותה.</string>
     <string name="welcome_ok">בוא נתחיל</string>
+    <string name="compass_true_heading">צפון אמיתי: %1$d°</string>
+    <string name="sound_calibrate">כיול</string>
+    <string name="sound_calibrate_hint">השוו למד רעש שאתם סומכים עליו והזיזו את המחוון עד שהשניים מסכימים. תיקון: %1$+d dB</string>
+    <string name="sound_calibrated_note">הערכה, עם תיקון של %1$+d dB</string>
+    <string name="charge_channel">התראת טעינה</string>
+    <string name="charge_alert">התראה כשמגיעים ל־%1$d%%</string>
+    <string name="charge_target">רמת הטעינה להתראה</string>
+    <string name="charge_power_title">הספק מאז שנפתח המסך</string>
+    <string name="charge_eta">קצב טעינה: כ־%1$.0f%% לשעה · %2$d%% בעוד כ־%3$s</string>
+    <string name="charge_reached_title">הסוללה ב־%1$d%%</string>
+    <string name="charge_reached_text">אפשר לנתק את המטען.</string>
+    <string name="widget_probe_label">חיישן</string>
+    <string name="widget_probe_choose">איזה חיישן?</string>
+    <string name="widget_probe_tap">הקישו לקריאה</string>
+    <string name="rec_limit">אורך ההקלטה</string>
+    <string name="rec_limit_now">אורך: %1$s</string>
+    <string name="rec_limit_none">עד עצירה</string>
+    <string name="rec_limit_minutes">%1$d דק׳</string>
+    <string name="rec_route">המסלול במבט מלמעלה</string>
+    <string name="used_check">בדיקת יד שנייה ודוח</string>
+    <string name="used_check_measuring">מודד אחסון, סוללה וביצועים. זה לוקח כדקה; השאירו את המסך פתוח.</string>
+    <string name="summary_memory">זיכרון RAM</string>
+    <string name="summary_storage">אחסון</string>
+    <string name="summary_storage_value">%1$s בסך הכול, %2$s פנויים</string>
+    <string name="summary_screen">מסך</string>
+    <string name="summary_security_patch">עדכון אבטחה</string>
+    <string name="summary_battery">סוללה</string>
+    <string name="summary_benchmark">ציון בנצ\'מרק</string>
+    <string name="summary_write_speed">מהירות כתיבה לאחסון</string>
 </resources>
 

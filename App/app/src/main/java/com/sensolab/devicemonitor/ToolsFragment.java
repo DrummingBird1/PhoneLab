@@ -3,11 +3,14 @@ package com.sensolab.devicemonitor;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.hardware.GeomagneticField;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.media.AudioManager;
+import android.location.Location;
+import android.location.LocationManager;
 import android.media.ToneGenerator;
 import android.os.Bundle;
 import android.os.Handler;
@@ -27,9 +30,9 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * Sensor-powered tools: bubble level, compass calibration helper, magnetometer metal
- * detector, and a vibration seismograph with FFT. Only the selected tool registers its
- * sensor, and only while the tab is resumed.
+ * Sensor-powered tools: bubble level, compass, magnetometer metal detector, a vibration
+ * seismograph with FFT and more. Only the selected tool registers its sensors, and only while
+ * the screen is resumed; the display stays on meanwhile.
  */
 public class ToolsFragment extends Fragment implements SensorEventListener {
 
@@ -53,6 +56,11 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
     private SensorManager sm;
     private int tool = TOOL_LEVEL;
 
+    // Compass
+    private final float[] gravityNow = new float[3], fieldNow = new float[3];
+    private boolean haveGravity, usesRotationVector;
+    private float heading = Float.NaN;
+    private float declination = Float.NaN;
     // Level
     private float rawRoll, rawPitch;
     // Metal detector
@@ -114,12 +122,15 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
 
     @Override public void onResume() {
         super.onResume();
+        // A tool is something to watch without touching the screen.
+        binding.getRoot().setKeepScreenOn(true);
         startTool();
     }
 
     @Override public void onPause() {
         super.onPause();
         stopTool();
+        if (binding != null) binding.getRoot().setKeepScreenOn(false);
     }
 
     private void selectTool(int newTool) {
@@ -182,7 +193,7 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
             catch (RuntimeException ignored) { tone = null; } // no audio routing available
         }
         if (tool == TOOL_VIBRATION) ui.post(statsTick);
-        if (tool == TOOL_COMPASS) binding.figureEight.setAnimating(true);
+        if (tool == TOOL_COMPASS) startCompass();
     }
 
     private void stopTool() {
@@ -190,6 +201,56 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         if (spectrumMeter != null) spectrumMeter.stop();
         ui.removeCallbacks(statsTick);
         if (tone != null) { tone.release(); tone = null; }
+    }
+
+    /** The fused rotation sensor gives a steady heading; without it, gravity and field do. */
+    private void startCompass() {
+        heading = Float.NaN;
+        haveGravity = false;
+        declination = declinationHere();
+        Sensor rotation = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        usesRotationVector = rotation != null;
+        if (usesRotationVector) {
+            sm.registerListener(this, rotation, SensorManager.SENSOR_DELAY_GAME);
+        } else {
+            Sensor accel = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            if (accel != null) sm.registerListener(this, accel, SensorManager.SENSOR_DELAY_GAME);
+        }
+    }
+
+    /**
+     * Degrees between magnetic and true north at the last known position, or NaN. Uses only a
+     * permission already given: the compass itself never asks for location.
+     */
+    @SuppressWarnings("MissingPermission")
+    private float declinationHere() {
+        Context c = requireContext();
+        if (ContextCompat.checkSelfPermission(c, android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) return Float.NaN;
+        LocationManager lm = (LocationManager) c.getSystemService(Context.LOCATION_SERVICE);
+        if (lm == null) return Float.NaN;
+        for (String provider : lm.getProviders(true)) {
+            Location at = lm.getLastKnownLocation(provider);
+            if (at != null) {
+                return new GeomagneticField((float) at.getLatitude(), (float) at.getLongitude(),
+                        (float) at.getAltitude(), System.currentTimeMillis()).getDeclination();
+            }
+        }
+        return Float.NaN;
+    }
+
+    private void showHeading(float degrees) {
+        if (Float.isNaN(degrees)) return;
+        if (Float.isNaN(heading)) heading = degrees;
+        else heading = (heading + 0.2f * ((degrees - heading + 540f) % 360f - 180f) + 360f) % 360f;
+        binding.compassDial.setHeading(heading);
+        int shown = Math.round(heading) % 360;
+        binding.tvHeading.setText(String.format(Locale.US, "%d° %s", shown, SensorReadouts.compassLabel(shown)));
+        if (!Float.isNaN(declination)) {
+            binding.tvTrueHeading.setVisibility(View.VISIBLE);
+            binding.tvTrueHeading.setText(getString(R.string.compass_true_heading,
+                    Math.round(heading + declination + 360f) % 360));
+        }
     }
 
     // ── Sensor events ─────────────────────────────────────────────────────
@@ -200,10 +261,28 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
             return;
         }
         if (ev.values.length < 3) return;
+        if (tool == TOOL_COMPASS) {
+            int type = ev.sensor.getType();
+            if (type == Sensor.TYPE_ROTATION_VECTOR) {
+                float[] matrix = new float[9], angles = new float[3];
+                SensorManager.getRotationMatrixFromVector(matrix, ev.values);
+                SensorManager.getOrientation(matrix, angles);
+                showHeading((float) ((Math.toDegrees(angles[0]) + 360) % 360));
+            } else if (type == Sensor.TYPE_ACCELEROMETER) {
+                System.arraycopy(ev.values, 0, gravityNow, 0, 3);
+                haveGravity = true;
+            } else {
+                System.arraycopy(ev.values, 0, fieldNow, 0, 3);
+                onCompass(ev.values, ev.accuracy);
+                if (!usesRotationVector && haveGravity) {
+                    showHeading(SensorReadouts.heading(gravityNow, fieldNow));
+                }
+            }
+            return;
+        }
         switch (tool) {
             case TOOL_INCLINE:   onIncline(ev.values); break;
             case TOOL_LEVEL:     onLevel(ev.values); break;
-            case TOOL_COMPASS:   onCompass(ev.values, ev.accuracy); break;
             case TOOL_METAL:     onMetal(ev.values); break;
             case TOOL_VIBRATION: onVibration(ev); break;
             default: break;
@@ -257,7 +336,8 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
                     // Speech and most everyday sounds sit below 5.5 kHz: show that quarter.
                     binding.graphSpectrum.setData(Arrays.copyOf(magnitude, magnitude.length / 4));
                     binding.tvSpectrum.setText(getString(R.string.spectrum_info,
-                            Fft.peakBin(magnitude) * sampleRate / (float) SoundMeter.WINDOW, level));
+                            Fft.peakBin(magnitude) * sampleRate / (float) SoundMeter.WINDOW,
+                            level + AppPrefs.soundOffset(requireContext())));
                 }
             });
         }
@@ -307,7 +387,11 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         }
         binding.tvCompassAccuracy.setText(textRes);
         binding.tvCompassAccuracy.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
-        binding.figureEight.setAnimating(accuracy != SensorManager.SENSOR_STATUS_ACCURACY_HIGH);
+        boolean calibrated = accuracy == SensorManager.SENSOR_STATUS_ACCURACY_HIGH;
+        binding.figureEight.setAnimating(!calibrated);
+        // The figure-eight instructions matter only while the sensor asks for them.
+        binding.figureEight.setVisibility(calibrated ? View.GONE : View.VISIBLE);
+        binding.tvCompassCalHint.setVisibility(calibrated ? View.GONE : View.VISIBLE);
     }
 
     private void onMetal(float[] b) {

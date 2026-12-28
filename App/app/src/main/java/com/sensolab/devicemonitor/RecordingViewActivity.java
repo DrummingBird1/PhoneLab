@@ -119,6 +119,13 @@ public class RecordingViewActivity extends AppCompatActivity {
         float[] values = t.column(column);
         RecordingData.Track match = other == null ? null : other.track(t.name);
         binding.graph.setData(values, match == null ? null : match.column(column));
+        binding.graph.setTimeline(t.durationSeconds(), t.positions(data.markerStamps()));
+        double[] s = t.stats(column);
+        binding.stats.setText(s == null ? "" : String.format(Locale.US, "%s %.2f   %s %.2f\n%s %.2f   RMS %.2f",
+                getString(R.string.stat_min), s[0], getString(R.string.stat_max), s[2],
+                getString(R.string.stat_avg), s[1], s[3]));
+        binding.route.setVisibility(t.isGps() ? View.VISIBLE : View.GONE);
+        if (t.isGps()) binding.route.setRoute(t.column(0), t.column(1));
         // A spectrum of positions means nothing.
         renderSpectrum(t.isGps() ? new float[0] : t.headColumn(column), t.sampleRateHz());
     }

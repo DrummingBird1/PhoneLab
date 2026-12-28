@@ -50,6 +50,23 @@ public class RecordingsFragment extends Fragment implements RecordingController.
                     d.dismiss();
                 })
                 .show());
+        binding.btnLimit.setOnClickListener(v -> {
+            int[] limits = RecordingSetup.LIMITS;
+            CharSequence[] names = new CharSequence[limits.length];
+            int chosen = 0;
+            for (int i = 0; i < limits.length; i++) {
+                names[i] = limitLabel(limits[i]);
+                if (limits[i] == RecordingSetup.limitMinutes(requireContext())) chosen = i;
+            }
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.rec_limit)
+                    .setSingleChoiceItems(names, chosen, (d, which) -> {
+                        RecordingSetup.setLimitMinutes(requireContext(), limits[which]);
+                        renderSetup();
+                        d.dismiss();
+                    })
+                    .show();
+        });
         binding.switchMotion.setChecked(RecordingSetup.waitsForMotion(ctx));
         binding.switchMotion.setOnCheckedChangeListener((b, on) ->
                 RecordingSetup.setWaitsForMotion(requireContext(), on));
@@ -79,10 +96,15 @@ public class RecordingsFragment extends Fragment implements RecordingController.
         return out;
     }
 
+    private String limitLabel(int minutes) {
+        return minutes == 0 ? getString(R.string.rec_limit_none) : getString(R.string.rec_limit_minutes, minutes);
+    }
+
     private void renderSetup() {
         Context ctx = requireContext();
         binding.btnSensors.setText(getString(R.string.rec_sensors_count, RecordingSetup.probes(ctx).size()));
         binding.btnRate.setText(getString(R.string.rec_rate_now, getString(RATE_LABELS[RecordingSetup.rate(ctx)])));
+        binding.btnLimit.setText(getString(R.string.rec_limit_now, limitLabel(RecordingSetup.limitMinutes(ctx))));
     }
 
     private void chooseSensors() {

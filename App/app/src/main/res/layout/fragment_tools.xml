@@ -31,7 +31,7 @@
             style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tool_compass_cal"
+            android:text="@string/tool_compass"
             app:chipIcon="@drawable/ic_compass"
             app:chipIconVisible="true" />
         <com.google.android.material.chip.Chip
@@ -146,12 +146,34 @@
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="16dp">
+            <TextView
+                android:id="@+id/tv_heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/value_placeholder"
+                android:textDirection="ltr"
+                android:textAppearance="@style/TextAppearance.PhoneLab.ReadingLarge" />
+            <TextView
+                android:id="@+id/tv_true_heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.PhoneLab.CardDetail"
+                android:visibility="gone" />
+            <com.sensolab.devicemonitor.CompassView
+                android:id="@+id/compass_dial"
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:importantForAccessibility="no"
+                android:layoutDirection="ltr" />
             <com.sensolab.devicemonitor.FigureEightView
                 android:id="@+id/figure_eight"
                 android:layout_width="220dp"
                 android:layout_height="110dp" />
             <TextView
                 android:id="@+id/tv_compass_accuracy"
+                android:gravity="center"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -165,6 +187,7 @@
                 android:layout_marginTop="4dp"
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardUnit" />
             <TextView
+                android:id="@+id/tv_compass_cal_hint"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

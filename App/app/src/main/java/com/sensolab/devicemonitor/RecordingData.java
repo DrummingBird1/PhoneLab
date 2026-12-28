@@ -17,7 +17,6 @@ public final class RecordingData {
     static final int HEAD_ROWS = 1024;
     private static final double METRES_PER_DEGREE = 111_320;
 
-    /** Rows of one sensor; a missing column is NaN. */
     /**
      * One sensor's rows. A long recording is thinned as it is read, so it is shown whole rather
      * than cut off: of every stretch of rows the weakest and the strongest stay, so a knock or a
@@ -34,6 +33,10 @@ public final class RecordingData {
         private float[] low, high; // the stretch of rows being thinned
         private int lowAt, highAt, pending;
         private long firstStamp, lastStamp;
+        // Statistics over every row, not only the ones kept for drawing. Slot 6 is column -1.
+        private final double[] sum = new double[7], squares = new double[7];
+        private final float[] min = new float[7], max = new float[7];
+        private final int[] counted = new int[7];
 
         Track(String name, int maxPoints) {
             this.name = name;
@@ -44,6 +47,8 @@ public final class RecordingData {
             if (count == 0) firstStamp = t;
             lastStamp = t;
             count++;
+            for (int k = 0; k < 6; k++) if (!Float.isNaN(v[k])) tally(k, v[k]);
+            tally(6, (float) Math.sqrt(strength(v)));
             if (head.size() < HEAD_ROWS) head.add(v);
             if (stride == 1) {
                 rows.add(v);
@@ -65,6 +70,34 @@ public final class RecordingData {
             }
             if (rows.size() > maxPoints) halve();
         }
+
+        private void tally(int slot, float x) {
+            min[slot] = counted[slot] == 0 ? x : Math.min(min[slot], x);
+            max[slot] = counted[slot] == 0 ? x : Math.max(max[slot], x);
+            sum[slot] += x;
+            squares[slot] += (double) x * x;
+            counted[slot]++;
+        }
+
+        /** {lowest, average, highest, RMS} of a column (-1 as in {@link #column}), or null. */
+        public double[] stats(int column) {
+            int slot = column < 0 ? 6 : column;
+            int n = counted[slot];
+            return n == 0 ? null : new double[]{min[slot], sum[slot] / n, max[slot], Math.sqrt(squares[slot] / n)};
+        }
+
+        /** Where the given timestamps fall within this sensor's rows, 0 to 1; others are left out. */
+        public float[] positions(List<Long> stamps) {
+            float[] out = new float[stamps.size()];
+            int n = 0;
+            long span = lastStamp - firstStamp;
+            for (long t : stamps) {
+                if (span > 0 && t >= firstStamp && t <= lastStamp) out[n++] = (float) (t - firstStamp) / span;
+            }
+            return java.util.Arrays.copyOf(out, n);
+        }
+
+        public long durationSeconds() { return count < 2 ? 0 : (lastStamp - firstStamp) / 1_000_000_000L; }
 
         private void addPending(List<float[]> to) {
             to.add(lowAt <= highAt ? low : high);
@@ -147,12 +180,13 @@ public final class RecordingData {
 
     private final Map<String, Track> tracks = new LinkedHashMap<>();
     private long first = Long.MAX_VALUE, last = Long.MIN_VALUE;
-    private int markers;
+    private final List<Long> markers = new ArrayList<>();
     private double originLat = Double.NaN, originLon = Double.NaN;
 
     public List<Track> tracks() { return new ArrayList<>(tracks.values()); }
     public Track track(String name) { return tracks.get(name); }
-    public int markers() { return markers; }
+    public int markers() { return markers.size(); }
+    public List<Long> markerStamps() { return markers; }
     public long durationSeconds() { return last < first ? 0 : (last - first) / 1_000_000_000L; }
 
     /** Reads at most {@code maxRows} data rows; malformed lines are skipped. */
@@ -172,7 +206,7 @@ public final class RecordingData {
             }
             String name = f.get(1);
             if (MARKER.equals(name)) {
-                data.markers++;
+                data.markers.add(t);
                 continue;
             }
             float[] v = new float[6];

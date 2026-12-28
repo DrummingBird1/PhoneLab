@@ -26,6 +26,7 @@ import android.os.HandlerThread;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.os.IBinder;
+import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
@@ -60,6 +61,10 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     private static final float MOTION_THRESHOLD = 1.5f; // m/s²
     private static final long MAX_WAKE_MS = 6L * 60L * 60L * 1000L;
     private static final int SAVED_NOTIFICATION_ID = 2002;
+
+    /** Stops a recording that was given a length; the wake lock keeps the clock honest. */
+    private final Handler timer = new Handler(Looper.getMainLooper());
+    private final Runnable timeUp = this::doStop;
 
     public class LocalBinder extends Binder {
         CsvRecordingService getService() { return CsvRecordingService.this; }
@@ -122,6 +127,8 @@ public class CsvRecordingService extends Service implements SensorEventListener,
         acquireWakeLock();
         registerSensorsInternal();
         registerGpsInternal();
+        int limit = RecordingSetup.limitMinutes(this);
+        if (limit > 0) timer.postDelayed(timeUp, limit * 60_000L);
     }
 
     /** Android 10+ only delivers while-in-use location to a backgrounded app through a
@@ -160,6 +167,7 @@ public class CsvRecordingService extends Service implements SensorEventListener,
 
     /** @param notify post a "saved" notification; false when the UI offers the share sheet itself. */
     private void doStop(boolean notify) {
+        timer.removeCallbacks(timeUp);
         if (sm != null) {
             sm.unregisterListener(this);
             sm.unregisterListener(motionTrigger);

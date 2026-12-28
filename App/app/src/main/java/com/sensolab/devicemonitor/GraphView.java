@@ -20,6 +20,8 @@ public class GraphView extends View {
 
     private float[] first = new float[0];
     private float[] second = new float[0];
+    private float[] marks = new float[0];
+    private long seconds;
 
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint other = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -63,8 +65,22 @@ public class GraphView extends View {
     public void setData(float[] values, float[] compare) {
         first = values == null ? new float[0] : values;
         second = compare == null ? new float[0] : compare;
+        marks = new float[0];
+        seconds = 0;
         float[] all = first;
         setContentDescription(describe(all));
+        invalidate();
+    }
+
+    /**
+     * Adds a time axis and vertical lines, for a saved recording. Call after {@link #setData}.
+     *
+     * @param length    how long the data lasts, in seconds
+     * @param positions marked moments, 0 (start) to 1 (end)
+     */
+    public void setTimeline(long length, float[] positions) {
+        seconds = length;
+        marks = positions;
         invalidate();
     }
 
@@ -96,7 +112,8 @@ public class GraphView extends View {
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float left = dp(48), top = dp(8), right = getWidth() - dp(4), bottom = getHeight() - dp(8);
+        float left = dp(48), top = dp(8), right = getWidth() - dp(4);
+        float bottom = getHeight() - dp(8) - (seconds > 0 ? text.getTextSize() + dp(4) : 0);
         if (right <= left || bottom <= top) return;
         float min = Float.MAX_VALUE, max = -Float.MAX_VALUE;
         for (float f : first) { min = Math.min(min, f); max = Math.max(max, f); }
@@ -114,7 +131,23 @@ public class GraphView extends View {
         canvas.clipRect(left, 0, right, getHeight());
         draw(canvas, first, line, left, top, right, bottom, min, max);
         draw(canvas, second, other, left, top, right, bottom, min, max);
+        float width = (right - left) * zoom;
+        float start = left - (width - (right - left)) * offset;
+        for (float mark : marks) {
+            float x = start + mark * width;
+            canvas.drawLine(x, top, x, bottom, other);
+        }
         canvas.restore();
+        if (seconds > 0) {
+            // Times of the left edge, middle and right edge of what is on screen.
+            float y = getHeight() - dp(2);
+            for (int i = 0; i <= 2; i++) {
+                float x = left + (right - left) * i / 2f;
+                String at = Formatters.duration(Math.round(seconds * (x - start) / width));
+                float w = text.measureText(at);
+                canvas.drawText(at, Math.min(right - w, Math.max(left, x - w / 2f)), y, text);
+            }
+        }
     }
 
     private void draw(Canvas canvas, float[] v, Paint paint, float left, float top, float right,

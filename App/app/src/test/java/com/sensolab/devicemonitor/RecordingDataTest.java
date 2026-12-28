@@ -10,6 +10,22 @@ import java.io.StringReader;
 import org.junit.Test;
 
 public class RecordingDataTest {
+
+    @Test public void statisticsCoverEveryRowAndMarkersHavePlaces() throws Exception {
+        StringBuilder csv = new StringBuilder("header\n");
+        for (int i = 0; i <= 1000; i++) {
+            csv.append(i * 1_000_000_000L).append(",Accel,").append(i == 500 ? 101 : 1).append(",0,0,,,\n");
+            if (i == 250) csv.append(i * 1_000_000_000L).append(",MARKER,,,,,,\n");
+        }
+        RecordingData data = RecordingData.read(new java.io.StringReader(csv.toString()), 20);
+        RecordingData.Track t = data.track("Accel");
+        double[] s = t.stats(0);
+        org.junit.Assert.assertEquals(1, s[0], 1e-6);
+        org.junit.Assert.assertEquals(1101.0 / 1001, s[1], 1e-6);
+        org.junit.Assert.assertEquals(101, s[2], 1e-6);
+        org.junit.Assert.assertArrayEquals(new float[]{0.25f}, t.positions(data.markerStamps()), 1e-6f);
+        org.junit.Assert.assertEquals(1000, t.durationSeconds());
+    }
     private static final String CSV = "timestamp_ns,sensor,v1,v2,v3,v4,v5,v6\n"
             + "1000000000,Accel,3,4,0\n"
             + "1500000000,MARKER,,,,,,\n"

@@ -44,6 +44,22 @@
                 android:layout_marginTop="12dp"
                 android:text="@string/diag_btn_start_all"
                 app:icon="@drawable/ic_play" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_diag_used"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/used_check"
+                app:icon="@drawable/ic_share" />
+            <TextView
+                android:id="@+id/tv_diag_measuring"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/used_check_measuring"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:visibility="gone" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

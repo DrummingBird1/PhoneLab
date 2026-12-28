@@ -125,6 +125,19 @@ public class AppPrefs {
         return get(ctx).getString(KEY_BENCH_HISTORY, "");
     }
 
+    // ── Sound meter ──────────────────────────────────────────────────────
+    private static final String KEY_SOUND_OFFSET = "sound_offset_db";
+    /** How far the user's reference meter may disagree with the phone. */
+    public static final int SOUND_OFFSET_MAX = 30;
+
+    /** Decibels added to the microphone estimate, from calibrating against a real meter. */
+    public static int soundOffset(Context c) { return get(c).getInt(KEY_SOUND_OFFSET, 0); }
+
+    public static void setSoundOffset(Context c, int db) {
+        get(c).edit().putInt(KEY_SOUND_OFFSET,
+                Math.max(-SOUND_OFFSET_MAX, Math.min(SOUND_OFFSET_MAX, db))).apply();
+    }
+
     // ── Pure converters (no Context) — easily unit-testable ──────────────
     public static float cToF(float c)        { return c * 9f / 5f + 32f; }
     public static float mpsToKmh(float mps)  { return mps * 3.6f; }

@@ -89,7 +89,10 @@ final class ReportRenderer {
             head.append('\n').append(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
                     .format(new Date(last)));
         }
-        head.append('\n').append(DiagnosticsReport.batteryNote(c, BatteryInfo.read(c)));
+        // The used-phone check lists the battery with its other measurements below.
+        if (DiagnosticsStore.deviceSummary(c).isEmpty()) {
+            head.append('\n').append(DiagnosticsReport.batteryNote(c, BatteryInfo.read(c)));
+        }
         y += 6 + text(canvas, head.toString(), body, y + 6, Layout.Alignment.ALIGN_NORMAL, rtl);
 
         int score = DiagHistory.score(pass, fail);
@@ -101,6 +104,12 @@ final class ReportRenderer {
 
         Paint line = new Paint();
         line.setColor(Color.LTGRAY);
+        String device = DiagnosticsStore.deviceSummary(c);
+        if (!device.isEmpty()) {
+            canvas.drawLine(MARGIN, y, WIDTH - MARGIN, y, line);
+            y += 6;
+            y += text(canvas, device, row, y, Layout.Alignment.ALIGN_NORMAL, rtl) + 8;
+        }
         for (DiagTest t : DiagTest.values()) {
             DiagnosticsStore.Result r = DiagnosticsStore.result(c, t);
             if (r == DiagnosticsStore.Result.NOT_RUN) continue;

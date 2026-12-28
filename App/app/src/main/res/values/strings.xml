@@ -13,7 +13,7 @@
 
     <!-- ════ About screen ════ -->
     <string name="about_title">About Senstrument</string>
-    <string name="about_body">Senstrument gives you full real-time visibility into your device\'s hardware.\n\n✅  Live readings from every hardware sensor, with gauges\n✅  8 thermal zones, battery health and charging power\n✅  Device check: touch, display, speaker, mic and more, with a shareable report\n✅  Tools: bubble level, compass calibration, metal detector, vibration analyzer\n✅  Custom alerts when a reading crosses your threshold\n✅  Benchmark, spec export (text / JSON) and sensor recording (CSV)\n✅  Home-screen widget, Quick Settings tile, Material You colors\n✅  Your sensor data never leaves your device</string>
+    <string name="about_body">Senstrument gives you full real-time visibility into your device\'s hardware.\n\n✅  Live readings from every hardware sensor, with gauges\n✅  8 thermal zones, battery health and charging power\n✅  Device check: touch, display, speaker, mic and more, with a shareable report\n✅  Tools: bubble level, compass, metal detector, vibration analyzer\n✅  Custom alerts when a reading crosses your threshold\n✅  Benchmark, spec export (text / JSON) and sensor recording (CSV)\n✅  Home-screen widget, Quick Settings tile, Material You colors\n✅  Your sensor data never leaves your device</string>
     <string name="about_btn_rate">Rate on Google Play</string>
     <string name="about_btn_share">Share with friends</string>
     <string name="about_btn_web">Senstrument Web (browser version)</string>
@@ -349,7 +349,7 @@
 
     <!-- ════ Tools tab ════ -->
     <string name="tool_level">Level</string>
-    <string name="tool_compass_cal">Compass calibration</string>
+    <string name="tool_compass">Compass</string>
     <string name="tool_metal">Metal detector</string>
     <string name="tool_vibration">Vibration</string>
     <string name="tool_sensor_missing">This device doesn\'t have the sensor this tool needs.</string>
@@ -611,4 +611,33 @@
     <string name="welcome_title">Welcome to Senstrument</string>
     <string name="welcome_body">PhoneLab is now Senstrument.\n\n• Measure: every sensor, with history and graphs\n• Check: test the hardware, for example before buying a used phone\n• Record: save readings and look at them later\n\nEverything stays on your phone: the app has no internet access. A permission is asked only when you tap something that needs it.</string>
     <string name="welcome_ok">Start</string>
+    <string name="compass_true_heading">True north: %1$d°</string>
+    <string name="sound_calibrate">Calibrate</string>
+    <string name="sound_calibrate_hint">Compare with a sound meter you trust and move the slider until the two agree. Correction: %1$+d dB</string>
+    <string name="sound_calibrated_note">Estimate, corrected by %1$+d dB</string>
+    <string name="charge_channel">Charging alert</string>
+    <string name="charge_alert">Notify me at %1$d%%</string>
+    <string name="charge_target">Charge level to notify at</string>
+    <string name="charge_power_title">Power since this screen opened</string>
+    <string name="charge_eta">Charging at about %1$.0f%% per hour · %2$d%% in about %3$s</string>
+    <string name="charge_reached_title">Battery at %1$d%%</string>
+    <string name="charge_reached_text">You can unplug the charger.</string>
+    <string name="widget_probe_label">Sensor</string>
+    <string name="widget_probe_choose">Which sensor?</string>
+    <string name="widget_probe_tap">Tap to read</string>
+    <string name="rec_limit">Recording length</string>
+    <string name="rec_limit_now">Length: %1$s</string>
+    <string name="rec_limit_none">Until stopped</string>
+    <string name="rec_limit_minutes">%1$d min</string>
+    <string name="rec_route">Route seen from above</string>
+    <string name="used_check">Used-phone check and report</string>
+    <string name="used_check_measuring">Measuring storage, battery and performance. This takes about a minute; keep this screen open.</string>
+    <string name="summary_memory">RAM</string>
+    <string name="summary_storage">Storage</string>
+    <string name="summary_storage_value">%1$s total, %2$s free</string>
+    <string name="summary_screen">Screen</string>
+    <string name="summary_security_patch">Security patch</string>
+    <string name="summary_battery">Battery</string>
+    <string name="summary_benchmark">Benchmark score</string>
+    <string name="summary_write_speed">Storage write speed</string>
 </resources>

@@ -172,6 +172,7 @@ public final class ProbeHub implements SensorEventListener {
         String before = UNITS.put(p, unit);
         if (before != null && !before.equals(unit)) history(p).reset();
         history(p).add(Formatters.leadingNumber(r.value, r.gauge));
+        ProbeWidgetProvider.record(ctx, p, r);
         listener.onReading(p, r);
     }
 

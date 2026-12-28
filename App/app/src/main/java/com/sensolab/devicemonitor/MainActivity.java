@@ -89,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
         // Idempotent — re-syncs the periodic background check (thermal / alert rules /
         // battery history / widget) with current settings on every launch.
         ThermalCheckWorker.reschedule(this);
+        ChargeWatch.ensure(this);
     }
 
     /** Edge-to-edge: the toolbar sits below the status bar; the navigation bar pads itself. */

@@ -11,7 +11,7 @@
 
     <!-- ════ Acerca de ════ -->
     <string name="about_title">Acerca de Senstrument</string>
-    <string name="about_body">Senstrument te ofrece visibilidad completa en tiempo real del hardware de tu dispositivo.\n\n✅  Lecturas en vivo de todos los sensores, con indicadores\n✅  8 zonas térmicas, salud de la batería y potencia de carga\n✅  Revisión del dispositivo: pantalla táctil, pantalla, altavoz, micrófono y más, con un informe para compartir\n✅  Herramientas: nivel de burbuja, calibración de brújula, detector de metales, analizador de vibraciones\n✅  Alertas personalizadas cuando una lectura cruza tu umbral\n✅  Benchmark, exportación de especificaciones (texto / JSON) y grabación de sensores (CSV)\n✅  Widget, mosaico de Ajustes rápidos y colores Material You\n✅  Tus datos de sensores nunca salen de tu dispositivo</string>
+    <string name="about_body">Senstrument te ofrece visibilidad completa en tiempo real del hardware de tu dispositivo.\n\n✅  Lecturas en vivo de todos los sensores, con indicadores\n✅  8 zonas térmicas, salud de la batería y potencia de carga\n✅  Revisión del dispositivo: pantalla táctil, pantalla, altavoz, micrófono y más, con un informe para compartir\n✅  Herramientas: nivel de burbuja, brújula, detector de metales, analizador de vibraciones\n✅  Alertas personalizadas cuando una lectura cruza tu umbral\n✅  Benchmark, exportación de especificaciones (texto / JSON) y grabación de sensores (CSV)\n✅  Widget, mosaico de Ajustes rápidos y colores Material You\n✅  Tus datos de sensores nunca salen de tu dispositivo</string>
     <string name="about_btn_rate">Valorar en Google Play</string>
     <string name="about_btn_share">Compartir con amigos</string>
     <string name="about_btn_source">Código fuente (GitHub)</string>
@@ -368,7 +368,7 @@
     <string name="batt_status_full">Completa</string>
     <string name="batt_status_not_charging">Sin cargar</string>
     <string name="tool_level">Nivel</string>
-    <string name="tool_compass_cal">Calibrar brújula</string>
+    <string name="tool_compass">Brújula</string>
     <string name="tool_metal">Detector de metales</string>
     <string name="tool_vibration">Vibración</string>
     <string name="tool_sensor_missing">Este dispositivo no tiene el sensor que necesita esta herramienta.</string>
@@ -599,4 +599,33 @@
     <string name="welcome_title">Te damos la bienvenida a Senstrument</string>
     <string name="welcome_body">PhoneLab ahora se llama Senstrument.\n\n• Medir: todos los sensores, con historial y gráficos\n• Revisión: prueba el hardware, por ejemplo antes de comprar un teléfono usado\n• Grabar: guarda lecturas y revísalas después\n\nTodo se queda en tu teléfono: la app no tiene acceso a internet. Un permiso solo se pide al tocar algo que lo necesita.</string>
     <string name="welcome_ok">Empezar</string>
+    <string name="compass_true_heading">Norte verdadero: %1$d°</string>
+    <string name="sound_calibrate">Calibrar</string>
+    <string name="sound_calibrate_hint">Compara con un sonómetro de confianza y mueve el control hasta que coincidan. Corrección: %1$+d dB</string>
+    <string name="sound_calibrated_note">Estimación corregida en %1$+d dB</string>
+    <string name="charge_channel">Aviso de carga</string>
+    <string name="charge_alert">Avisarme al %1$d%%</string>
+    <string name="charge_target">Nivel de carga del aviso</string>
+    <string name="charge_power_title">Potencia desde que se abrió la pantalla</string>
+    <string name="charge_eta">Carga a un %1$.0f%% por hora · %2$d%% en unos %3$s</string>
+    <string name="charge_reached_title">Batería al %1$d%%</string>
+    <string name="charge_reached_text">Ya puedes desconectar el cargador.</string>
+    <string name="widget_probe_label">Sensor</string>
+    <string name="widget_probe_choose">¿Qué sensor?</string>
+    <string name="widget_probe_tap">Toca para leer</string>
+    <string name="rec_limit">Duración de la grabación</string>
+    <string name="rec_limit_now">Duración: %1$s</string>
+    <string name="rec_limit_none">Hasta detener</string>
+    <string name="rec_limit_minutes">%1$d min</string>
+    <string name="rec_route">Recorrido visto desde arriba</string>
+    <string name="used_check">Revisión de segunda mano e informe</string>
+    <string name="used_check_measuring">Midiendo almacenamiento, batería y rendimiento. Tarda un minuto; deja esta pantalla abierta.</string>
+    <string name="summary_memory">RAM</string>
+    <string name="summary_storage">Almacenamiento</string>
+    <string name="summary_storage_value">%1$s en total, %2$s libres</string>
+    <string name="summary_screen">Pantalla</string>
+    <string name="summary_security_patch">Parche de seguridad</string>
+    <string name="summary_battery">Batería</string>
+    <string name="summary_benchmark">Puntuación del benchmark</string>
+    <string name="summary_write_speed">Velocidad de escritura</string>
 </resources>
