@@ -30,12 +30,12 @@ Senstrument se desarrolló con la ayuda de IA y fue revisada por el desarrollado
 ## Capturas de pantalla
 
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_sensors.png" width="180" alt="Pestaña Sensores (modo visual)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_hardware.png" width="180" alt="Pestaña Hardware">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="Diagnóstico">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Pestaña Herramientas">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_system.png" width="180" alt="Pestaña Sistema (modo visual)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="180" alt="Pestaña Ajustes">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="180" alt="Medir">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="180" alt="Monitor">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="Revisión">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Herramientas">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="180" alt="Dispositivo">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="180" alt="Grabaciones">
 </div>
 
 ## Funciones

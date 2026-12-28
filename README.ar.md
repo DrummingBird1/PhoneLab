@@ -30,12 +30,12 @@
 ## لقطات الشاشة
 
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_sensors.png" width="180" alt="تبويب المستشعرات (الوضع المرئي)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_hardware.png" width="180" alt="تبويب العتاد">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="180" alt="القياس">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="180" alt="المراقبة">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="فحص الجهاز">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="تبويب الأدوات">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_system.png" width="180" alt="تبويب النظام (الوضع المرئي)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="180" alt="تبويب الإعدادات">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="الأدوات">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="180" alt="الجهاز">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="180" alt="التسجيلات">
 </div>
 
 ## الميزات

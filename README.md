@@ -33,12 +33,12 @@ Senstrument was built with the help of AI and reviewed by the developer.
 ## Screenshots
 
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_sensors.png" width="180" alt="Sensors tab (visual mode)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_hardware.png" width="180" alt="Hardware tab">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="180" alt="Measure screen">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="180" alt="Monitor screen">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="Device check">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Tools tab">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_system.png" width="180" alt="System tab (visual mode)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="180" alt="Settings tab">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="Tools">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="180" alt="Device screen">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="180" alt="Recordings">
 </div>
 
 ## Features

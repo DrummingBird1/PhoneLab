@@ -30,12 +30,12 @@ Senstrument נבנתה בעזרת AI ונסקרה בידי המפתח.
 ## צילומי מסך
 
 <div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_sensors.png" width="180" alt="לשונית חיישנים (מצב חזותי)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_hardware.png" width="180" alt="לשונית חומרה">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="180" alt="מסך מדידה">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="180" alt="מסך מעקב">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="180" alt="בדיקת מכשיר">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="לשונית כלים">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_system.png" width="180" alt="לשונית מערכת (מצב חזותי)">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="180" alt="לשונית הגדרות">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="180" alt="כלים">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="180" alt="מסך המכשיר">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="180" alt="הקלטות">
 </div>
 
 ## תכונות עיקריות
