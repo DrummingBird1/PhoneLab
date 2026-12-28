@@ -500,6 +500,8 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         binding.btnDiagPass.setVisibility(View.GONE);
     }
 
+    private boolean nfcReading;
+
     private void startNfc() {
         NfcAdapter nfc = NfcAdapter.getDefaultAdapter(this);
         if (nfc == null || finished) return;
@@ -515,13 +517,17 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         }
         binding.btnDiagAction.setVisibility(View.GONE);
         showStatus(getString(R.string.status_waiting));
+        nfcReading = true;
         nfc.enableReaderMode(this, tag -> runOnUiThread(() -> finishWith(Result.PASS, null)),
                 NfcAdapter.FLAG_READER_NFC_A | NfcAdapter.FLAG_READER_NFC_B
                         | NfcAdapter.FLAG_READER_NFC_F | NfcAdapter.FLAG_READER_NFC_V, null);
     }
 
     private void stopNfc() {
-        if (test != DiagTest.NFC) return;
+        // Android throws if reader mode is turned off on a destroyed activity, and
+        // releaseHardware() runs again from onDestroy.
+        if (!nfcReading) return;
+        nfcReading = false;
         NfcAdapter nfc = NfcAdapter.getDefaultAdapter(this);
         if (nfc != null) nfc.disableReaderMode(this);
     }

@@ -304,7 +304,7 @@
     <string name="settings_alerts_delete">מחיקת התראה</string>
     <string name="settings_section_battery_history">היסטוריית סוללה</string>
     <string name="settings_battery_history">תיעוד רמת הסוללה ברקע</string>
-    <string name="settings_battery_history_desc">דגימה אחת בערך כל 15 דקות, ל־24 השעות האחרונות, נשמרת רק במכשיר הזה.</string>
+    <string name="settings_battery_history_desc">דגימה אחת בערך כל 15 דקות, ל־7 הימים האחרונים, נשמרת רק במכשיר הזה.</string>
     <string name="settings_battery_history_clear">ניקוי ההיסטוריה</string>
     <string name="settings_battery_history_cleared">היסטוריית הסוללה נמחקה</string>
     <string name="alert_metric_cpu_temp">טמפרטורת המעבד</string>

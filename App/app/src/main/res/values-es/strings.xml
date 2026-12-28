@@ -302,7 +302,7 @@
     <string name="settings_alerts_delete">Eliminar alerta</string>
     <string name="settings_section_battery_history">Historial de batería</string>
     <string name="settings_battery_history">Registrar el nivel de batería en segundo plano</string>
-    <string name="settings_battery_history_desc">Una muestra cada 15 minutos aproximadamente, últimas 24 horas, guardada solo en este dispositivo.</string>
+    <string name="settings_battery_history_desc">Una muestra cada 15 minutos aproximadamente, últimos 7 días, guardada solo en este dispositivo.</string>
     <string name="settings_battery_history_clear">Borrar historial</string>
     <string name="settings_battery_history_cleared">Historial de batería borrado</string>
     <string name="alert_metric_cpu_temp">Temperatura de la CPU</string>

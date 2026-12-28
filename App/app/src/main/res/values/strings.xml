@@ -64,7 +64,7 @@
     <string name="settings_alerts_delete">Delete alert</string>
     <string name="settings_section_battery_history">Battery history</string>
     <string name="settings_battery_history">Record battery level in the background</string>
-    <string name="settings_battery_history_desc">One sample about every 15 minutes, last 24 hours, stored only on this device.</string>
+    <string name="settings_battery_history_desc">One sample about every 15 minutes, last 7 days, stored only on this device.</string>
     <string name="settings_battery_history_clear">Clear history</string>
     <string name="settings_battery_history_cleared">Battery history cleared</string>
 

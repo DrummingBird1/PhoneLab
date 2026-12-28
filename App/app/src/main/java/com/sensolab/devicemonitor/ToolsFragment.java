@@ -344,7 +344,7 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
 
     private void updateVibrationStats() {
         if (binding == null) return;
-        binding.cardVibPeak.setValue(String.format(Locale.US, "%.2f", vibPeak), "m/s²");
+        binding.cardVibPeak.setReading(String.format(Locale.US, "%.2f", vibPeak), null, "m/s²");
         if (vibCount < 16) {
             binding.cardVibRms.setValue(getString(R.string.value_placeholder), null);
             binding.cardVibFreq.setValue(getString(R.string.value_placeholder), null);
@@ -356,7 +356,7 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
             float s = vibSamples[(start + i) % FFT_SIZE];
             sumSq += s * s;
         }
-        binding.cardVibRms.setValue(String.format(Locale.US, "%.2f", Math.sqrt(sumSq / vibCount)), "m/s²");
+        binding.cardVibRms.setReading(String.format(Locale.US, "%.2f", Math.sqrt(sumSq / vibCount)), null, "m/s²");
         if (vibCount == FFT_SIZE) {
             long spanNs = vibTimes[(start + FFT_SIZE - 1) % FFT_SIZE] - vibTimes[start];
             if (spanNs > 0) {

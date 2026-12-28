@@ -302,7 +302,7 @@
     <string name="settings_alerts_delete">حذف التنبيه</string>
     <string name="settings_section_battery_history">سجل البطارية</string>
     <string name="settings_battery_history">تسجيل مستوى البطارية في الخلفية</string>
-    <string name="settings_battery_history_desc">عينة واحدة كل 15 دقيقة تقريبًا، لآخر 24 ساعة، محفوظة على هذا الجهاز فقط.</string>
+    <string name="settings_battery_history_desc">عينة واحدة كل 15 دقيقة تقريبًا، لآخر 7 أيام، محفوظة على هذا الجهاز فقط.</string>
     <string name="settings_battery_history_clear">مسح السجل</string>
     <string name="settings_battery_history_cleared">تم مسح سجل البطارية</string>
     <string name="alert_metric_cpu_temp">حرارة المعالج</string>
