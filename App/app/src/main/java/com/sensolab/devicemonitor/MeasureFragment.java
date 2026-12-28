@@ -317,6 +317,7 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
 
         /** A dial and, under it, a word for the state: no axes or other raw numbers. */
         private void showGauge(ItemProbeBinding b, GaugeRange range, Card c) {
+            b.gauge.capForCard();
             b.gauge.setRange(range.min, range.max);
             b.gauge.setBands(range.warn, range.hot);
             String word;

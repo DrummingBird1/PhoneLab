@@ -72,6 +72,7 @@ public class SensorCardView extends MaterialCardView {
     public void showGauge(float reading, float min, float max, float warn, float hot) {
         if (gauge == null) {
             gauge = new RadialGaugeView(getContext());
+            gauge.capForCard();
             android.view.ViewGroup column = (android.view.ViewGroup) valueRow.getParent();
             column.addView(gauge, column.indexOfChild(valueRow), new android.widget.LinearLayout.LayoutParams(
                     android.view.ViewGroup.LayoutParams.MATCH_PARENT,
