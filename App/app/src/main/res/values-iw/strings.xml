@@ -586,8 +586,8 @@
     <string name="tool_ruler">סרגל</string>
     <string name="tool_light">מד אור</string>
     <string name="tool_spectrum">ספקטרום קול</string>
-    <string name="incline_hint">העמד את הטלפון על הקצה התחתון או הצמד את הצד הארוך למשטח.</string>
-    <string name="incline_detail">שיפוע הצד הארוך %1$.0f%% · הצד הקצר %2$.1f°</string>
+    <string name="incline_hint">הנח אחד מקצות הטלפון על המשטח שאתה מודד.</string>
+    <string name="incline_detail">שיפוע %1$.0f%% · צד ארוך %2$.1f° · צד קצר %3$.1f°</string>
     <string name="ruler_calibrate">הצמד סרגל אמיתי למסך וגרור עד שהסימונים מתאימים</string>
     <string name="light_meter_detail">EV100 %1$s · מינימום %2$.0f · מקסימום %3$.0f lx</string>
     <string name="light_meter_hint">כוון את חזית הטלפון אל מקור האור. חיישני אור בטלפון אינם מדויקים לגמרי.</string>
@@ -613,5 +613,8 @@
     <string name="bench_storage">אחסון: כתיבה %1$d MB/s · קריאה %2$d MB/s</string>
     <string name="widget_battery_label">סוללה</string>
     <string name="about_btn_crash">שתף את דוח הקריסה האחרון</string>
+    <string name="welcome_title">ברוכים הבאים ל־Senstrument</string>
+    <string name="welcome_body">\u200FPhoneLab נקרא עכשיו Senstrument.\n\n• מדידה: כל החיישנים, עם היסטוריה וגרפים\n• בדיקה: בודקים את החומרה, למשל לפני קניית טלפון משומש\n• הקלטה: שומרים מדידות ומסתכלים עליהן אחר כך\n\nהכול נשאר בטלפון: לאפליקציה אין גישה לאינטרנט. הרשאה מתבקשת רק כשלוחצים על משהו שצריך אותה.</string>
+    <string name="welcome_ok">בוא נתחיל</string>
 </resources>
 

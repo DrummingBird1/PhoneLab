@@ -222,9 +222,11 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         if (norm < 1f) return;
         double longEdge = Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, g[1] / norm))));
         double shortEdge = Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, g[0] / norm))));
-        binding.tvIncline.setText(String.format(Locale.US, "%.1f°", Math.abs(longEdge)));
-        double grade = Math.abs(longEdge) < 89 ? Math.abs(Math.tan(Math.toRadians(longEdge))) * 100 : 0;
-        binding.tvInclineDetail.setText(getString(R.string.incline_detail, grade, Math.abs(shortEdge)));
+        // Whichever edge is closer to horizontal is the one resting on the surface.
+        double angle = Math.min(Math.abs(longEdge), Math.abs(shortEdge));
+        binding.tvIncline.setText(String.format(Locale.US, "%.1f°", angle));
+        binding.tvInclineDetail.setText(getString(R.string.incline_detail,
+                Math.tan(Math.toRadians(angle)) * 100, Math.abs(longEdge), Math.abs(shortEdge)));
     }
 
     private void onLight(float lux) {

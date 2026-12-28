@@ -584,8 +584,8 @@
     <string name="tool_ruler">Regla</string>
     <string name="tool_light">Fotómetro</string>
     <string name="tool_spectrum">Espectro de sonido</string>
-    <string name="incline_hint">Apoya el teléfono en su borde inferior o su lado largo contra la superficie.</string>
-    <string name="incline_detail">Pendiente del lado largo %1$.0f%% · lado corto %2$.1f°</string>
+    <string name="incline_hint">Apoya cualquier borde del teléfono en la superficie que quieras medir.</string>
+    <string name="incline_detail">Pendiente %1$.0f%% · lado largo %2$.1f° · lado corto %3$.1f°</string>
     <string name="ruler_calibrate">Pon una regla real junto a la pantalla y arrastra hasta que coincidan las marcas</string>
     <string name="light_meter_detail">EV100 %1$s · mín. %2$.0f · máx. %3$.0f lx</string>
     <string name="light_meter_hint">Apunta la parte delantera hacia la fuente de luz. El sensor del teléfono es aproximado.</string>
@@ -611,4 +611,7 @@
     <string name="bench_storage">Almacenamiento: escritura %1$d MB/s · lectura %2$d MB/s</string>
     <string name="widget_battery_label">Batería</string>
     <string name="about_btn_crash">Compartir el último informe de fallo</string>
+    <string name="welcome_title">Te damos la bienvenida a Senstrument</string>
+    <string name="welcome_body">PhoneLab ahora se llama Senstrument.\n\n• Medir: todos los sensores, con historial y gráficos\n• Revisión: prueba el hardware, por ejemplo antes de comprar un teléfono usado\n• Grabar: guarda lecturas y revísalas después\n\nTodo se queda en tu teléfono: la app no tiene acceso a internet. Un permiso solo se pide al tocar algo que lo necesita.</string>
+    <string name="welcome_ok">Empezar</string>
 </resources>

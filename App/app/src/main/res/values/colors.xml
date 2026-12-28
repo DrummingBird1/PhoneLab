@@ -37,16 +37,4 @@
     <color name="gauge_hot">#D93B3B</color>
 
     <color name="ic_launcher_background">#15181B</color>
-
-    <!-- CompassView — fixed colors (device-like look, theme-independent) -->
-    <color name="compass_background">#15181B</color>
-    <color name="compass_ring">#4FD8C4</color>
-    <color name="compass_tick">#8B949E</color>
-    <color name="compass_label">#8B949E</color>
-    <color name="compass_cardinal">#4FD8C4</color>
-    <color name="compass_needle_north">#FF4444</color>
-    <color name="compass_needle_north_shadow">#88FF0000</color>
-    <color name="compass_needle_south">#4488FF</color>
-    <color name="compass_center">#FFFFFF</color>
-    <color name="compass_text">#FFFFFF</color>
 </resources>

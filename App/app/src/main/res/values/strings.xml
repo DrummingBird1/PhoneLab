@@ -596,8 +596,8 @@
     <string name="tool_ruler">Ruler</string>
     <string name="tool_light">Light meter</string>
     <string name="tool_spectrum">Sound spectrum</string>
-    <string name="incline_hint">Stand the phone on its bottom edge or lay its long side against the surface.</string>
-    <string name="incline_detail">Long edge slope %1$.0f%% · short edge %2$.1f°</string>
+    <string name="incline_hint">Rest any edge of the phone on the surface you want to measure.</string>
+    <string name="incline_detail">Slope %1$.0f%% · long edge %2$.1f° · short edge %3$.1f°</string>
     <string name="ruler_calibrate">Hold a real ruler next to the screen and drag until the marks match</string>
     <string name="light_meter_detail">EV100 %1$s · min %2$.0f · max %3$.0f lx</string>
     <string name="light_meter_hint">Point the front of the phone at the light source. Phone light sensors are approximate.</string>
@@ -623,4 +623,7 @@
     <string name="bench_storage">Storage: write %1$d MB/s · read %2$d MB/s</string>
     <string name="widget_battery_label">Battery</string>
     <string name="about_btn_crash">Share last crash report</string>
+    <string name="welcome_title">Welcome to Senstrument</string>
+    <string name="welcome_body">PhoneLab is now Senstrument.\n\n• Measure: every sensor, with history and graphs\n• Check: test the hardware, for example before buying a used phone\n• Record: save readings and look at them later\n\nEverything stays on your phone: the app has no internet access. A permission is asked only when you tap something that needs it.</string>
+    <string name="welcome_ok">Start</string>
 </resources>

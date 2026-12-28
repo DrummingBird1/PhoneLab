@@ -52,7 +52,7 @@ public class BatteryLabActivity extends AppCompatActivity {
         lastMs = now;
         float watts = b.powerW();
         binding.tvNow.setText(Float.isNaN(watts) ? "--" : String.format(Locale.US, "%.2f W", watts));
-        binding.tvDetail.setText(String.format(Locale.US, "%s · %d%% · %.0f mA · %.2f V · %.1f°C",
+        binding.tvDetail.setText(String.format(Locale.US, "%s · %d%% · \u2066%.0f mA\u2069 · \u2066%.2f V\u2069 · \u2066%.1f°C\u2069",
                 getString(b.statusLabel()), b.levelPct, current, b.voltageMv / 1000f, b.tempC));
         binding.tvSession.setText(getString(R.string.battery_session,
                 Formatters.duration((now - startMs) / 1000), b.levelPct - startLevel, milliampHours));
@@ -66,7 +66,7 @@ public class BatteryLabActivity extends AppCompatActivity {
         binding.graphWeek.setData(levels);
         float drain = BatteryHistory.drainPerHour(rows);
         if (!AppPrefs.isBatteryHistoryEnabled(this)) binding.tvDrain.setText(R.string.hw_batt_history_off);
-        else if (Float.isNaN(drain)) binding.tvDrain.setText(R.string.battery_drain_unknown);
+        else if (Float.isNaN(drain) || drain < 0.2f) binding.tvDrain.setText(R.string.battery_drain_unknown);
         else binding.tvDrain.setText(getString(R.string.battery_drain, drain, 100f / Math.max(drain, 0.1f)));
     }
 }

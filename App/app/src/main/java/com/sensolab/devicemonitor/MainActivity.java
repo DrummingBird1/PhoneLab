@@ -16,6 +16,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.navigation.NavigationBarView;
+import com.google.android.material.navigationrail.NavigationRailView;
 import com.sensolab.devicemonitor.databinding.ActivityMainBinding;
 import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
@@ -82,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
         // Permissions are requested contextually per feature, never blasted at launch.
         setupNavigation(savedInstanceState);
         setupShortcuts();
+        if (savedInstanceState == null) showWelcomeOnce();
         // Idempotent — re-syncs the periodic background check (thermal / alert rules /
         // battery history / widget) with current settings on every launch.
         ThermalCheckWorker.reschedule(this);
@@ -92,8 +96,9 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
-            v.setPadding(bars.left, bars.top, bars.right, 0);
-            binding.nav.setPadding(0, 0, 0, bars.bottom);
+            boolean rail = nav() instanceof NavigationRailView;
+            v.setPadding(bars.left, bars.top, bars.right, rail ? bars.bottom : 0);
+            if (!rail) nav().setPadding(0, 0, 0, bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
     }
@@ -108,6 +113,21 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** A bottom bar on phones, a side rail on wide screens. */
+    private NavigationBarView nav() {
+        return (NavigationBarView) findViewById(R.id.nav);
+    }
+
+    private void showWelcomeOnce() {
+        if (AppPrefs.get(this).getBoolean("welcomed_2", false)) return;
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.welcome_title)
+                .setMessage(R.string.welcome_body)
+                .setPositiveButton(R.string.welcome_ok, null)
+                .setOnDismissListener(d -> AppPrefs.get(this).edit().putBoolean("welcomed_2", true).apply())
+                .show();
+    }
+
     private void setupNavigation(Bundle state) {
         binding.toolbar.inflateMenu(R.menu.main_toolbar);
         binding.toolbar.setOnMenuItemClickListener(item -> {
@@ -115,13 +135,13 @@ public class MainActivity extends AppCompatActivity {
                     ? PanelActivity.Panel.SETTINGS : PanelActivity.Panel.ABOUT));
             return true;
         });
-        binding.nav.setOnItemSelectedListener(item -> {
+        nav().setOnItemSelectedListener(item -> {
             show(item.getItemId());
             return true;
         });
         String screen = requestedScreen(getIntent());
         if (state != null) {
-            binding.nav.setSelectedItemId(state.getInt(STATE_DESTINATION, R.id.nav_measure));
+            nav().setSelectedItemId(state.getInt(STATE_DESTINATION, R.id.nav_measure));
         } else {
             open(screen == null ? SCREEN_MEASURE : screen);
         }
@@ -129,7 +149,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void open(String screen) {
         int item = itemFor(screen);
-        binding.nav.setSelectedItemId(item);
+        nav().setSelectedItemId(item);
         show(item);
         if (SCREEN_TOOLS.equals(screen)) {
             startActivity(PanelActivity.intent(this, PanelActivity.Panel.TOOLS));
@@ -153,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        out.putInt(STATE_DESTINATION, binding.nav.getSelectedItemId());
+        out.putInt(STATE_DESTINATION, nav().getSelectedItemId());
     }
 
     /** One destination is attached at a time, so hidden screens can't keep sensors running. */

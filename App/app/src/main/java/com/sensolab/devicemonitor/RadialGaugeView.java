@@ -13,7 +13,7 @@ import com.google.android.material.color.MaterialColors;
 
 /**
  * 240° arc gauge with the reading printed in the middle. Same contract as
- * {@link CompassView}: paints preallocated once, internal smoothing toward the target,
+ * the other custom views: paints preallocated once, internal smoothing toward the target,
  * updated on the main thread only.
  */
 public class RadialGaugeView extends View {
