@@ -69,7 +69,7 @@ export function exportCsv() {
   const a = document.createElement("a");
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   a.href = url;
-  a.download = `SensoLab-sensor-log-${ts}.csv`;
+  a.download = `Senstrument-sensor-log-${ts}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();

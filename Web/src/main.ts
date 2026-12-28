@@ -8,6 +8,7 @@ import { initDeviceInfo } from "./deviceinfo";
 import { initSpeedTest } from "./speedtest";
 import { initDataLog, exportCsv } from "./datalog";
 import { exportShareCard } from "./sharecard";
+import { shareReport } from "./report";
 import { initWakeLock } from "./wakelock";
 import { initUsb } from "./usb";
 import { initFocusMode } from "./focusmode";
@@ -47,7 +48,7 @@ function render() {
       <div class="brand">
         <div class="brand-mark"><span>\u{1F4E1}</span></div>
         <div>
-          <h1>SensoLab Web</h1>
+          <h1>Senstrument Web</h1>
           <p>${t("Every sensor your browser will give up — live, in one dashboard.")}</p>
         </div>
       </div>
@@ -101,6 +102,7 @@ function render() {
         <div class="export-actions">
           <button class="enable-btn" id="export-csv">\u{1F4E5} ${t("Export CSV Log")}</button>
           <button class="enable-btn" id="export-image">\u{1F5BC}\u{FE0F} ${t("Export Summary Image")}</button>
+          <button class="enable-btn" id="export-report">\u{1F4C4} ${t("Share Text Report")}</button>
           <button class="enable-btn" id="export-permalink">\u{1F517} ${t("Copy Snapshot Link")}</button>
         </div>
       </div>
@@ -108,9 +110,9 @@ function render() {
     </main>
 
     <div class="foot">
-      <span>${t("Mirrors the 24 hardware sensors in the PhoneLab Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.")}</span>
+      <span>${t("Mirrors the 24 hardware sensors in the Senstrument Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.")}</span>
       <span>${t("Everything runs locally in your browser — no readings are sent anywhere.")}</span>
-      <span><a href="https://drummingbird1.github.io/PhoneLab/">${t("Get the PhoneLab Android app →")}</a></span>
+      <span><a href="https://drummingbird1.github.io/PhoneLab/">${t("Get the Senstrument Android app →")}</a></span>
     </div>
   `;
 }
@@ -192,6 +194,7 @@ function setupSummary() {
 function setupExport() {
   document.getElementById("export-csv")?.addEventListener("click", exportCsv);
   document.getElementById("export-image")?.addEventListener("click", exportShareCard);
+  document.getElementById("export-report")?.addEventListener("click", shareReport);
   document.getElementById("export-permalink")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
     const original = btn.textContent;

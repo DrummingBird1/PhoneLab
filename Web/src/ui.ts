@@ -72,8 +72,8 @@ export function setBubble(cardId: string, xPct: number, yPct: number, hot: boole
   bubble.style.left = `${50 + xPct}%`;
   bubble.style.top = `${50 + yPct}%`;
   bubble.style.background = hot
-    ? "radial-gradient(circle at 35% 30%, #fff, #f472b6 60%, #a78bfa)"
-    : "radial-gradient(circle at 35% 30%, #fff, #6ee7ff 60%, #a78bfa)";
+    ? "radial-gradient(circle at 35% 30%, #fff, #e0a100 60%, #7fb5ad)"
+    : "radial-gradient(circle at 35% 30%, #fff, #4fd8c4 60%, #7fb5ad)";
 }
 
 export function setMeter(cardId: string, pct: number) {

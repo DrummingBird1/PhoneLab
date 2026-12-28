@@ -35,10 +35,10 @@ export const es: Record<string, string> = {
   "✅ Link copied!": "✅ ¡Enlace copiado!",
   "Link ready — see prompt": "Enlace listo — mira el cuadro de diálogo",
   "Copy this link:": "Copia este enlace:",
-  "Mirrors the 24 hardware sensors in the PhoneLab Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
-    "Refleja los 24 sensores de hardware de la app PhoneLab para Android — según lo que la plataforma web realmente expone — más un ordenador de viaje basado en GPS.",
+  "Mirrors the 24 hardware sensors in the Senstrument Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.":
+    "Refleja los 24 sensores de hardware de la app Senstrument para Android — según lo que la plataforma web realmente expone — más un ordenador de viaje basado en GPS.",
   "Everything runs locally in your browser — no readings are sent anywhere.": "Todo se ejecuta localmente en tu navegador — ninguna lectura se envía a ningún sitio.",
-  "Get the PhoneLab Android app →": "Descarga la app PhoneLab para Android →",
+  "Get the Senstrument Android app →": "Descarga la app Senstrument para Android →",
   "Viewing a snapshot shared {when}": "Viendo una instantánea compartida el {when}",
   "The live cards below show this device, not the one that was shared.": "Las tarjetas en vivo de abajo muestran este dispositivo, no el que se compartió.",
   "Dismiss": "Cerrar",
@@ -50,7 +50,8 @@ export const es: Record<string, string> = {
   "{title} path trail": "Recorrido de {title}",
   "Enable": "Activar",
   "Device Snapshot": "Instantánea del dispositivo",
-  "SensoLab snapshot": "Instantánea de SensoLab",
+  "Share Text Report": "Compartir informe de texto",
+  "Senstrument snapshot": "Instantánea de Senstrument",
   "everything stays on your device": "todo se queda en tu dispositivo",
   "Trail will appear as fixes come in": "El recorrido aparecerá al recibir posiciones",
 

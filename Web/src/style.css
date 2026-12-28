@@ -1,15 +1,15 @@
 :root {
-  --bg: #0b0f1a;
-  --bg-2: #0f1526;
+  --bg: #101314;
+  --bg-2: #161a1b;
   --panel: rgba(255, 255, 255, 0.045);
   --panel-border: rgba(255, 255, 255, 0.09);
   --panel-hover: rgba(255, 255, 255, 0.07);
   --text: #eef2ff;
   --text-dim: #9aa4c2;
   --text-faint: #8a93b4;
-  --accent: #6ee7ff;
-  --accent-2: #a78bfa;
-  --accent-3: #f472b6;
+  --accent: #4fd8c4;
+  --accent-2: #7fb5ad;
+  --accent-3: #e0a100;
   --ok: #34d399;
   --warn: #fbbf24;
   --bad: #64708a;
@@ -23,8 +23,8 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #eef1f8;
-  --bg-2: #e4e9f5;
+  --bg: #f3f6f5;
+  --bg-2: #e7eeec;
   --panel: rgba(255, 255, 255, 0.75);
   --panel-border: rgba(20, 30, 60, 0.09);
   --panel-hover: rgba(255, 255, 255, 0.95);
@@ -35,13 +35,16 @@
   --warn: #b45309;
   --bad: #8892ad;
   --danger: #dc2626;
+  --accent: #006b5e;
+  --accent-2: #3d7d73;
+  --accent-3: #8a6100;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #eef1f8;
-    --bg-2: #e4e9f5;
+    --bg: #f3f6f5;
+    --bg-2: #e7eeec;
     --panel: rgba(255, 255, 255, 0.75);
     --panel-border: rgba(20, 30, 60, 0.09);
     --panel-hover: rgba(255, 255, 255, 0.95);
@@ -52,6 +55,9 @@
     --warn: #b45309;
     --bad: #8892ad;
     --danger: #dc2626;
+    --accent: #006b5e;
+    --accent-2: #3d7d73;
+    --accent-3: #8a6100;
     color-scheme: light;
   }
 }
@@ -69,8 +75,8 @@ body {
 
 body {
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(110, 231, 255, 0.1), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(167, 139, 250, 0.12), transparent 55%), var(--bg);
+    radial-gradient(1200px 600px at 15% -10%, rgba(79, 216, 196, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(79, 216, 196, 0.12), transparent 55%), var(--bg);
   color: var(--text);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -112,7 +118,7 @@ body {
   background: conic-gradient(from 220deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 24px rgba(110, 231, 255, 0.25);
+  box-shadow: 0 6px 24px rgba(79, 216, 196, 0.25);
 }
 .brand-mark span {
   width: 30px;
@@ -312,7 +318,7 @@ body {
   gap: 12px;
   padding: 12px 16px;
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.08), rgba(167, 139, 250, 0.08));
+  background: linear-gradient(135deg, rgba(79, 216, 196, 0.08), rgba(79, 216, 196, 0.08));
   border: 1px solid var(--panel-border);
   margin-bottom: 14px;
   font-size: 13px;
@@ -417,7 +423,7 @@ body {
   color: var(--warn);
 }
 .status-pill[data-s="permission"] {
-  background: rgba(167, 139, 250, 0.15);
+  background: rgba(79, 216, 196, 0.15);
   color: var(--accent-2);
 }
 .status-pill[data-s="denied"],
@@ -497,8 +503,8 @@ button.enable-btn {
   font-weight: 600;
   padding: 7px 13px;
   border-radius: 9px;
-  border: 1px solid rgba(110, 231, 255, 0.3);
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.16), rgba(167, 139, 250, 0.16));
+  border: 1px solid rgba(79, 216, 196, 0.3);
+  background: linear-gradient(135deg, rgba(79, 216, 196, 0.16), rgba(79, 216, 196, 0.16));
   color: var(--text);
   cursor: pointer;
   transition:
@@ -506,7 +512,7 @@ button.enable-btn {
     background 0.15s ease;
 }
 button.enable-btn:hover {
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.28), rgba(167, 139, 250, 0.28));
+  background: linear-gradient(135deg, rgba(79, 216, 196, 0.28), rgba(79, 216, 196, 0.28));
 }
 button.enable-btn:active {
   transform: scale(0.96);
@@ -605,7 +611,7 @@ button.enable-btn:active {
   left: 50%;
   top: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, var(--accent) 60%, var(--accent-2));
-  box-shadow: 0 0 10px rgba(110, 231, 255, 0.5);
+  box-shadow: 0 0 10px rgba(79, 216, 196, 0.5);
   transition:
     left 0.12s ease-out,
     top 0.12s ease-out,
@@ -978,7 +984,7 @@ body[data-display="visual"] .section[data-toggleable] .visual-view {
   font-size: 13px;
 }
 .a11y-controls .icon-btn[aria-pressed="true"] {
-  background: rgba(110, 231, 255, 0.18);
+  background: rgba(79, 216, 196, 0.18);
   color: var(--accent);
 }
 .scale-label {
@@ -1170,8 +1176,8 @@ body[data-display="visual"] .section[data-toggleable] .visual-view {
     border-color 0.15s ease;
 }
 .toggle-btn[aria-pressed="true"] {
-  border-color: rgba(110, 231, 255, 0.4);
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.16), rgba(167, 139, 250, 0.16));
+  border-color: rgba(79, 216, 196, 0.4);
+  background: linear-gradient(135deg, rgba(79, 216, 196, 0.16), rgba(79, 216, 196, 0.16));
   color: var(--accent);
 }
 
@@ -1188,7 +1194,7 @@ body[data-display="visual"] .section[data-toggleable] .visual-view {
 /* ---------- Snapshot banner (permalink) ---------- */
 
 .snapshot-banner {
-  background: linear-gradient(135deg, rgba(110, 231, 255, 0.08), rgba(167, 139, 250, 0.08));
+  background: linear-gradient(135deg, rgba(79, 216, 196, 0.08), rgba(79, 216, 196, 0.08));
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
   padding: 16px 18px;
@@ -1270,4 +1276,9 @@ body[data-display="compact"] .metric-row:not(:first-child) {
 }
 body[data-display="compact"] .metric-row dt {
   font-size: 9.5px;
+}
+
+/* Expanded card: the graph shows up to ten minutes with its range. */
+.focus-overlay .sparkline {
+  height: 180px;
 }
