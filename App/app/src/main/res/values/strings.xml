@@ -640,4 +640,5 @@
     <string name="summary_battery">Battery</string>
     <string name="summary_benchmark">Benchmark score</string>
     <string name="summary_write_speed">Storage write speed</string>
+    <string name="settings_gauge_view">Show readings as gauges</string>
 </resources>

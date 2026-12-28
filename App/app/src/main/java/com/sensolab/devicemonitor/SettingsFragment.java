@@ -54,6 +54,8 @@ public class SettingsFragment extends Fragment {
             requireActivity().recreate();
         });
 
+        binding.switchGauges.setChecked(AppPrefs.isGaugeView(ctx));
+        binding.switchGauges.setOnCheckedChangeListener((b, on) -> AppPrefs.setGaugeView(requireContext(), on));
         if (DynamicColors.isDynamicColorAvailable()) {
             binding.switchDynamicColor.setVisibility(View.VISIBLE);
             binding.switchDynamicColor.setChecked(AppPrefs.isDynamicColor(ctx));

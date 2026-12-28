@@ -628,4 +628,5 @@
     <string name="summary_battery">Batería</string>
     <string name="summary_benchmark">Puntuación del benchmark</string>
     <string name="summary_write_speed">Velocidad de escritura</string>
+    <string name="settings_gauge_view">Mostrar las lecturas como indicadores</string>
 </resources>

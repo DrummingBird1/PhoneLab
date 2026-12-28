@@ -107,6 +107,17 @@ public class AppPrefs {
         get(ctx).edit().putBoolean(KEY_BATTERY_HISTORY, enabled).apply();
     }
 
+    private static final String KEY_GAUGES = "gauge_view";
+
+    /** Readings as dials. Whoever chose the visual mode before 2.0 keeps it. */
+    public static boolean isGaugeView(Context ctx) {
+        SharedPreferences p = get(ctx);
+        return p.getBoolean(KEY_GAUGES, "visual".equals(p.getString("display_mode", "")));
+    }
+    public static void setGaugeView(Context ctx, boolean enabled) {
+        get(ctx).edit().putBoolean(KEY_GAUGES, enabled).apply();
+    }
+
     public static boolean isDynamicColor(Context ctx) {
         return get(ctx).getBoolean(KEY_DYNAMIC_COLOR, false);
     }

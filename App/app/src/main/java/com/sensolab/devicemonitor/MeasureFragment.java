@@ -293,6 +293,16 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
 
         private void showReading(ItemProbeBinding b, Probe p) {
             Card c = card(p);
+            GaugeRange range = AppPrefs.isGaugeView(requireContext()) ? GaugeRange.of(p) : null;
+            int plain = range == null ? View.VISIBLE : View.GONE;
+            b.valueRow.setVisibility(plain);
+            b.spark.setVisibility(plain);
+            b.gauge.setVisibility(range == null ? View.GONE : View.VISIBLE);
+            if (range != null) {
+                showGauge(b, range, c);
+                return;
+            }
+            b.detail.setVisibility(View.VISIBLE);
             if (c.reading == null) {
                 setIfChanged(b.value, getString(R.string.value_placeholder));
                 setIfChanged(b.unit, "");
@@ -303,6 +313,22 @@ public class MeasureFragment extends Fragment implements ProbeHub.Listener {
                 setIfChanged(b.detail, ProbeText.detail(c.reading));
             }
             b.spark.setValues(ProbeHub.history(p).values());
+        }
+
+        /** A dial and, under it, a word for the state: no axes or other raw numbers. */
+        private void showGauge(ItemProbeBinding b, GaugeRange range, Card c) {
+            b.gauge.setRange(range.min, range.max);
+            b.gauge.setBands(range.warn, range.hot);
+            String word;
+            if (c.reading == null) {
+                b.gauge.clearReading(getString(R.string.value_placeholder));
+                word = getString(ProbeText.of(c.state));
+            } else {
+                b.gauge.setReading(c.reading.gauge, c.reading.value, c.reading.unit);
+                word = c.reading.caption;
+            }
+            setIfChanged(b.detail, word == null ? "" : word);
+            b.detail.setVisibility(TextUtils.isEmpty(word) ? View.GONE : View.VISIBLE);
         }
 
         private void setIfChanged(TextView view, CharSequence text) {

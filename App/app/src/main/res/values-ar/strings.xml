@@ -628,4 +628,5 @@
     <string name="summary_battery">البطارية</string>
     <string name="summary_benchmark">نتيجة اختبار الأداء</string>
     <string name="summary_write_speed">سرعة الكتابة</string>
+    <string name="settings_gauge_view">عرض القراءات كمؤشرات</string>
 </resources>

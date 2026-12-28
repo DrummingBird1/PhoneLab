@@ -630,5 +630,6 @@
     <string name="summary_battery">סוללה</string>
     <string name="summary_benchmark">ציון בנצ\'מרק</string>
     <string name="summary_write_speed">מהירות כתיבה לאחסון</string>
+    <string name="settings_gauge_view">הצגת הקריאות כמדים גרפיים</string>
 </resources>
 
