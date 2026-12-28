@@ -58,6 +58,16 @@
 
         <!-- Diagnostics: one guided hardware test per launch (touch grid, colors, speaker…).
              Full-panel tests hide the system bars in code. -->
+        <activity android:name=".BatteryLabActivity" android:exported="false" />
+        <activity android:name=".StressActivity" android:exported="false" />
+        <activity android:name=".DeviceDetailsActivity" android:exported="false" />
+        <receiver android:name=".BatteryWidgetProvider" android:exported="false"
+            android:label="@string/widget_battery_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_battery_info" />
+        </receiver>
         <activity android:name=".PanelActivity" android:exported="false" />
         <activity android:name=".ProbeActivity" android:exported="false" />
         <activity android:name=".RecordingViewActivity" android:exported="false" />

@@ -53,6 +53,10 @@ public class HardwareFragment extends Fragment {
         binding.cardCaps.setReading(capsSummary(requireContext()), null, cachedCaps);
         showDisplay(requireContext());
         showBatteryHistory();
+        binding.btnBatteryLab.setOnClickListener(v -> startActivity(
+                new android.content.Intent(requireContext(), BatteryLabActivity.class)));
+        binding.btnStress.setOnClickListener(v -> startActivity(
+                new android.content.Intent(requireContext(), StressActivity.class)));
         return binding.getRoot();
     }
 
@@ -139,7 +143,8 @@ public class HardwareFragment extends Fragment {
             binding.tvBattHistory.setText(R.string.hw_batt_history_off);
             return;
         }
-        List<BatteryHistory.Sample> rows = BatteryHistory.load(c);
+        List<BatteryHistory.Sample> rows = BatteryHistory.since(BatteryHistory.load(c),
+                System.currentTimeMillis() - BatteryHistory.DAY_MS);
         float[] levels = new float[rows.size()];
         for (int i = 0; i < levels.length; i++) levels[i] = rows.get(i).level;
         binding.sparkBattHistory.setValues(levels);

@@ -590,4 +590,25 @@
     <string name="light_meter_detail">EV100 %1$s · mín. %2$.0f · máx. %3$.0f lx</string>
     <string name="light_meter_hint">Apunta la parte delantera hacia la fuente de luz. El sensor del teléfono es aproximado.</string>
     <string name="spectrum_info">Tono más fuerte %1$.0f Hz · unos %2$.0f dB · gráfico 0–5,5 kHz</string>
+    <string name="battery_lab">Laboratorio de batería</string>
+    <string name="battery_session">Desde que se abrió (%1$s): %2$d%% · %3$.1f mAh</string>
+    <string name="battery_week">Nivel en los últimos 7 días</string>
+    <string name="battery_drain">Consumo medio: %1$.1f%% por hora, unas %2$.0f horas desde el 100%%</string>
+    <string name="battery_drain_unknown">Aún no hay historial suficiente. Se completa con el historial activado.</string>
+    <string name="stress_test">Prueba de estrés</string>
+    <string name="stress_intro">Pone todos los núcleos al máximo durante %1$d minutos para ver si el teléfono se frena al calentarse. Se detiene a %2$d°C de batería o %3$d°C de CPU. El teléfono se calentará y gastará batería.</string>
+    <string name="stress_start">Iniciar</string>
+    <string name="stress_stop">Detener</string>
+    <string name="stress_stopped">Detenida</string>
+    <string name="stress_done">Terminada</string>
+    <string name="stress_too_hot">Detenida: se alcanzó el límite de temperatura</string>
+    <string name="stress_already_hot">El teléfono ya está demasiado caliente. Deja que se enfríe.</string>
+    <string name="stress_sustained">Mantuvo el %1$d%% de su velocidad máxima</string>
+    <string name="stress_speed">Velocidad</string>
+    <string name="stress_temperature">Temperatura (°C)</string>
+    <string name="details_title">Todos los detalles del dispositivo</string>
+    <string name="details_share">Compartir detalles</string>
+    <string name="bench_storage">Almacenamiento: escritura %1$d MB/s · lectura %2$d MB/s</string>
+    <string name="widget_battery_label">Batería</string>
+    <string name="about_btn_crash">Compartir el último informe de fallo</string>
 </resources>

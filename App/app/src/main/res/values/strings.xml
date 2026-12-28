@@ -602,4 +602,25 @@
     <string name="light_meter_detail">EV100 %1$s · min %2$.0f · max %3$.0f lx</string>
     <string name="light_meter_hint">Point the front of the phone at the light source. Phone light sensors are approximate.</string>
     <string name="spectrum_info">Strongest tone %1$.0f Hz · about %2$.0f dB · graph 0–5.5 kHz</string>
+    <string name="battery_lab">Battery lab</string>
+    <string name="battery_session">Since opening (%1$s): %2$d%% · %3$.1f mAh moved</string>
+    <string name="battery_week">Level over the last 7 days</string>
+    <string name="battery_drain">Average use: %1$.1f%% per hour, about %2$.0f hours from full</string>
+    <string name="battery_drain_unknown">Not enough history yet. It fills in while battery history is on.</string>
+    <string name="stress_test">Stress test</string>
+    <string name="stress_intro">Runs every core at full load for %1$d minutes to see whether the phone slows down when hot. Stops at %2$d°C battery or %3$d°C CPU. The phone will get warm and use battery.</string>
+    <string name="stress_start">Start</string>
+    <string name="stress_stop">Stop</string>
+    <string name="stress_stopped">Stopped</string>
+    <string name="stress_done">Finished</string>
+    <string name="stress_too_hot">Stopped: temperature limit reached</string>
+    <string name="stress_already_hot">The phone is already too hot. Let it cool down first.</string>
+    <string name="stress_sustained">Kept %1$d%% of its top speed</string>
+    <string name="stress_speed">Speed</string>
+    <string name="stress_temperature">Temperature (°C)</string>
+    <string name="details_title">All device details</string>
+    <string name="details_share">Share details</string>
+    <string name="bench_storage">Storage: write %1$d MB/s · read %2$d MB/s</string>
+    <string name="widget_battery_label">Battery</string>
+    <string name="about_btn_crash">Share last crash report</string>
 </resources>

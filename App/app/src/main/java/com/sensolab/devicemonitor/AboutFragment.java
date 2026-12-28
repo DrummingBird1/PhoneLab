@@ -24,6 +24,13 @@ public class AboutFragment extends Fragment {
         binding.tvVersion.setText(getString(R.string.app_version_line,
                 BuildConfig.VERSION_NAME, requireActivity().getPackageName()));
         binding.btnShare.setOnClickListener(v -> shareApp());
+        String crash = CrashLog.read(requireContext());
+        if (crash != null) {
+            binding.btnCrash.setVisibility(View.VISIBLE);
+            binding.btnCrash.setOnClickListener(v -> startActivity(Intent.createChooser(
+                    new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, crash),
+                    getString(R.string.about_btn_crash))));
+        }
         binding.btnEmail.setOnClickListener(v -> openFeedback());
         binding.btnWeb.setOnClickListener(v -> openUrl(getString(R.string.about_web_url)));
         binding.btnSource.setOnClickListener(v -> openUrl(getString(R.string.about_source_url)));

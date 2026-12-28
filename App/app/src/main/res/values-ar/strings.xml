@@ -590,4 +590,25 @@
     <string name="light_meter_detail">EV100 %1$s · أدنى %2$.0f · أقصى %3$.0f لكس</string>
     <string name="light_meter_hint">وجّه واجهة الهاتف نحو مصدر الضوء. قياس مستشعر الهاتف تقريبي.</string>
     <string name="spectrum_info">أقوى نغمة %1$.0f هرتز · نحو %2$.0f ديسيبل · الرسم 0–5.5 كيلوهرتز</string>
+    <string name="battery_lab">مختبر البطارية</string>
+    <string name="battery_session">منذ الفتح (%1$s): %2$d%% · %3$.1f مللي أمبير ساعة</string>
+    <string name="battery_week">المستوى خلال آخر 7 أيام</string>
+    <string name="battery_drain">متوسط الاستهلاك: %1$.1f%% في الساعة، نحو %2$.0f ساعة من الشحن الكامل</string>
+    <string name="battery_drain_unknown">لا يوجد سجل كافٍ بعد. يمتلئ عندما يكون سجل البطارية مفعّلًا.</string>
+    <string name="stress_test">اختبار الضغط</string>
+    <string name="stress_intro">يشغّل كل الأنوية بأقصى حمل لمدة %1$d دقائق لمعرفة هل يبطؤ الهاتف عند السخونة. يتوقف عند %2$d°م للبطارية أو %3$d°م للمعالج. سيسخن الهاتف ويستهلك البطارية.</string>
+    <string name="stress_start">ابدأ</string>
+    <string name="stress_stop">إيقاف</string>
+    <string name="stress_stopped">تم الإيقاف</string>
+    <string name="stress_done">انتهى</string>
+    <string name="stress_too_hot">توقف: بلغت الحرارة الحد</string>
+    <string name="stress_already_hot">الهاتف ساخن جدًا بالفعل. دعه يبرد أولًا.</string>
+    <string name="stress_sustained">حافظ على %1$d%% من سرعته القصوى</string>
+    <string name="stress_speed">السرعة</string>
+    <string name="stress_temperature">الحرارة (°م)</string>
+    <string name="details_title">كل تفاصيل الجهاز</string>
+    <string name="details_share">مشاركة التفاصيل</string>
+    <string name="bench_storage">التخزين: كتابة %1$d م.ب/ث · قراءة %2$d م.ب/ث</string>
+    <string name="widget_battery_label">البطارية</string>
+    <string name="about_btn_crash">مشاركة آخر تقرير تعطل</string>
 </resources>

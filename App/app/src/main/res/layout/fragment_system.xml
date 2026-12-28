@@ -14,6 +14,14 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_details"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/details_title" />
     <TextView style="@style/Widget.PhoneLab.Section" android:text="@string/system_section_temps" />
     <GridLayout style="@style/Widget.PhoneLab.Grid">
         <com.sensolab.devicemonitor.SensorCardView android:id="@+id/card_batt_temp" style="@style/Widget.PhoneLab.GridCard"

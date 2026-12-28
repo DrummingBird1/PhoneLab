@@ -9,6 +9,7 @@ public class PhoneLabApp extends Application {
 
     @Override public void onCreate() {
         super.onCreate();
+        CrashLog.install(this);
         // Apply the saved theme before any Activity is created, so every screen (not just
         // MainActivity) starts in the right day/night configuration.
         AppCompatDelegate.setDefaultNightMode(AppPrefs.getNightMode(this));

@@ -133,8 +133,36 @@ public class SystemViewModel extends AndroidViewModel {
         String res = String.format(Locale.US,
                 str(R.string.bench_complete_format).replace("\\n", "\n"),
                 score, rating, intT, floatT, memT, multiT, cores);
+        res += "\n" + storageSpeed();
         AppPrefs.appendBenchHistory(getApplication(), score, rating); // Y2
         bench.postValue(new BenchState(false, res, true));
+    }
+
+    /** Writes and reads 64 MB in the app's cache. Reading may be served from RAM. */
+    private String storageSpeed() {
+        java.io.File file = new java.io.File(getApplication().getCacheDir(), "bench.tmp");
+        byte[] block = new byte[1024 * 1024];
+        new java.util.Random(1).nextBytes(block);
+        final int blocks = 64;
+        try {
+            long t = now();
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                for (int i = 0; i < blocks; i++) out.write(block);
+                out.getFD().sync();
+            }
+            long writeMs = Math.max(1, now() - t);
+            t = now();
+            try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+                while (in.read(block) > 0) { /* drain */ }
+            }
+            long readMs = Math.max(1, now() - t);
+            return getApplication().getString(R.string.bench_storage,
+                    blocks * 1000 / writeMs, blocks * 1000 / readMs);
+        } catch (java.io.IOException e) {
+            return "";
+        } finally {
+            file.delete();
+        }
     }
 
     private void postCancelled() {

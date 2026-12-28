@@ -74,6 +74,8 @@ public class SystemFragment extends Fragment {
         binding.btnExport.setOnClickListener(x -> exportSpecs());
         binding.btnExportJson.setOnClickListener(x -> exportSpecsJson());
         binding.btnCopySpecs.setOnClickListener(x -> copySpecsToClipboard());
+        binding.btnDetails.setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), DeviceDetailsActivity.class)));
         vm.bench().observe(getViewLifecycleOwner(), this::renderBench);
         updateBenchSparkline();
         binding.sparkCpuTemp.setValues(vm.cpuHistory());
