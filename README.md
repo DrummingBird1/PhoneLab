@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="Assets/PhoneLab_icon_512x512.png" width="96" alt="PhoneLab icon">
+<img src="Assets/PhoneLab_icon_512x512.png" width="96" alt="Senstrument icon">
 
-# PhoneLab
+# Senstrument
+
+*PhoneLab → Senstrument (2.0)*
 
 **Every hardware sensor, system stat, and thermal zone on your phone — live, in one screen.**
 
@@ -20,13 +22,13 @@
 
 ---
 
-## What is PhoneLab?
+## What is Senstrument?
 
-PhoneLab is a single-screen Android app for anyone who wants to know exactly what their device's hardware is doing right now — developers testing sensor behavior, tech enthusiasts, gamers watching thermals, or anyone just curious what's inside their phone.
+Senstrument is a single-screen Android app for anyone who wants to know exactly what their device's hardware is doing right now — developers testing sensor behavior, tech enthusiasts, gamers watching thermals, or anyone just curious what's inside their phone.
 
 No ads. No account. No background services when you're not using it. The app only ever reads sensors and system files already exposed to any Android app and it has **no internet permission at all**, on Google Play and on GitHub / F-Droid alike. See the [Privacy Policy](https://drummingbird1.github.io/phonelab-privacy/) for the full picture.
 
-PhoneLab was built with the help of AI and reviewed by the developer.
+Senstrument was built with the help of AI and reviewed by the developer.
 
 ## Screenshots
 
@@ -41,27 +43,39 @@ PhoneLab was built with the help of AI and reviewed by the developer.
 
 ## Features
 
-**📡 Sensors tab** — live readings from 24 sensors (accelerometer, gyroscope, magnetometer, gravity, rotation vectors, barometer, light, proximity, humidity, ambient temperature, heart rate, step counter, tilt/motion detectors, and more), plus GPS speed and a live sound-level meter. Sensor availability varies by device — the app clearly labels what your hardware doesn't have.
+**Measure**
 
-**⚙️ System tab** — device model, Android version, CPU/RAM/storage, thermal-zone temperatures (CPU/GPU/battery/skin and more) with color-coded alerts, a 4-phase performance benchmark, CSV session recording that keeps running in the background via a foreground service, and spec export to a text file.
+- Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level
+- Full-screen graph per sensor with pinch zoom
+- Search, reorder and hide cards
 
-**🔧 Hardware tab** — per-core live CPU frequency, detailed battery stats, display capabilities (refresh rate, HDR), and hardware capability flags (NFC, Bluetooth, camera count, biometric enrollment).
+**Tools**
 
-**🧰 Tools tab** — bubble level, compass calibration, a magnetometer metal detector, and a vibration seismograph with frequency analysis.
+- Bubble level, inclinometer and screen ruler
+- Compass calibration and metal detector
+- Light meter, vibration and sound spectrum
 
-**✅ Device check** — 11 guided hardware tests (touch screen, multi-touch, display, speaker, microphone, vibration, buttons, proximity, flashlight, motion sensors, battery) with a shareable pass/fail report — handy when buying or selling a used phone.
+**Device check**
 
-**🔋 Battery health** — health status, charging power in watts, estimated capacity, charge cycles and a 24-hour level history.
+- 18 guided tests in a quick, full or used-phone-buying track
+- Keeps past results and shares a report as text, picture or PDF
 
-**🏠 Home screen widget & Quick Settings tile** — check CPU temperature without opening the app.
+**Record**
 
-**🔔 Alerts** — custom rules for any reading ("notify me when X goes above Y") plus CPU-temperature alerts, all with hysteresis so they won't spam you.
+- Choose sensors and rate, add markers, or start when the phone moves
+- View, compare and analyse recordings in the app, or share them as CSV
 
-**🎨 Two display modes** — Textual (raw numbers, developer-friendly) or Visual (icons, gauges, progress bars) — switch with one tap.
+**Monitor and device**
 
-**✨ Material 3** with optional Material You colors, **🌙 dark & light themes**, **🌐 4 languages** (English, Hebrew, Spanish, Arabic, with full RTL support), **📐 Metric/Imperial units**.
+- Battery lab: charge and discharge rate and a week of history
+- Stress test that shows thermal slowdown and stops at a temperature limit
+- Temperatures, CPU frequencies, benchmark including storage speed
+- Cameras, codecs, display modes, DRM level and every sensor, as shareable text
+- Alerts, widgets for CPU temperature and battery, Quick Settings tile
 
-## PhoneLab Web
+Available sensors differ between devices; the app marks what yours lacks. English, Hebrew, Spanish and Arabic. Free and open source (GPL-3.0). Built with the help of AI and reviewed by the developer.
+
+## Senstrument Web
 
 A companion browser-based sensor dashboard lives in this repo under [`Web/`](Web/) and runs live at **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)** — no install needed. It mirrors what the Web Platform exposes on your current browser/device: motion & orientation sensors, GPS, ambient light, an internet speed test, and CSV/PNG export of everything it reads. Everything runs client-side; nothing is sent anywhere.
 
@@ -109,7 +123,7 @@ PhoneLab/
 
 ## License
 
-PhoneLab is free software, licensed under the **[GNU General Public License v3.0](LICENSE)** (GPL-3.0-only). You may use, study, share and modify it; distributed modified versions must stay under the same license with their source available.
+Senstrument is free software, licensed under the **[GNU General Public License v3.0](LICENSE)** (GPL-3.0-only). You may use, study, share and modify it; distributed modified versions must stay under the same license with their source available.
 
 <!-- solvaris-links:start -->
 

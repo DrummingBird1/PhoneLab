@@ -1,6 +1,8 @@
-# PhoneLab: Google Play Data safety answers
+# Senstrument (formerly PhoneLab): Google Play Data safety answers
 
-Answers for **Play Console → App content → Data safety**, for the **`play` flavor** only (the `foss` build never goes to Google Play). They match the published privacy policy (https://drummingbird1.github.io/phonelab-privacy/, effective October 30, 2026). If one changes, update the other.
+Answers for **Play Console → App content → Data safety**, for the **`play` flavor** only (the `foss` build never goes to Google Play). They match the published privacy policy (https://drummingbird1.github.io/phonelab-privacy/, effective December 28, 2026; publish the updated copy before releasing 2.0). If one changes, update the other.
+
+Version 2.0 (`versionCode 7`) adds the `NFC` permission for an optional hardware test, a local crash report that only the user can share, and report pictures/PDFs. None of this changes the answers below.
 
 Applies from `versionCode 6` / `versionName 1.3.2`, the first Play build without the tip jar: the `play` build has no Play Billing, no in-app purchases and no proprietary libraries. (v1.3.1, code 5, still shipped Play Billing, whose diagnostics would have had to be declared; see this file's git history.) Its merged release manifest requests exactly the same permissions as `foss`, with **no `INTERNET` permission**.
 

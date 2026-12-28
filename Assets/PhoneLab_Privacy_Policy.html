@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PhoneLab Privacy Policy</title>
+<title>Senstrument Privacy Policy</title>
 <style>
   :root {
     --bg: #F0F4F8;
@@ -220,21 +220,21 @@
     <line x1="85" y1="50" x2="92" y2="50" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
   </svg>
 
-  <p class="kicker">PhoneLab</p>
+  <p class="kicker">Senstrument (formerly PhoneLab)</p>
   <h1>Privacy Policy</h1>
-  <p class="dateline">Effective &amp; last updated: October 30, 2026</p>
+  <p class="dateline">Effective &amp; last updated: December 28, 2026</p>
 
   <div class="summary">
     <p class="kicker">In short</p>
-    <p><b>PhoneLab's own code never connects to the internet.</b> There are no PhoneLab servers, no accounts, no ads, no analytics and no tracking. Every sensor reading is calculated and shown on your device, and nothing is sent to the developer.</p>
-    <p><b>PhoneLab has no internet permission at all</b>, whether you get it from Google Play or from GitHub, F-Droid and other stores, so it cannot send anything anywhere. There are no in-app purchases.</p>
-    <p>PhoneLab only creates files when <b>you</b> ask for them (a CSV recording or a spec export). They stay on your device until you share them yourself.</p>
+    <p><b>Senstrument's own code never connects to the internet.</b> There are no Senstrument servers, no accounts, no ads, no analytics and no tracking. Every sensor reading is calculated and shown on your device, and nothing is sent to the developer.</p>
+    <p><b>Senstrument has no internet permission at all</b>, whether you get it from Google Play or from GitHub, F-Droid and other stores, so it cannot send anything anywhere. There are no in-app purchases.</p>
+    <p>Senstrument only creates files when <b>you</b> ask for them (a recording, a spec export or a report). They stay on your device until you share them yourself.</p>
   </div>
 
   <section>
-    <h2>Who publishes PhoneLab</h2>
-    <p>PhoneLab (package id <code>com.sensolab.devicemonitor</code>) is developed by an independent developer. It is distributed on Google Play and as an APK on GitHub Releases, F-Droid, IzzyOnDroid and other app stores. PhoneLab is a hardware-monitoring tool, so it has to read sensors, location and microphone levels to work. This policy explains what it does with them.</p>
-    <p>PhoneLab is open source under the GPL-3.0 licence. You can check every statement here against the <a href="https://github.com/DrummingBird1/PhoneLab">source code on GitHub</a>.</p>
+    <h2>Who publishes Senstrument</h2>
+    <p>Senstrument (package id <code>com.sensolab.devicemonitor</code>) is developed by an independent developer. It is distributed on Google Play and as an APK on GitHub Releases, F-Droid, IzzyOnDroid and other app stores. Senstrument is a hardware-monitoring tool, so it has to read sensors, location and microphone levels to work. This policy explains what it does with them.</p>
+    <p>Senstrument is open source under the GPL-3.0 licence. You can check every statement here against the <a href="https://github.com/DrummingBird1/PhoneLab">source code on GitHub</a>.</p>
   </section>
 
   <section>
@@ -250,94 +250,100 @@
   </section>
 
   <section>
-    <h2>Data PhoneLab collects</h2>
-    <p>None. The developer does not collect, receive, store, sell or share any personal data, in either build. PhoneLab contains no analytics, advertising or crash-reporting software of any kind. Every library in the app is a standard AndroidX or Material Components library for the user interface and for scheduling on-device background checks. None of them sends data off your device.</p>
+    <h2>Data Senstrument collects</h2>
+    <p>None. The developer does not collect, receive, store, sell or share any personal data, in either build. Senstrument contains no analytics, advertising or crash-reporting software of any kind. Every library in the app is a standard AndroidX or Material Components library for the user interface and for scheduling on-device background checks. None of them sends data off your device.</p>
     <p>Everything described below happens locally, in your device's memory or storage, using Android's own sensor and file APIs.</p>
   </section>
 
   <section>
-    <h2>What PhoneLab reads on your device</h2>
+    <h2>What Senstrument reads on your device</h2>
     <ul>
-      <li><b>Hardware sensors</b>: accelerometer, gyroscope, magnetometer, light, pressure, proximity, humidity, temperature, hinge angle and similar. These need no permission. Readings are shown on screen and used by the Tools tab (level, compass, metal detector, vibration analyzer).</li>
+      <li><b>Hardware sensors</b>: accelerometer, gyroscope, magnetometer, light, pressure, proximity, humidity, temperature, hinge angle and similar. These need no permission. Readings are shown on screen and used by the measuring screen, its graphs and the tools (level, inclinometer, compass, metal detector, vibration and light meters).</li>
       <li><b>System and hardware information</b>: device model, Android version, CPU, GPU, memory, storage, display, battery state and thermal-zone temperatures, read from Android's APIs and from system files that any app can read. This feeds the System and Hardware tabs, the benchmark, alerts, the widget and the Quick Settings tile.</li>
       <li><b>Location, microphone, heart rate and steps</b>, only after you grant the matching permission (see the table below).</li>
-      <li><b>Biometric availability</b>: the Hardware tab shows whether your phone has a fingerprint or face sensor and whether one is set up. PhoneLab never asks you to authenticate and never has access to biometric data.</li>
+      <li><b>Biometric availability</b>: the app shows whether your phone has a fingerprint or face sensor and whether one is set up. The optional Device check biometric test asks Android to authenticate you; Senstrument learns only whether it succeeded and never has access to biometric data.
+      </li>
+      <li><b>Cameras, codecs and DRM level</b>: the device details screen lists what Android reports about them, without opening a camera. The camera test opens your phone's own camera app; Senstrument receives no picture.</li>
+      <li><b>NFC</b>: the optional NFC test only notices that a tag or card was detected. Its identifier and contents are not read or saved.</li>
     </ul>
-    <p>PhoneLab does <b>not</b> read your phone number, IMEI, serial number, advertising ID, Android ID, accounts, contacts, photos, messages or list of installed apps.</p>
+    <p>Senstrument does <b>not</b> read your phone number, IMEI, serial number, advertising ID, Android ID, accounts, contacts, photos, messages or list of installed apps.</p>
   </section>
 
   <section>
-    <h2>Permissions PhoneLab requests</h2>
-    <p>PhoneLab asks for each permission only when you open the screen or feature that needs it, never all at once at launch. You can revoke any of them at any time in Android's Settings, and the rest of the app keeps working.</p>
+    <h2>Permissions Senstrument requests</h2>
+    <p>Senstrument asks for each permission only when you open the screen or feature that needs it, never all at once at launch. You can revoke any of them at any time in Android's Settings, and the rest of the app keeps working.</p>
     <div class="permtable-wrap">
       <table class="permtable">
         <tr><th>Permission</th><th>Used for</th><th>Where the data goes</th></tr>
         <tr class="group"><td colspan="3">Asked for when you use the feature</td></tr>
-        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Sensors tab. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Shown on screen. Saved only in a CSV recording you start. PhoneLab never asks for background location.</td></tr>
+        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Sensors tab. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Shown on screen. Saved only in a CSV recording you start. Senstrument never asks for background location.</td></tr>
         <tr><td>BODY_SENSORS<br>health.READ_HEART_RATE</td><td>Live heart rate, on devices with a heart-rate sensor. Android 16 and later ask for the heart-rate permission instead of body sensors.</td><td>Shown on screen only</td></tr>
         <tr><td>ACTIVITY_RECOGNITION</td><td>Step counter and step detector readings</td><td>Shown on screen only</td></tr>
         <tr><td>RECORD_AUDIO</td><td>The sound-level (dB) meter on the Sensors tab and the Device check microphone test</td><td>Audio is analyzed in memory for loudness only. It is never recorded, saved or played back.</td></tr>
         <tr><td>POST_NOTIFICATIONS</td><td>Thermal warnings and your custom sensor alerts (if you turn them on in Settings), and the notification shown while a recording runs</td><td>Local notifications only</td></tr>
         <tr class="group"><td colspan="3">Granted at install, no prompt</td></tr>
-        <tr><td>FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_DATA_SYNC<br>FOREGROUND_SERVICE_LOCATION</td><td>Keeps a CSV sensor recording running while you switch apps, with a visible notification while it's active. The location part is used only if you've granted location access, so that GPS rows keep being recorded too.</td><td>Written to a CSV file in PhoneLab's own storage on your device</td></tr>
+        <tr><td>FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_DATA_SYNC<br>FOREGROUND_SERVICE_LOCATION</td><td>Keeps a CSV sensor recording running while you switch apps, with a visible notification while it's active. The location part is used only if you've granted location access, so that GPS rows keep being recorded too.</td><td>Written to a CSV file in Senstrument's own storage on your device</td></tr>
+        <tr><td>NFC</td><td>The Device check NFC test</td><td>Only the fact that a tag was detected</td></tr>
         <tr><td>VIBRATE</td><td>The Device check vibration-motor test</td><td>Nothing is stored</td></tr>
         <tr><td>WAKE_LOCK<br>RECEIVE_BOOT_COMPLETED<br>ACCESS_NETWORK_STATE</td><td>Added by Android's WorkManager library, which runs the periodic background check for thermal alerts, custom alerts, battery history and the widget, if you've turned any of them on, and restores it after a reboot. <code>ACCESS_NETWORK_STATE</code> only lets the scheduler see whether a network exists. It does not allow any connection.</td><td>On-device only</td></tr>
         <tr><td>USE_BIOMETRIC<br>USE_FINGERPRINT</td><td>Added by the AndroidX Biometric library. Used only to show on the Hardware tab whether biometrics are available.</td><td>Nothing is read or stored</td></tr>
-        <tr><td>…DYNAMIC_RECEIVER_<br>NOT_EXPORTED_PERMISSION</td><td>An internal AndroidX permission that keeps PhoneLab's in-app messages private to PhoneLab</td><td>Not applicable</td></tr>
+        <tr><td>…DYNAMIC_RECEIVER_<br>NOT_EXPORTED_PERMISSION</td><td>An internal AndroidX permission that keeps Senstrument's in-app messages private to Senstrument</td><td>Not applicable</td></tr>
       </table>
     </div>
   </section>
 
   <section>
     <h2>Data stored on your device</h2>
-    <p>PhoneLab keeps a small amount of data in its private app storage, so it stays the way you set it up:</p>
+    <p>Senstrument keeps a small amount of data in its private app storage, so it stays the way you set it up:</p>
     <ul>
-      <li>Your settings: theme, language, units, display mode and alert thresholds.</li>
-      <li>Your custom alert rules and the results of your last Device check.</li>
-      <li>If you turn on <b>battery history</b> in Settings: one battery level and temperature sample about every 15 minutes, for the last 24 hours only. "Clear history" in Settings deletes it.</li>
+      <li>Your settings: theme, language, units, card order, recording choices and alert thresholds.</li>
+      <li>Your custom alert rules, your benchmark results, and your current and last 20 Device check results.
+      </li>
+      <li>If the app crashes, a short technical report of the last crash (app version, phone model, Android version and the error). It is sent only if you share it from the About screen.</li>
+      <li>If you turn on <b>battery history</b> in Settings: one battery level and temperature sample about every 15 minutes, for the last seven days only. "Clear history" in Settings deletes it.</li>
     </ul>
-    <p>Uninstalling PhoneLab, or tapping Clear storage in Android's app settings, deletes all of it. Nothing is ever sent to the developer.</p>
-    <p><b>Android backup.</b> If Android's own backup is turned on, Android can include PhoneLab's settings, alert rules and battery history in your device backup to your Google account. On Android 9 and later this backup is end-to-end encrypted with your screen lock. Android and Google handle it, and the developer cannot access it. Exported files and Device check results are excluded from backups.</p>
+    <p>Uninstalling Senstrument, or tapping Clear storage in Android's app settings, deletes all of it. Nothing is ever sent to the developer.</p>
+    <p><b>Android backup.</b> If Android's own backup is turned on, Android can include Senstrument's settings, alert rules and battery history in your device backup to your Google account. On Android 9 and later this backup is end-to-end encrypted with your screen lock. Android and Google handle it, and the developer cannot access it. Exported files and Device check results are excluded from backups.</p>
   </section>
 
   <section>
     <h2>Files you create</h2>
-    <p>Three features produce something you can keep or send, and you start all of them yourself:</p>
+    <p>You start all of these yourself:</p>
     <ul>
-      <li><b>Sensor recording</b>: tap Record on the Sensors tab to save sensor readings to a <code>.csv</code> file. If location access is granted, the file also includes GPS position rows.</li>
-      <li><b>Spec export</b>: tap Export on the System tab to save your device's specifications as a <code>.txt</code> or <code>.json</code> file. This file names your device model and hardware, so sharing it can identify the kind of phone you use.</li>
-      <li><b>Device check report</b>: a pass/fail text summary that you can share from the Device check tab. It is not saved as a file.</li>
+      <li><b>Sensor recording</b>: saves the sensors you chose to a <code>.csv</code> file. If location access is granted and GPS is chosen, the file also includes your position.</li>
+      <li><b>Spec export</b>: saves your device's specifications as a <code>.txt</code> or <code>.json</code> file. It names your device model and hardware.</li>
+      <li><b>Device check report</b>: shared as text, or saved and shared as a picture or PDF.</li>
     </ul>
-    <p>Files are saved in PhoneLab's own folder on your device (<code>Android/data/com.sensolab.devicemonitor/files/Documents</code>, or the app's cache as a fallback), and Android deletes them when you uninstall the app. PhoneLab never uploads them. A file or report leaves your device only if you send it yourself with the Android share sheet. From then on, the app you share it to handles it under its own policy.</p>
+    <p>Files are saved in Senstrument's own folder on your device (<code>Android/data/com.sensolab.devicemonitor/files/Documents</code>, or the app's cache as a fallback), and Android deletes them when you uninstall the app. Senstrument never uploads them. A file or report leaves your device only if you send it yourself with the Android share sheet. From then on, the app you share it to handles it under its own policy.</p>
   </section>
 
   <section>
     <h2>No accounts, no ads, no analytics, no purchases</h2>
-    <p>PhoneLab has no sign-in and no user accounts, and keeps no profile about you anywhere. It shows no advertising, includes no advertising or analytics libraries, and has no in-app purchases. Downloading PhoneLab from Google Play is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>; the app itself can't reach the network, so nothing in either build sends data anywhere.</p>
+    <p>Senstrument has no sign-in and no user accounts, and keeps no profile about you anywhere. It shows no advertising, includes no advertising or analytics libraries, and has no in-app purchases. Downloading Senstrument from Google Play is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>; the app itself can't reach the network, so nothing in either build sends data anywhere.</p>
   </section>
 
   <section>
     <h2>Links that leave the app</h2>
-    <p>The About tab's privacy policy, source code, PhoneLab Web and Rate links open in your browser or the Play Store app, and the feedback button opens your email app. What happens there is covered by those apps and websites, not by PhoneLab. PhoneLab Web is a separate website. This policy covers the Android app only.</p>
+    <p>The About tab's privacy policy, source code, Senstrument Web and Rate links open in your browser or the Play Store app, and the feedback button opens your email app. What happens there is covered by those apps and websites, not by Senstrument. Senstrument Web is a separate website. This policy covers the Android app only.</p>
   </section>
 
   <section>
     <h2>Your choices and your data</h2>
     <ul>
       <li>You can deny or revoke any permission. Only the feature that needs it stops working.</li>
-      <li>You can delete everything PhoneLab stores by uninstalling it or clearing its storage in Android's settings.</li>
+      <li>You can delete everything Senstrument stores by uninstalling it or clearing its storage in Android's settings.</li>
       <li>The developer holds no personal data about you, so there is nothing to request, correct or delete on the developer's side.</li>
     </ul>
   </section>
 
   <section>
     <h2>Children's privacy</h2>
-    <p>PhoneLab is rated for Everyone. It does not knowingly collect information from anyone, including children, because it collects no information from anyone of any age.</p>
+    <p>Senstrument is rated for Everyone. It does not knowingly collect information from anyone, including children, because it collects no information from anyone of any age.</p>
   </section>
 
   <section>
     <h2>Changes to this policy</h2>
-    <p>If this policy changes, for example because a future version of PhoneLab adds a feature that uses the network, the "last updated" date at the top of this page will change. The new policy will describe exactly what changed and why. Earlier versions of this page stay visible in the history of the <a href="https://github.com/DrummingBird1/phonelab-privacy">phonelab-privacy repository</a>.</p>
+    <p>If this policy changes, for example because a future version of Senstrument adds a feature that uses the network, the "last updated" date at the top of this page will change. The new policy will describe exactly what changed and why. Earlier versions of this page stay visible in the history of the <a href="https://github.com/DrummingBird1/phonelab-privacy">phonelab-privacy repository</a>.</p>
   </section>
 
   <section>
@@ -346,7 +352,7 @@
   </section>
 
   <div class="footer">
-    PhoneLab · <code>com.sensolab.devicemonitor</code> · <a href="https://github.com/DrummingBird1/PhoneLab/issues">github.com/DrummingBird1/PhoneLab/issues</a>
+    Senstrument · <code>com.sensolab.devicemonitor</code> · <a href="https://github.com/DrummingBird1/PhoneLab/issues">github.com/DrummingBird1/PhoneLab/issues</a>
   </div>
 </div>
 </body>

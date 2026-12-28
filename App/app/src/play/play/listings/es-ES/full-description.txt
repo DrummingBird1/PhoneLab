@@ -1,39 +1,31 @@
-PhoneLab muestra lo que está haciendo el hardware de tu teléfono ahora mismo: cada sensor, temperatura y dato del sistema, en vivo, en una sola app.
+Senstrument (antes PhoneLab) convierte tu teléfono en un instrumento de medida: mira lo que mide cada sensor, prueba el hardware, graba datos y analízalos después.
 
-<b>Sensores</b>
-• Lecturas en vivo de hasta 24 sensores: acelerómetro, giroscopio, magnetómetro, gravedad, vectores de rotación, barómetro, luz, proximidad, humedad, temperatura ambiente, ritmo cardíaco, contador de pasos, ángulo de bisagra y más
-• Velocidad y altitud GPS, y un medidor de nivel de sonido
-• Tarjetas de texto con precisión completa, o un modo visual con indicadores y una brújula en vivo
-• Graba una sesión en CSV; la grabación sigue en segundo plano
-
-<b>Sistema y hardware</b>
-• 8 zonas térmicas (CPU, GPU, batería, carcasa, módem, Wi-Fi, cargador, NPU) con la tendencia de temperatura de la CPU
-• Salud de la batería: estado, potencia de carga en vatios, capacidad estimada, ciclos de carga e historial de nivel de 24 horas
-• Frecuencia por núcleo de la CPU, tasa de refresco y HDR de la pantalla, capacidades del hardware
-• Especificaciones del dispositivo, incluida la GPU, con exportación a texto o JSON
-• Una prueba de rendimiento de CPU en 4 fases
+<b>Medir</b>
+• Lecturas en vivo e historial gráfico de hasta 24 sensores, velocidad y altitud GPS y nivel de sonido
+• Gráfico a pantalla completa por sensor, con zoom
+• Busca, ordena y oculta tarjetas
 
 <b>Herramientas</b>
-• Nivel de burbuja
-• Calibración de la brújula
-• Detector de metales con el magnetómetro
-• Sismógrafo de vibraciones con análisis de frecuencia
+• Nivel de burbuja, inclinómetro y regla en pantalla
+• Calibración de brújula y detector de metales
+• Luxómetro, vibración y espectro de sonido
 
-<b>Diagnóstico del dispositivo</b>
-¿Compras o vendes un teléfono usado? Ejecuta 11 pruebas guiadas (pantalla táctil, multitáctil, pantalla, altavoz, micrófono, vibración, botones de volumen, proximidad, linterna, sensores de movimiento y batería) y comparte un informe de aprobado/fallido.
+<b>Revisión del dispositivo</b>
+• 18 pruebas guiadas en recorrido rápido, completo o de compra de un teléfono usado
+• Guarda resultados y comparte un informe en texto, imagen o PDF
 
-<b>Alertas y extras</b>
-• Alertas personalizadas cuando una lectura cruza tu umbral, y alertas de temperatura de la CPU
-• Widget de pantalla de inicio y mosaico de Ajustes rápidos con la temperatura de la CPU
-• Diseño Material 3, temas claro y oscuro, colores Material You opcionales
-• Inglés, hebreo, español y árabe; unidades métricas o imperiales
+<b>Grabar</b>
+• Elige sensores y frecuencia, añade marcas o empieza al moverse el teléfono
+• Ve, compara y analiza grabaciones en la app, o compártelas en CSV
+
+<b>Monitor y dispositivo</b>
+• Laboratorio de batería: ritmo de carga y descarga y una semana de historial
+• Prueba de estrés que muestra la ralentización por calor y para en un límite de temperatura
+• Temperaturas, frecuencias de CPU y prueba de rendimiento con almacenamiento
+• Cámaras, códecs, modos de pantalla, nivel DRM y todos los sensores, como texto
+• Alertas, widgets de temperatura y batería y mosaico de Ajustes rápidos
 
 <b>Privacidad</b>
-Sin anuncios, sin cuenta, sin rastreo. PhoneLab no tiene permiso de internet, así que tus datos de sensores nunca salen de tu dispositivo. Los permisos se piden solo cuando tocas una función que los necesita.
+Sin anuncios, sin cuenta, sin rastreo y sin permiso de internet: tus datos no salen del teléfono salvo que tú los compartas. Los permisos se piden solo al usar una función que los necesita.
 
-<b>Gratis y de código abierto</b>
-Todas las funciones son gratis, sin compras dentro de la app. PhoneLab es de código abierto con licencia GPL-3.0.
-
-Los sensores disponibles varían según el dispositivo; la app marca claramente lo que tu hardware no tiene.
-
-PhoneLab se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
+Los sensores varían según el dispositivo; la app indica los que faltan. Inglés, hebreo, español y árabe. Gratis y de código abierto (GPL-3.0). Creada con ayuda de IA y revisada por el desarrollador.
