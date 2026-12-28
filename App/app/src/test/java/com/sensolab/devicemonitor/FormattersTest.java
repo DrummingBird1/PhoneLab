@@ -72,4 +72,10 @@ public class FormattersTest {
     @Test public void size_zero()              { assertEquals("0 MB", Formatters.byteSize(0)); }
     @Test public void size_gigabytes()         { assertEquals("4.6 GB", Formatters.byteSize(4 * GB + 615 * MB)); }
     @Test public void size_largeGigabytes()    { assertEquals("231 GB", Formatters.byteSize(231 * GB)); }
+
+    @org.junit.Test public void leadingNumberReadsTheShownValue() {
+        org.junit.Assert.assertEquals(48.8f, Formatters.leadingNumber("48.8", 0f), 0f);
+        org.junit.Assert.assertEquals(12f, Formatters.leadingNumber("12\u00B0", 0f), 0f);
+        org.junit.Assert.assertEquals(7f, Formatters.leadingNumber("Near", 7f), 0f);
+    }
 }

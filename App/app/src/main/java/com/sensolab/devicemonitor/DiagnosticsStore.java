@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /** Persists the latest result (+ optional note) of each {@link DiagTest} on-device. */
 public final class DiagnosticsStore {
@@ -49,7 +52,27 @@ public final class DiagnosticsStore {
         return prefs(ctx).getLong(KEY_TIME, 0L);
     }
 
+    private static final String KEY_HISTORY = "history";
+
+    /** Forgets the current results; the history of past runs is kept. */
     public static void clear(Context ctx) {
-        prefs(ctx).edit().clear().apply();
+        String history = prefs(ctx).getString(KEY_HISTORY, "");
+        prefs(ctx).edit().clear().putString(KEY_HISTORY, history).apply();
+    }
+
+    /** Remembers the current results as a finished run. */
+    public static void archive(Context ctx) {
+        Map<String, String> results = new LinkedHashMap<>();
+        for (DiagTest t : DiagTest.values()) {
+            Result r = result(ctx, t);
+            if (r != Result.NOT_RUN) results.put(t.name(), r.name());
+        }
+        if (results.isEmpty()) return;
+        prefs(ctx).edit().putString(KEY_HISTORY, DiagHistory.prepend(
+                prefs(ctx).getString(KEY_HISTORY, ""), System.currentTimeMillis(), results)).apply();
+    }
+
+    public static List<DiagHistory.Entry> history(Context ctx) {
+        return DiagHistory.parse(prefs(ctx).getString(KEY_HISTORY, ""));
     }
 }

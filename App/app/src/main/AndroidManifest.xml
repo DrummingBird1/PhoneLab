@@ -31,6 +31,10 @@
     <uses-feature android:name="android.hardware.microphone"             android:required="false"/>
     <uses-feature android:name="android.hardware.camera.flash"           android:required="false"/>
 
+    <!-- Device check: read a tag to prove the NFC radio works. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+
     <application
         android:name=".PhoneLabApp"
         android:allowBackup="true"
@@ -54,6 +58,10 @@
 
         <!-- Diagnostics: one guided hardware test per launch (touch grid, colors, speaker…).
              Full-panel tests hide the system bars in code. -->
+        <activity android:name=".PanelActivity" android:exported="false" />
+        <activity android:name=".ProbeActivity" android:exported="false" />
+        <activity android:name=".RecordingViewActivity" android:exported="false" />
+
         <activity android:name=".DiagnosticTestActivity"
             android:exported="false"/>
 

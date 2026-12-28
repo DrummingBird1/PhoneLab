@@ -67,6 +67,7 @@ public class RecordingViewActivity extends AppCompatActivity {
                 if (isDestroyed()) return;
                 data = a;
                 other = b;
+                if (state == null && a != null) track = busiestTrack(a);
                 render();
             });
         });
@@ -88,6 +89,15 @@ public class RecordingViewActivity extends AppCompatActivity {
         } catch (IOException e) {
             return null;
         }
+    }
+
+    /** The sensor with the most rows is the one worth opening on. */
+    private static int busiestTrack(RecordingData d) {
+        int best = 0;
+        for (int i = 1; i < d.tracks().size(); i++) {
+            if (d.tracks().get(i).size() > d.tracks().get(best).size()) best = i;
+        }
+        return best;
     }
 
     private void render() {

@@ -38,6 +38,7 @@ public final class ProbeHub implements SensorEventListener {
     private static final long MIN_INTERVAL_MS = 100L;
 
     private static final Map<Probe, Series> HISTORY = new EnumMap<>(Probe.class);
+    private static final Map<Probe, String> UNITS = new EnumMap<>(Probe.class);
 
     /** History of one probe; values are in the readout's canonical gauge unit. */
     @MainThread
@@ -166,7 +167,11 @@ public final class ProbeHub implements SensorEventListener {
 
     private void emit(Probe p, @Nullable Readout r) {
         if (r == null || !active.contains(p)) return;
-        history(p).add(r.gauge);
+        // Graph what the user reads, in the unit shown; changing units starts a new history.
+        String unit = r.unit == null ? "" : r.unit;
+        String before = UNITS.put(p, unit);
+        if (before != null && !before.equals(unit)) history(p).reset();
+        history(p).add(Formatters.leadingNumber(r.value, r.gauge));
         listener.onReading(p, r);
     }
 
