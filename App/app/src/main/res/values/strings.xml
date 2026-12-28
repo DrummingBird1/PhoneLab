@@ -33,10 +33,7 @@
     <string name="about_share_subject">PhoneLab - Device Sensor Monitor</string>
     <string name="about_share_body">Check out PhoneLab — the ultimate device sensor monitor for Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="about_share_chooser">Share PhoneLab</string>
-    <string name="about_email_subject">PhoneLab Feedback</string>
-    <string name="about_email_chooser">Send Email</string>
     <string name="about_no_browser">Could not open browser</string>
-    <string name="about_no_email_app">No email app found</string>
     <string name="about_btn_privacy">Privacy policy</string>
 
 
@@ -494,4 +491,8 @@
 
     <!-- ════ Counter format strings ════ -->
     <string name="step_counter_format">Session:%1$d  Device total:%2$,d</string>
+    <string name="rec_saved_title">Recording saved. Tap to share</string>
+    <string name="diag_btn_stop_run">Stop full check</string>
+    <string name="about_issues_url" translatable="false">https://github.com/DrummingBird1/PhoneLab/issues</string>
+    <string name="alert_foreground_only">Checked only while PhoneLab is open</string>
 </resources>

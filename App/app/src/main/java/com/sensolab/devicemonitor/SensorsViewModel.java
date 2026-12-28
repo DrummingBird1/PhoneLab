@@ -14,7 +14,8 @@ import androidx.lifecycle.AndroidViewModel;
 public class SensorsViewModel extends AndroidViewModel {
 
     int  stepDetCount, tiltCount, sigMotCount;
-    long stepCntBase = -1L;
+    /** Lives as long as the process, so "this session" doesn't pile up across launches. */
+    static long stepCntBase = -1L;
     int  stationaryCount, motionCount;   // not persisted — per screen session
     float[] lastAccel = {0f, 0f, 9.8f};
     float[] lastMag   = {0f, 30f, 0f};
@@ -26,7 +27,6 @@ public class SensorsViewModel extends AndroidViewModel {
         stepDetCount = sp.getInt (AppPrefs.KEY_STEP_DET_COUNT, 0);
         tiltCount    = sp.getInt (AppPrefs.KEY_TILT_COUNT,     0);
         sigMotCount  = sp.getInt (AppPrefs.KEY_SIG_MOT_COUNT,  0);
-        stepCntBase  = sp.getLong(AppPrefs.KEY_STEP_CNT_BASE, -1L);
     }
 
     void saveCounters() {
@@ -34,7 +34,6 @@ public class SensorsViewModel extends AndroidViewModel {
                 .putInt (AppPrefs.KEY_STEP_DET_COUNT, stepDetCount)
                 .putInt (AppPrefs.KEY_TILT_COUNT,     tiltCount)
                 .putInt (AppPrefs.KEY_SIG_MOT_COUNT,  sigMotCount)
-                .putLong(AppPrefs.KEY_STEP_CNT_BASE,  stepCntBase)
                 .apply();
     }
 }

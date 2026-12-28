@@ -24,7 +24,7 @@ public class AboutFragment extends Fragment {
         binding.tvVersion.setText(getString(R.string.app_version_line,
                 BuildConfig.VERSION_NAME, requireActivity().getPackageName()));
         binding.btnShare.setOnClickListener(v -> shareApp());
-        binding.btnEmail.setOnClickListener(v -> sendEmail());
+        binding.btnEmail.setOnClickListener(v -> openFeedback());
         binding.btnWeb.setOnClickListener(v -> openUrl(getString(R.string.about_web_url)));
         binding.btnSource.setOnClickListener(v -> openUrl(getString(R.string.about_source_url)));
 
@@ -83,11 +83,11 @@ public class AboutFragment extends Fragment {
         startActivity(Intent.createChooser(i, getString(R.string.about_share_chooser)));
     }
 
-    private void sendEmail() {
-        Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:support@sensolab.app"))
-                .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.about_email_subject));
-        try { startActivity(Intent.createChooser(i, getString(R.string.about_email_chooser))); }
-        catch (ActivityNotFoundException e) { toast(R.string.about_no_email_app); }
+    /** Opens the public issue tracker; the app has no support mailbox. */
+    private void openFeedback() {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.about_issues_url)));
+        try { startActivity(i); }
+        catch (ActivityNotFoundException e) { toast(R.string.about_no_browser); }
     }
 
     /** N9: Snackbar instead of Toast — anchored, and not throttled on Android 11+. */

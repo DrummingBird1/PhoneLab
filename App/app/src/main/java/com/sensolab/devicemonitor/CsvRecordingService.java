@@ -21,6 +21,9 @@ import android.location.LocationManager;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.PowerManager;
 import android.os.IBinder;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,6 +31,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
+import java.io.File;
 import java.io.IOException;
 
 /**
@@ -57,6 +61,11 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     private LocationManager lm;
     private CsvRecorder recorder;
     private long startedAtMs;
+    /** Rows are formatted and written here, not on the main thread. */
+    private HandlerThread ioThread;
+    private PowerManager.WakeLock wakeLock;
+    private static final long MAX_WAKE_MS = 6L * 60L * 60L * 1000L;
+    private static final int SAVED_NOTIFICATION_ID = 2002;
 
     public class LocalBinder extends Binder {
         CsvRecordingService getService() { return CsvRecordingService.this; }
@@ -102,15 +111,21 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     // ── Recording lifecycle ──────────────────────────────────────────────
 
     private void beginRecording() {
+        // A service started with startForegroundService() must call startForeground() even
+        // when it is about to give up, or Android crashes the app.
+        enterForeground();
         try {
             recorder = CsvRecorder.start(this);
         } catch (IOException e) {
+            stopForeground(true);
             stopSelf();
             return;
         }
         active = true;
         startedAtMs = System.currentTimeMillis();
-        enterForeground();
+        ioThread = new HandlerThread("PhoneLab-Csv");
+        ioThread.start();
+        acquireWakeLock();
         registerSensorsInternal();
         registerGpsInternal();
     }
@@ -146,22 +161,34 @@ public class CsvRecordingService extends Service implements SensorEventListener,
      *  recorder, so a same-process caller (the Fragment, via the binder) can still read
      *  them immediately after calling {@link #stopRecording()}. */
     private void doStop() {
+        doStop(true);
+    }
+
+    /** @param notify post a "saved" notification; false when the UI offers the share sheet itself. */
+    private void doStop(boolean notify) {
         if (sm != null) sm.unregisterListener(this);
         if (lm != null) {
             try { lm.removeUpdates(this); } catch (SecurityException ignored) {}
         }
         if (recorder != null) {
             lastFileName = recorder.file().getName();
-            lastSampleCount = recorder.stopAndShare(this);
+            lastFile = recorder.file();
+            lastSampleCount = recorder.stop();
             recorder = null;
             active = false;
+            if (notify) postSavedNotification(lastFile);
         }
+        if (ioThread != null) {
+            ioThread.quitSafely();
+            ioThread = null;
+        }
+        releaseWakeLock();
         stopForeground(true);
         stopSelf();
     }
 
     /** Called by the bound Fragment's Stop button. */
-    public void stopRecording() { doStop(); }
+    public void stopRecording() { doStop(false); }
 
     public int     getSampleCount()   { return recorder != null ? recorder.sampleCount() : 0; }
     public long    getStartedAtMs()   { return startedAtMs; }
@@ -173,11 +200,47 @@ public class CsvRecordingService extends Service implements SensorEventListener,
     private static boolean active;
     private static String  lastFileName;
     private static int     lastSampleCount;
+    private static File    lastFile;
 
     public static boolean isRecording()       { return active; }
     /** The most recent recording saved in this process; set before {@link #stopRecording()} returns. */
     public static String  getLastFileName()   { return lastFileName; }
     public static int     getLastSampleCount(){ return lastSampleCount; }
+    static File           getLastFile()       { return lastFile; }
+
+    /** Without this the CPU sleeps with the screen off and the recording gets holes. */
+    private void acquireWakeLock() {
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (pm == null) return;
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PhoneLab:recording");
+        wakeLock.setReferenceCounted(false);
+        wakeLock.acquire(MAX_WAKE_MS);
+    }
+
+    private void releaseWakeLock() {
+        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        wakeLock = null;
+    }
+
+    /** A service may not open the share sheet on Android 10+, so offer it from a notification. */
+    private void postSavedNotification(File file) {
+        PendingIntent share = PendingIntent.getActivity(this, 1,
+                CsvRecorder.shareIntent(this, file),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        try {
+            nm.notify(SAVED_NOTIFICATION_ID, new NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.drawable.ic_recording)
+                    .setContentTitle(getString(R.string.rec_saved_title))
+                    .setContentText(file.getName())
+                    .setContentIntent(share)
+                    .setAutoCancel(true)
+                    .build());
+        } catch (SecurityException ignored) {
+            // Notifications not allowed — the file is still on disk and listed in the app.
+        }
+    }
 
     /** Forwarded by SensorsFragment for the trigger sensors it owns (see class doc). */
     public void appendTrigger(String sensorName, long timestampNs) {
@@ -212,7 +275,7 @@ public class CsvRecordingService extends Service implements SensorEventListener,
 
     private void regIfPresent(int type, int delay) {
         Sensor s = sm.getDefaultSensor(type);
-        if (s != null) sm.registerListener(this, s, delay);
+        if (s != null) sm.registerListener(this, s, delay, new Handler(ioThread.getLooper()));
     }
 
     @Override public void onSensorChanged(SensorEvent ev) {
@@ -230,7 +293,7 @@ public class CsvRecordingService extends Service implements SensorEventListener,
         }
         lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         try {
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 5f, this);
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 5f, this, ioThread.getLooper());
         } catch (Exception ignored) {
             // Provider unavailable on this device — recording proceeds without GPS rows.
         }

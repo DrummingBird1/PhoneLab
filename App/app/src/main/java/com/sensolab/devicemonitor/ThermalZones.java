@@ -26,26 +26,44 @@ public final class ThermalZones {
      * is found or /sys/class/thermal is unavailable.
      */
     public static float zone(String... keywords) {
-        File dir = new File("/sys/class/thermal");
-        if (!dir.exists()) return -1;
-        File[] files = dir.listFiles();
-        if (files == null) return -1;
         List<Float> hits = new ArrayList<>();
-        for (File f : files) {
-            if (!f.getName().startsWith("thermal_zone")) continue;
+        for (Zone z : zones()) {
+            if (!typeMatches(z.type, keywords)) continue;
             try {
-                String type = readLine(new File(f, "type"));
-                if (typeMatches(type, keywords)) {
-                    float raw = Float.parseFloat(readLine(new File(f, "temp")).trim());
-                    float c = normalize(raw);
-                    if (isPlausible(c)) hits.add(c);
-                }
+                float c = normalize(Float.parseFloat(readLine(z.temp).trim()));
+                if (isPlausible(c)) hits.add(c);
             } catch (Exception ignored) {}
         }
         if (hits.isEmpty()) return -1;
         float sum = 0;
         for (float f : hits) sum += f;
         return sum / hits.size();
+    }
+
+    private static final class Zone {
+        final String type;
+        final File temp;
+        Zone(String type, File temp) { this.type = type; this.temp = temp; }
+    }
+
+    private static volatile List<Zone> cached;
+
+    /** Zone names don't change while the device is up, so list and read them once. */
+    private static List<Zone> zones() {
+        List<Zone> known = cached;
+        if (known != null) return known;
+        List<Zone> found = new ArrayList<>();
+        File[] files = new File("/sys/class/thermal").listFiles();
+        if (files != null) {
+            for (File f : files) {
+                if (!f.getName().startsWith("thermal_zone")) continue;
+                try {
+                    found.add(new Zone(readLine(new File(f, "type")), new File(f, "temp")));
+                } catch (Exception ignored) {}
+            }
+        }
+        cached = found;
+        return found;
     }
 
     /** CPU-zone keyword list, shared by the System tab's live poll, the background thermal
@@ -62,6 +80,11 @@ public final class ThermalZones {
     public static float skin() {
         return zone("skin", "skin_therm", "quiet_therm", "back_therm", "bd_therm", "xo_therm");
     }
+
+    public static float modem()   { return zone("mdm", "modem", "pa", "lte_pa", "5g_pa", "mmw_pa", "nr_pa"); }
+    public static float wifi()    { return zone("wifi", "wlan", "wlan_therm", "bt_therm", "wcn", "wcnss"); }
+    public static float charger() { return zone("charger", "chg", "usb", "usb_therm", "bms", "bq_bms"); }
+    public static float npu()     { return zone("npu", "apu", "ipa", "nsp", "cdsp", "hexagon", "adsp"); }
 
     // ── Pure logic (no file I/O) — kept separate so it's unit-testable without a real
     //    /sys/class/thermal, same rationale as AppPrefs's Context-free converters. ──

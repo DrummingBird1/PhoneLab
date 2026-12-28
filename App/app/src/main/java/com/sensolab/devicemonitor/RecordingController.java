@@ -96,6 +96,14 @@ public final class RecordingController {
             stopTicking();
             showingRecording = false;
             ui.showSaved(CsvRecordingService.getLastFileName(), CsvRecordingService.getLastSampleCount());
+            java.io.File file = CsvRecordingService.getLastFile();
+            if (file != null) {
+                try {
+                    appCtx.startActivity(CsvRecorder.shareIntent(appCtx, file));
+                } catch (Exception ignored) {
+                    // The file is still on disk and listed under recordings.
+                }
+            }
         }
     }
 

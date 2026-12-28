@@ -1,5 +1,6 @@
 package com.sensolab.devicemonitor;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.hardware.SensorEvent;
@@ -22,8 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Lightweight CSV recorder for sensor events. Appends rows synchronously to a
  * buffered writer (the file lives in app-specific external Documents dir, so
  * no permission is needed on API 26+). Caller starts a session with
- * {@link #start(Context)} and ends with {@link #stopAndShare(Context)} which
- * also fires a chooser to share the file.
+ * {@link #start(Context)} and ends with {@link #stop()}.
  *
  * <p>One {@code CsvRecorder} per session — caller creates a new instance to
  * start a fresh recording.
@@ -73,8 +73,8 @@ public final class CsvRecorder {
 
     /** X1: Append a GPS location row — uses lat,lon,alt as v1,v2,v3. */
     public void appendLocation(double lat, double lon, double alt, long timestampNs) {
-        writeRow(timestampNs, "GPS",
-                new float[]{(float)lat, (float)lon, (float)alt}, 3);
+        // Coordinates stay double: a float loses up to a couple of metres.
+        writeLine(timestampNs + ",GPS," + lat + ',' + lon + ',' + alt + ",,,");
     }
 
     private void writeRow(long timestampNs, String name, float[] values, int n) {
@@ -85,9 +85,13 @@ public final class CsvRecorder {
             sb.append(',');
             if (i < n && values != null) sb.append(values[i]);
         }
+        writeLine(sb.toString());
+    }
+
+    private void writeLine(String line) {
         try {
             synchronized (w) {
-                w.write(sb.toString());
+                w.write(line);
                 w.newLine();
             }
             count.incrementAndGet();
@@ -105,11 +109,7 @@ public final class CsvRecorder {
 
     public File file() { return out; }
 
-    /**
-     * Close the writer and keep the file on disk WITHOUT sharing. Use this when a
-     * recording is ended implicitly (e.g. the fragment is paused / the tab is left),
-     * so the user doesn't get an unexpected share sheet. Returns the final sample count.
-     */
+    /** Close the writer and keep the file on disk. Returns the final sample count. */
     public int stop() {
         int n = count.get();
         try {
@@ -118,24 +118,17 @@ public final class CsvRecorder {
         return n;
     }
 
-    /** Close the writer and launch a share chooser. Returns the final sample count. */
-    public int stopAndShare(Context ctx) {
-        int n = stop();
-
-        try {
-            Uri uri = FileProvider.getUriForFile(ctx,
-                    ctx.getPackageName() + ".fileprovider", out);
-            Intent share = new Intent(Intent.ACTION_SEND)
-                    .setType("text/csv")
-                    .putExtra(Intent.EXTRA_STREAM, uri)
-                    .putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.rec_share_subject))
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            Intent chooser = Intent.createChooser(share, ctx.getString(R.string.export_chooser));
-            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            ctx.startActivity(chooser);
-        } catch (Exception ignored) {
-            // File is still on disk — user can locate it manually
-        }
-        return n;
+    /** Share-sheet intent for a finished recording. Start it from a visible screen only. */
+    static Intent shareIntent(Context ctx, File file) {
+        Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
+        Intent share = new Intent(Intent.ACTION_SEND)
+                .setType("text/csv")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.rec_share_subject))
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        share.setClipData(ClipData.newRawUri(file.getName(), uri));
+        Intent chooser = Intent.createChooser(share, ctx.getString(R.string.export_chooser));
+        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        return chooser;
     }
 }

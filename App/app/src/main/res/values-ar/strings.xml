@@ -25,10 +25,7 @@
     <string name="about_share_subject">PhoneLab - مراقب مستشعرات الجهاز</string>
     <string name="about_share_body">جرب PhoneLab — مراقب مستشعرات الجهاز الأمثل لـ Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="about_share_chooser">شارك PhoneLab</string>
-    <string name="about_email_subject">ملاحظات PhoneLab</string>
-    <string name="about_email_chooser">إرسال بريد</string>
     <string name="about_no_browser">تعذر فتح المتصفح</string>
-    <string name="about_no_email_app">لم يتم العثور على تطبيق بريد</string>
 
     <!-- ════ شاشة الإعدادات ════ -->
     <string name="settings_title">الإعدادات</string>
@@ -483,4 +480,7 @@
     <string name="diag_sensors_instructions">جارٍ التحقق من أن كل مستشعر يرسل بيانات — أبقِ الهاتف ثابتًا.</string>
     <string name="diag_battery_title">صحة البطارية</string>
     <string name="diag_battery_desc">حالة الصحة، دورات الشحن، السعة التقديرية</string>
+    <string name="rec_saved_title">تم حفظ التسجيل. اضغط للمشاركة</string>
+    <string name="diag_btn_stop_run">إيقاف الفحص الكامل</string>
+    <string name="alert_foreground_only">يتم التحقق فقط عندما يكون PhoneLab مفتوحًا</string>
 </resources>

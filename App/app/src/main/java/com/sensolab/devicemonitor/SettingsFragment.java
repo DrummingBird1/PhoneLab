@@ -162,7 +162,9 @@ public class SettingsFragment extends Fragment {
         LayoutInflater inf = LayoutInflater.from(ctx);
         for (AlertRule rule : rules) {
             ItemAlertRuleBinding row = ItemAlertRuleBinding.inflate(inf, binding.alertRulesList, false);
-            row.switchRule.setText(rule.describe(ctx));
+            row.switchRule.setText(rule.metric.needsForeground()
+                    ? rule.describe(ctx) + "\n" + getString(R.string.alert_foreground_only)
+                    : rule.describe(ctx));
             row.switchRule.setChecked(rule.enabled);
             row.switchRule.setOnCheckedChangeListener((b, on) -> {
                 AlertRules.replace(requireContext(), rule.withEnabled(on));

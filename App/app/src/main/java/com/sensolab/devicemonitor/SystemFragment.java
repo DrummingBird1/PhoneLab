@@ -214,10 +214,10 @@ public class SystemFragment extends ModeAwareFragment {
             float cpu   = ThermalZones.cpu();
             float gpu   = ThermalZones.gpu();
             float skin  = ThermalZones.skin();
-            float modem = ThermalZones.zone("mdm", "modem", "pa", "lte_pa", "5g_pa", "mmw_pa", "nr_pa");
-            float wifi  = ThermalZones.zone("wifi", "wlan", "wlan_therm", "bt_therm", "wcn", "wcnss");
-            float chgr  = ThermalZones.zone("charger", "chg", "usb", "usb_therm", "bms", "bq_bms");
-            float npu   = ThermalZones.zone("npu", "apu", "ipa", "nsp", "cdsp", "hexagon", "adsp");
+            float modem = ThermalZones.modem();
+            float wifi  = ThermalZones.wifi();
+            float chgr  = ThermalZones.charger();
+            float npu   = ThermalZones.npu();
             handler.post(() -> {
                 if (!isAdded() || binding == null) return;
                 Context ctx = requireContext();
@@ -441,10 +441,7 @@ public class SystemFragment extends ModeAwareFragment {
     private static float[] exportTemps() {
         return new float[]{
                 ThermalZones.cpu(), ThermalZones.gpu(), ThermalZones.skin(),
-                ThermalZones.zone("mdm", "modem", "pa", "lte_pa"),
-                ThermalZones.zone("wifi", "wlan", "wlan_therm"),
-                ThermalZones.zone("charger", "chg", "usb"),
-                ThermalZones.zone("npu", "apu", "ipa", "nsp", "cdsp")};
+                ThermalZones.modem(), ThermalZones.wifi(), ThermalZones.charger(), ThermalZones.npu()};
     }
 
     private void share(File file, String mime) {

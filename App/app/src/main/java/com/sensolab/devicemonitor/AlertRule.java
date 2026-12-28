@@ -34,6 +34,12 @@ public final class AlertRule {
             this.rearmMargin = rearmMargin;
         }
 
+        /** Android gives background apps no sensor events, so these are checked only while
+         *  the app is on screen. */
+        boolean needsForeground() {
+            return this == AMBIENT_TEMP || this == HUMIDITY || this == PRESSURE || this == LIGHT;
+        }
+
         /** Light spans orders of magnitude, so its margin is relative (10 %). */
         float marginFor(float threshold) {
             return this == LIGHT ? Math.max(5f, Math.abs(threshold) * 0.1f) : rearmMargin;

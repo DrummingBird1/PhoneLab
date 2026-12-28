@@ -41,6 +41,7 @@ public final class AlertEngine {
                 value = read(ctx, rule.metric, battery);
                 cache.put(rule.metric, value);
             }
+            if (Float.isNaN(value)) continue;
             AlertEvaluator.Decision d = AlertEvaluator.evaluate(rule, value, AlertRules.isTripped(ctx, rule.id));
             AlertRules.setTripped(ctx, rule.id, d.tripped);
             if (d.notify) AlertNotifier.notify(ctx, rule, value);

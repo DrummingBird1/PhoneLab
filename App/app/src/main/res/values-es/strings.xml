@@ -25,10 +25,7 @@
     <string name="about_share_subject">PhoneLab - Monitor de sensores</string>
     <string name="about_share_body">¡Mira PhoneLab — el monitor de sensores definitivo para Android!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="about_share_chooser">Compartir PhoneLab</string>
-    <string name="about_email_subject">Comentarios sobre PhoneLab</string>
-    <string name="about_email_chooser">Enviar correo</string>
     <string name="about_no_browser">No se pudo abrir el navegador</string>
-    <string name="about_no_email_app">No se encontró ninguna app de correo</string>
 
     <!-- ════ Ajustes ════ -->
     <string name="settings_title">Ajustes</string>
@@ -483,4 +480,7 @@
     <string name="diag_sensors_instructions">Comprobando que cada sensor envía datos — mantén el teléfono quieto.</string>
     <string name="diag_battery_title">Salud de la batería</string>
     <string name="diag_battery_desc">Estado de salud, ciclos de carga, capacidad estimada</string>
+    <string name="rec_saved_title">Grabación guardada. Toca para compartir</string>
+    <string name="diag_btn_stop_run">Detener la revisión</string>
+    <string name="alert_foreground_only">Se comprueba solo con PhoneLab abierta</string>
 </resources>

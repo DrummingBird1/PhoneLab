@@ -65,7 +65,8 @@ public final class SoundMeter {
                 long lastPostNs = 0L;
                 while (running && !Thread.interrupted()) {
                     int read = rec.read(buf, 0, buf.length);
-                    if (read <= 0) continue;
+                    if (read < 0) throw new IllegalStateException("AudioRecord error " + read);
+                    if (read == 0) continue;
                     long now = System.nanoTime();
                     if (now - lastPostNs < POST_INTERVAL_NS) continue;
                     lastPostNs = now;

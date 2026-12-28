@@ -128,7 +128,7 @@ public class DiagnosticsFragment extends Fragment {
 
     private void launchNext() {
         if (sequenceIndex < 0 || sequenceIndex >= DiagTest.values().length) return;
-        runTest.launch(DiagnosticTestActivity.intent(requireContext(), DiagTest.values()[sequenceIndex]));
+        runTest.launch(DiagnosticTestActivity.sequenceIntent(requireContext(), DiagTest.values()[sequenceIndex]));
     }
 
     private void shareReport() {

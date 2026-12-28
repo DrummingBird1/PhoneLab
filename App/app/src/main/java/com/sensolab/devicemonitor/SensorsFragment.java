@@ -73,7 +73,7 @@ public class SensorsFragment extends ModeAwareFragment implements SensorEventLis
     // Contextual permission requests — registered in onCreate() per the Fragment
     // lifecycle contract. Each re-attempts the gated feature on grant, or offers a
     // "go to Settings" Snackbar on denial.
-    private ActivityResultLauncher<String> locationPermissionLauncher;
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
     private ActivityResultLauncher<String> audioPermissionLauncher;
     private ActivityResultLauncher<String> bodySensorsPermissionLauncher;
     private ActivityResultLauncher<String> activityRecognitionPermissionLauncher;
@@ -83,8 +83,11 @@ public class SensorsFragment extends ModeAwareFragment implements SensorEventLis
         super.onCreate(savedInstanceState);
         vm = new ViewModelProvider(this).get(SensorsViewModel.class);
         locationPermissionLauncher = registerForActivityResult(
-                new ActivityResultContracts.RequestPermission(),
-                granted -> { if (granted) startGps(); else showPermissionDeniedSnackbar(); });
+                new ActivityResultContracts.RequestMultiplePermissions(),
+                result -> {
+                    if (Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION))) startGps();
+                    else showPermissionDeniedSnackbar();
+                });
         audioPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),
                 granted -> { if (granted) startSoundMeter(); else showPermissionDeniedSnackbar(); });
@@ -394,11 +397,10 @@ public class SensorsFragment extends ModeAwareFragment implements SensorEventLis
             case Sensor.TYPE_STEP_COUNTER: {
                 long total = (long) v[0];
                 // C1: Step Counter resets to 0 on reboot
-                if (vm.stepCntBase < 0 || total < vm.stepCntBase) {
-                    vm.stepCntBase = total;
-                    vm.saveCounters();
+                if (SensorsViewModel.stepCntBase < 0 || total < SensorsViewModel.stepCntBase) {
+                    SensorsViewModel.stepCntBase = total;
                 }
-                long session = total - vm.stepCntBase;
+                long session = total - SensorsViewModel.stepCntBase;
                 binding.cardStepCounter.setReading(String.valueOf(session), null,
                         getString(R.string.step_counter_format, session, total));
                 break;
@@ -522,12 +524,25 @@ public class SensorsFragment extends ModeAwareFragment implements SensorEventLis
             if (binding.cardAltitude.getTag() == null) binding.cardAltitude.setStatus(waiting);
             gpsTracker.start();
         } else {
-            View.OnClickListener ask = v -> requestPermission(locationPermissionLauncher,
-                    Manifest.permission.ACCESS_FINE_LOCATION, R.string.perm_rationale_location);
+            View.OnClickListener ask = v -> requestLocationPermission();
             String msg = getString(R.string.status_tap_to_grant);
             binding.cardSpeed.setActionStatus(msg, ask);
             binding.cardAltitude.setActionStatus(msg, ask);
             binding.gaugeSpeed.setActionStatus(msg, ask);
+        }
+    }
+
+    /** Android 12+ may ignore a request for fine location that doesn't also ask for coarse. */
+    private void requestLocationPermission() {
+        if (!isAdded()) return;
+        String[] both = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
+        View root = getView();
+        if (shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) && root != null) {
+            Snackbar.make(root, R.string.perm_rationale_location, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.perm_rationale_continue, v -> locationPermissionLauncher.launch(both))
+                    .show();
+        } else {
+            locationPermissionLauncher.launch(both);
         }
     }
 

@@ -3,6 +3,7 @@ package com.sensolab.devicemonitor;
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.hardware.Sensor;
@@ -81,8 +82,15 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
             new ActivityResultContracts.RequestPermission(),
             granted -> { if (granted) startMicrophone(); else finishWith(Result.SKIPPED, getString(R.string.diag_note_no_permission)); });
 
+    private static final String EXTRA_IN_SEQUENCE = "in_sequence";
+
     public static Intent intent(Context ctx, DiagTest test) {
         return new Intent(ctx, DiagnosticTestActivity.class).putExtra(EXTRA_TEST, test.name());
+    }
+
+    /** A test that is part of a full run, so the user can stop the whole run from it. */
+    public static Intent sequenceIntent(Context ctx, DiagTest test) {
+        return intent(ctx, test).putExtra(EXTRA_IN_SEQUENCE, true);
     }
 
     @Override
@@ -91,6 +99,8 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
         try { test = DiagTest.valueOf(name == null ? "" : name); }
         catch (IllegalArgumentException e) { test = DiagTest.TOUCH; }
         super.onCreate(savedInstanceState);
+        // Rotating mid-test would rebuild the screen and lose the progress.
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
         EdgeToEdge.enable(this); // after super.onCreate() — see MainActivity
         binding = ActivityDiagTestBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -457,13 +467,22 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
     private void askOnBack() {
         if (finished) { finish(); return; }
         binding.panel.setVisibility(View.VISIBLE);
-        new MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(test.title)
                 .setMessage(R.string.diag_back_question)
                 .setPositiveButton(R.string.diag_btn_fail, (d, w) -> finishWith(Result.FAIL, passNote()))
-                .setNeutralButton(R.string.diag_btn_skip, (d, w) -> finishWith(Result.SKIPPED, null))
-                .setNegativeButton(R.string.diag_btn_continue, null)
-                .show();
+                .setNegativeButton(R.string.diag_btn_skip, (d, w) -> finishWith(Result.SKIPPED, null));
+        if (getIntent().getBooleanExtra(EXTRA_IN_SEQUENCE, false)) {
+            dialog.setNeutralButton(R.string.diag_btn_stop_run, (d, w) -> {
+                finished = true;
+                releaseHardware();
+                setResult(RESULT_CANCELED);
+                finish();
+            });
+        } else {
+            dialog.setNeutralButton(R.string.diag_btn_continue, null);
+        }
+        dialog.show();
     }
 
     private void finishWith(Result result, @Nullable String note) {

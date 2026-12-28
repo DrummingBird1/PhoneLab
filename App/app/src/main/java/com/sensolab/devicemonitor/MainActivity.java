@@ -1,7 +1,10 @@
 package com.sensolab.devicemonitor;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -17,6 +20,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.sensolab.devicemonitor.databinding.ActivityMainBinding;
 import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -34,6 +38,32 @@ public class MainActivity extends AppCompatActivity {
             R.drawable.ic_tab_diagnostics, R.drawable.ic_tab_about, R.drawable.ic_tab_settings};
 
     private ActivityMainBinding binding;
+
+    private static final long SENSOR_ALERT_INTERVAL_MS = 60_000L;
+    private final Handler alertHandler = new Handler(Looper.getMainLooper());
+    private ExecutorService alertExecutor;
+    /** Sensor rules can't fire from the background worker, so check them while on screen. */
+    private final Runnable alertTick = new Runnable() {
+        @Override public void run() {
+            Context app = getApplicationContext();
+            if (alertExecutor != null) alertExecutor.execute(() -> AlertEngine.checkAll(app));
+            alertHandler.postDelayed(this, SENSOR_ALERT_INTERVAL_MS);
+        }
+    };
+
+    @Override protected void onStart() {
+        super.onStart();
+        alertExecutor = NamedThreads.singleThread("AlertForeground");
+        if (AlertRules.anyEnabled(this)) alertHandler.post(alertTick);
+        else alertHandler.postDelayed(alertTick, SENSOR_ALERT_INTERVAL_MS);
+    }
+
+    @Override protected void onStop() {
+        alertHandler.removeCallbacks(alertTick);
+        alertExecutor.shutdown();
+        alertExecutor = null;
+        super.onStop();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -26,10 +26,7 @@
     <string name="about_share_subject">PhoneLab - מוניטור חיישני מכשיר</string>
     <string name="about_share_body">בדקו את PhoneLab — מוניטור חיישני המכשיר האולטימטיבי לאנדרואיד!\nhttps://play.google.com/store/apps/details?id=%1$s</string>
     <string name="about_share_chooser">שתף את PhoneLab</string>
-    <string name="about_email_subject">משוב על PhoneLab</string>
-    <string name="about_email_chooser">שלח אימייל</string>
     <string name="about_no_browser">לא ניתן לפתוח את הדפדפן</string>
-    <string name="about_no_email_app">לא נמצאה אפליקציית דואר</string>
 
     <!-- ════ מסך הגדרות ════ -->
     <string name="settings_title">הגדרות</string>
@@ -485,5 +482,8 @@
     <string name="diag_sensors_instructions">בודק שכל חיישן מדווח נתונים — השאירו את הטלפון יציב.</string>
     <string name="diag_battery_title">בריאות הסוללה</string>
     <string name="diag_battery_desc">מצב בריאות, מחזורי טעינה, קיבולת משוערת</string>
+    <string name="rec_saved_title">ההקלטה נשמרה. הקש לשיתוף</string>
+    <string name="diag_btn_stop_run">עצור בדיקה מלאה</string>
+    <string name="alert_foreground_only">נבדק רק כש-PhoneLab פתוחה</string>
 </resources>
 
