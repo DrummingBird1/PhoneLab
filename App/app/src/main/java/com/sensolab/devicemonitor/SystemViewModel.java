@@ -24,6 +24,7 @@ public class SystemViewModel extends AndroidViewModel {
     private static final int  BENCH_MEM_BYTES        = 16 * 1024 * 1024;
     private static final long BENCH_CORE_ITERATIONS  = 25_000_000L;
     private static final int  BENCH_MEM_PASSES       = 4;
+    private static final int  BENCH_MAX_RUNS         = 8;
 
     /** Snapshot of the benchmark for the UI. */
     public static final class BenchState {
@@ -71,60 +72,21 @@ public class SystemViewModel extends AndroidViewModel {
     private volatile long sink;
 
     private void runBenchmark() {
-        long t = now();
-        long s = 0;
-        for (long i = 0; i < BENCH_INT_ITERATIONS; i++) {
-            s ^= i * 2654435761L;
-            if ((i & 0xFFFFFFL) == 0 && benchCancelled) { postCancelled(); return; }
-        }
-        sink = s;
-        long intT = now() - t;
+        long intT = best(this::intWork);
+        if (benchCancelled) { postCancelled(); return; }
         bench.postValue(new BenchState(true, str(R.string.bench_phase2), false));
 
-        t = now();
-        double d = 0;
-        for (int i = 1; i < BENCH_FLOAT_ITERATIONS; i++) {
-            d += Math.sqrt(i) * Math.sin(i * 0.001);
-            if ((i & 0x7FFFF) == 0 && benchCancelled) { postCancelled(); return; }
-        }
-        sink += Double.doubleToLongBits(d);
-        long floatT = now() - t;
+        long floatT = best(this::floatWork);
         if (benchCancelled) { postCancelled(); return; }
         bench.postValue(new BenchState(true, str(R.string.bench_phase3), false));
 
-        t = now();
         byte[] buf = new byte[BENCH_MEM_BYTES];
-        long chk = 0;
-        for (int pass = 0; pass < BENCH_MEM_PASSES; pass++) {
-            for (int i = 0; i < buf.length; i++) buf[i] = (byte) (i + pass);
-            for (byte b : buf) chk += b;
-            if (benchCancelled) { postCancelled(); return; }
-        }
-        sink += chk;
-        long memT = now() - t;
+        long memT = best(() -> memoryWork(buf));
+        if (benchCancelled) { postCancelled(); return; }
         bench.postValue(new BenchState(true, str(R.string.bench_phase4), false));
 
         int cores = Runtime.getRuntime().availableProcessors();
-        Thread[] threads = new Thread[cores];
-        double[] sums = new double[cores];
-        t = now();
-        for (int c = 0; c < cores; c++) {
-            final int core = c;
-            threads[c] = new Thread(() -> {
-                double x = 0;
-                for (long i = 0; i < BENCH_CORE_ITERATIONS; i++) {
-                    x += Math.sqrt(i);
-                    if ((i & 0x3FFFFFL) == 0 && benchCancelled) return;
-                }
-                sums[core] = x;
-            });
-            threads[c].start();
-        }
-        for (Thread th : threads) {
-            try { th.join(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-        }
-        for (double x : sums) sink += Double.doubleToLongBits(x);
-        long multiT = now() - t;
+        long multiT = best(() -> multiCoreWork(cores));
         if (benchCancelled) { postCancelled(); return; }
         if (sink == 0) Log.w(TAG, "benchmark accumulator is zero"); // the read that keeps sink alive
 
@@ -139,6 +101,76 @@ public class SystemViewModel extends AndroidViewModel {
 
         AppPrefs.appendBenchHistory(getApplication(), score, rating); // Y2
         bench.postValue(new BenchState(false, res, true));
+    }
+
+    /**
+     * The fastest of several runs, in milliseconds. The first runs are slow while ART compiles
+     * the loop and the CPU clocks up, so a phase repeats until two runs in a row bring no real
+     * gain.
+     */
+    private long best(java.util.function.LongSupplier work) {
+        long best = Long.MAX_VALUE;
+        int stale = 0;
+        for (int run = 0; run < BENCH_MAX_RUNS && stale < 2 && !benchCancelled; run++) {
+            long t = now();
+            sink += work.getAsLong();
+            long ms = Math.max(1, now() - t);
+            stale = ms < best - best / 20 ? 0 : stale + 1;
+            best = Math.min(best, ms);
+        }
+        return best;
+    }
+
+    private long intWork() {
+        long s = 0;
+        for (long i = 0; i < BENCH_INT_ITERATIONS; i++) {
+            s ^= i * 2654435761L;
+            if ((i & 0xFFFFFFL) == 0 && benchCancelled) break;
+        }
+        return s;
+    }
+
+    private long floatWork() {
+        double d = 0;
+        for (int i = 1; i < BENCH_FLOAT_ITERATIONS; i++) {
+            d += Math.sqrt(i) * Math.sin(i * 0.001);
+            if ((i & 0x7FFFF) == 0 && benchCancelled) break;
+        }
+        return Double.doubleToLongBits(d);
+    }
+
+    private long memoryWork(byte[] buf) {
+        long sum = 0;
+        for (int pass = 0; pass < BENCH_MEM_PASSES && !benchCancelled; pass++) {
+            for (int i = 0; i < buf.length; i++) buf[i] = (byte) (i + pass);
+            for (byte b : buf) sum += b;
+        }
+        return sum;
+    }
+
+    private long multiCoreWork(int cores) {
+        Thread[] threads = new Thread[cores];
+        long[] sums = new long[cores];
+        for (int c = 0; c < cores; c++) {
+            final int core = c;
+            threads[c] = new Thread(() -> sums[core] = coreWork());
+            threads[c].start();
+        }
+        for (Thread th : threads) {
+            try { th.join(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        }
+        long total = 0;
+        for (long x : sums) total += x;
+        return total;
+    }
+
+    private long coreWork() {
+        double x = 0;
+        for (long i = 0; i < BENCH_CORE_ITERATIONS; i++) {
+            x += Math.sqrt(i);
+            if ((i & 0x3FFFFFL) == 0 && benchCancelled) break;
+        }
+        return Double.doubleToLongBits(x);
     }
 
     private static int ratingLabel(BenchScore.Tier tier) {

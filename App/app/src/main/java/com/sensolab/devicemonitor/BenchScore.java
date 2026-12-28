@@ -7,8 +7,8 @@ package com.sensolab.devicemonitor;
 public final class BenchScore {
     private BenchScore() {}
 
-    // Reference times of a 2025 flagship (release build).
-    static final double REF_INT_MS = 60, REF_FLOAT_MS = 120, REF_MEM_MS = 40, REF_MULTI_MS = 100;
+    // Reference times measured on a 2025 flagship (Galaxy S25+, release build, 2026-12).
+    static final double REF_INT_MS = 40, REF_FLOAT_MS = 27, REF_MEM_MS = 54, REF_MULTI_MS = 29;
     static final int REF_CORES = 8;
 
     public enum Tier { FLAGSHIP, HIGH_END, MID_RANGE, BUDGET, ENTRY }
@@ -21,11 +21,13 @@ public final class BenchScore {
                 + 0.35 * multi));
     }
 
+    // The bounds leave room for heat: the same flagship scores about half as much once its
+    // clocks are capped, and it is still a flagship.
     public static Tier tier(long score) {
-        if (score >= 750) return Tier.FLAGSHIP;
-        if (score >= 500) return Tier.HIGH_END;
-        if (score >= 300) return Tier.MID_RANGE;
-        if (score >= 150) return Tier.BUDGET;
+        if (score >= 500) return Tier.FLAGSHIP;
+        if (score >= 330) return Tier.HIGH_END;
+        if (score >= 200) return Tier.MID_RANGE;
+        if (score >= 100) return Tier.BUDGET;
         return Tier.ENTRY;
     }
 }
