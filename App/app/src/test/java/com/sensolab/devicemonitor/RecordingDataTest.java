@@ -41,5 +41,6 @@ public class RecordingDataTest {
         assertEquals("walk.csv", Recordings.cleanName("  ../walk "));
         assertEquals("a.CSV", Recordings.cleanName("a.CSV"));
         assertNull(Recordings.cleanName("//.."));
+        assertEquals("a.b.csv", Recordings.cleanName("a...b."));
     }
 }

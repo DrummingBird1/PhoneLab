@@ -28,8 +28,10 @@ final class Recordings {
     /** A safe file name from what the user typed, or null if nothing usable is left. */
     static String cleanName(String typed) {
         String s = typed == null ? "" : typed.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "").trim();
+        s = s.replaceAll("\\.{2,}", ".");
         while (s.startsWith(".")) s = s.substring(1);
         if (s.length() > 80) s = s.substring(0, 80);
+        while (s.endsWith(".")) s = s.substring(0, s.length() - 1); // no "walk..csv"
         if (s.isEmpty()) return null;
         return s.toLowerCase(java.util.Locale.US).endsWith(".csv") ? s : s + ".csv";
     }
