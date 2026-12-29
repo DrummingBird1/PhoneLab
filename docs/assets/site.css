@@ -102,3 +102,5 @@ footer .langs a{margin:0 6px}
 .lang-row a:hover{color:var(--text)}
 .lang-row span{color:var(--text);font-weight:700}
 @media (max-width:600px){.lang-row{padding:0 16px}}
+.hero h1,h1{text-wrap:balance}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3{word-break:auto-phrase;line-break:strict}

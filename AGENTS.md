@@ -33,7 +33,7 @@ PhoneLab/
 │   ├── gradlew, build.gradle, settings.gradle, key.properties.template
 │   └── app/…            # the single :app module
 ├── Web/                 # SensoLab Web — Vite + TypeScript PWA, deployed to Cloudflare Pages from main
-├── docs/                # GitHub Pages landing page (drummingbird1.github.io/PhoneLab), English + he/, es/, ar/ — edit all four; shared assets/site.css
+├── docs/                # GitHub Pages landing page (drummingbird1.github.io/PhoneLab), English + one folder per language (10) — edit all 11; shared assets/site.css
 ├── Assets/              # store-listing materials (description, icon, feature graphic, screenshots/)
 │   └── dev-docs/        # changelogs, Material3 redesign plan (developer docs, not store copy)
 ├── fastlane/metadata/android/  # store listing per locale (en-US, he, es, ar): text, changelogs/<versionCode>.txt, images (en-US)
