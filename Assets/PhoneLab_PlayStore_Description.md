@@ -63,7 +63,7 @@ Set these by hand in Play Console.
   2026). Neither build has internet access or in-app purchases.
 - **Data safety**, plus the foreground-service, location and health declarations: answer from
   [`PhoneLab_Play_DataSafety.md`](PhoneLab_Play_DataSafety.md) (added in
-  DrummingBird1/PhoneLab#2), which is kept in sync with the privacy policy. In short:
+  DrummingBird1/Senstrument#2), which is kept in sync with the privacy policy. In short:
   **no data collected, no data shared**.
 - Ads: **No, my app does not contain ads.**
 - App access: **All functionality is available without special access.**

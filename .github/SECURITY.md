@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately through GitHub: https://github.com/DrummingBird1/PhoneLab/security/advisories/new
+Please report security issues privately through GitHub: https://github.com/DrummingBird1/Senstrument/security/advisories/new
 
 Do not open a public issue for a vulnerability. I will reply as soon as I can.
 

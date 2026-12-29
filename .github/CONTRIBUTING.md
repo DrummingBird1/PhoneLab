@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports and feature ideas are welcome: [open an issue](https://github.com/DrummingBird1/PhoneLab/issues/new/choose). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+Bug reports and feature ideas are welcome: [open an issue](https://github.com/DrummingBird1/Senstrument/issues/new/choose). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Build the app
 

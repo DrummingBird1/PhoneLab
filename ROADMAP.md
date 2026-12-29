@@ -33,4 +33,4 @@ These are not commitments.
 
 ## Suggest something
 
-Open an [issue](https://github.com/DrummingBird1/PhoneLab/issues) to suggest a feature or report a bug.
+Open an [issue](https://github.com/DrummingBird1/Senstrument/issues) to suggest a feature or report a bug.

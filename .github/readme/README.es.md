@@ -4,15 +4,15 @@
 
 **Todos los sensores, datos del sistema y zonas térmicas de tu teléfono, en directo, en una sola app.**
 
-[![Latest release](https://img.shields.io/github/v/release/DrummingBird1/PhoneLab)](https://github.com/DrummingBird1/PhoneLab/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/DrummingBird1/PhoneLab/total)](https://github.com/DrummingBird1/PhoneLab/releases)
-[![Android CI](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml/badge.svg)](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/DrummingBird1/Senstrument)](https://github.com/DrummingBird1/Senstrument/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/DrummingBird1/Senstrument/total)](https://github.com/DrummingBird1/Senstrument/releases)
+[![Android CI](https://github.com/DrummingBird1/Senstrument/actions/workflows/android-ci.yml/badge.svg)](https://github.com/DrummingBird1/Senstrument/actions/workflows/android-ci.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](../../LICENSE)
 
 [English](../../README.md) · [עברית](README.he.md) · **Español** · [العربية](README.ar.md)
 
-### [⬇ Descargar el APK](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Panel web](https://phonelab-4de.pages.dev) · [Política de privacidad](https://senstrument.pages.dev/privacy)
+### [⬇ Descargar el APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Panel web](https://phonelab-4de.pages.dev) · [Política de privacidad](https://senstrument.pages.dev/privacy)
 
 <sub>Senstrument · PhoneLab (1.x)</sub>
 
@@ -46,8 +46,8 @@ Los sensores varían según el dispositivo; la app indica los que faltan. En esp
 
 | Origen | Estado |
 |---|---|
-| [GitHub Releases](https://github.com/DrummingBird1/PhoneLab/releases) | ✅ APK para Android 8.0 o posterior |
-| [Obtainium](https://github.com/ImranR98/Obtainium) | ✅ añade `https://github.com/DrummingBird1/PhoneLab` |
+| [GitHub Releases](https://github.com/DrummingBird1/Senstrument/releases) | ✅ APK para Android 8.0 o posterior |
+| [Obtainium](https://github.com/ImranR98/Obtainium) | ✅ añade `https://github.com/DrummingBird1/Senstrument` |
 | F-Droid | 🕓 Previsto, la receta está lista |
 | IzzyOnDroid | ⏸ En pausa |
 | Google Play | 🕓 Próximamente |

@@ -19,7 +19,7 @@ Single source of truth for any AI agent working in this repository (Claude, Code
 
 ## Project
 
-**Senstrument** (formerly PhoneLab; the repository, package ids, signing key and URLs keep the old name) — an Android app that surfaces every hardware sensor, system info, thermal zone, battery health, a CPU benchmark, sensor tools and a guided device check, all in real time. App id `com.sensolab.devicemonitor` (`foss` flavor) and `com.sensolab.phonelab` (`play` flavor, see "Two product flavors"); distributed on GitHub Releases (APK) and headed for Google Play, F-Droid / IzzyOnDroid and other stores. License: **GPL-3.0-only** (`LICENSE`). A companion browser dashboard ("SensoLab Web") lives in `Web/`.
+**Senstrument** (formerly PhoneLab; the GitHub repository is `DrummingBird1/Senstrument`; package ids, the signing key, file names and the dashboard URL keep the old name) — an Android app that surfaces every hardware sensor, system info, thermal zone, battery health, a CPU benchmark, sensor tools and a guided device check, all in real time. App id `com.sensolab.devicemonitor` (`foss` flavor) and `com.sensolab.phonelab` (`play` flavor, see "Two product flavors"); distributed on GitHub Releases (APK) and headed for Google Play, F-Droid / IzzyOnDroid and other stores. License: **GPL-3.0-only** (`LICENSE`). A companion browser dashboard ("SensoLab Web") lives in `Web/`.
 
 Language: **Java** (not Kotlin). UI: classic Android Views + **Material 3** Material Components (no Jetpack Compose).
 
