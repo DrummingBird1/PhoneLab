@@ -13,7 +13,7 @@
 
 **Leer en otro idioma:** [English](README.md) · [עברית](README.he.md) · Español · [العربية](README.ar.md)
 
-[**⬇ Descargar el último APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Sitio web](https://drummingbird1.github.io/PhoneLab/) · [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ Descargar el último APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/)
 
 </div>
 

@@ -11,7 +11,7 @@
 
 **קרא בשפה אחרת:** [English](README.md) · עברית · [Español](README.es.md) · [العربية](README.ar.md)
 
-[**⬇ הורדת ה-APK האחרון**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [אתר האפליקציה](https://drummingbird1.github.io/PhoneLab/) · [מדיניות פרטיות](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ הורדת ה-APK האחרון**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [אתר האפליקציה](https://senstrument.pages.dev/) · [מדיניות פרטיות](https://drummingbird1.github.io/phonelab-privacy/)
 
 </div>
 

@@ -16,7 +16,7 @@
 
 **Roadmap:** see [ROADMAP.md](ROADMAP.md)
 
-[**⬇ Download the latest APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Website](https://drummingbird1.github.io/PhoneLab/) · [Privacy Policy](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ Download the latest APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Website](https://senstrument.pages.dev/) · [Privacy Policy](https://drummingbird1.github.io/phonelab-privacy/)
 
 </div>
 
