@@ -4,7 +4,7 @@ export const orientationSection: SectionDef = {
   id: "orientation",
   title: "Orientation & Compass",
   desc: "DeviceOrientation & Generic Sensor API",
-  gateLabel: "iOS requires a tap to grant orientation-sensor access.",
+  gateLabel: "Tap to allow access to the orientation sensors.",
   toggleable: true,
   cards: [
     {

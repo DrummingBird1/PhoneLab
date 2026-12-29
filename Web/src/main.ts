@@ -46,7 +46,7 @@ function render() {
     <a class="skip-link" href="#main-content">${t("Skip to sensor list")}</a>
     <div class="top">
       <div class="brand">
-        <div class="brand-mark"><span>\u{1F4E1}</span></div>
+        <img class="brand-mark" src="/favicon.svg" alt="" width="42" height="42" />
         <div>
           <h1>Senstrument Web</h1>
           <p>${t("Every sensor your browser will give up — live, in one dashboard.")}</p>

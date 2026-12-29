@@ -16,7 +16,7 @@
     {
       "name": "phonelab-landing",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5184", "--directory", "docs"],
+      "runtimeArgs": ["-m", "http.server", "5184", "--bind", "127.0.0.1", "--directory", "docs"],
       "port": 5184
     }
   ]

@@ -13,108 +13,10 @@
 <meta property="og:description" content="Live sensors, temperatures, battery health, tools and a full device check. Free and open source (GPL-3.0).">
 <meta property="og:image" content="https://drummingbird1.github.io/PhoneLab/assets/feature.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://drummingbird1.github.io/PhoneLab/">
+<link rel="alternate" hreflang="he" href="https://drummingbird1.github.io/PhoneLab/he/">
 <link rel="icon" href="assets/icon.png">
-<style>
-  :root{
-    --bg:#0e1112;
-    --bg2:#14181a;
-    --card:rgba(255,255,255,0.045);
-    --card-border:rgba(255,255,255,0.09);
-    --text:#eef2ff;
-    --muted:#9aa4c2;
-    --faint:#5c6685;
-    --cyan:#4fd8c4;
-    --purple:#7fb5ad;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(620px 620px at 12% 0%, rgba(79,216,196,0.14), transparent 60%),
-      radial-gradient(500px 500px at 95% 90%, rgba(79,216,196,0.13), transparent 60%),
-      linear-gradient(180deg, var(--bg2), var(--bg));
-    background-color:var(--bg);
-    background-attachment:fixed;
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    line-height:1.5;
-  }
-  a{color:inherit}
-  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;background:rgba(255,255,255,0.06);border:1px solid var(--card-border);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
-
-  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;max-width:1128px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
-  .brand img{width:32px;height:32px;border-radius:8px}
-  nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
-  nav .links a{text-decoration:none}
-  nav .links a:hover{color:var(--text)}
-
-  header.hero{text-align:center;padding:56px 24px 40px}
-  header.hero img.hero-icon{width:104px;height:104px;border-radius:24px;box-shadow:0 20px 60px rgba(79,216,196,0.25)}
-  header.hero h1{font-size:44px;line-height:1.15;margin:24px 0 12px;letter-spacing:-0.02em}
-  header.hero p.tagline{color:var(--muted);font-size:19px;max-width:600px;margin:0 auto 32px}
-
-  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#0a0e1a}
-  .btn-secondary{background:var(--card);border:1px solid var(--card-border);color:var(--text)}
-  .hero-note{color:var(--faint);font-size:13px}
-
-  section{padding:56px 24px}
-  h2{font-size:28px;text-align:center;margin:0 0 8px;letter-spacing:-0.01em}
-  p.section-sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:560px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:1080px;margin:0 auto}
-  .card{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px}
-  .card .icon{font-size:30px;margin-bottom:10px;display:block}
-  .card h3{font-size:16px;margin:0 0 6px}
-  .card p{font-size:14px;color:var(--muted);margin:0}
-
-  .shots{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 20px;scroll-snap-type:x proximity;max-width:1080px;margin:0 auto}
-  .shots figure{margin:0;flex:0 0 auto;scroll-snap-align:center;text-align:center}
-  .shots img{display:block;height:420px;width:auto;border-radius:20px;border:1px solid var(--card-border)}
-  .shots figcaption{color:var(--muted);font-size:13px;margin-top:10px}
-
-  .downloads{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:880px;margin:0 auto}
-  .dl{display:flex;flex-direction:column;gap:10px}
-  .dl h3{font-size:17px;margin:0}
-  .dl p{flex:1}
-  .dl .btn{align-self:flex-start;padding:10px 18px;font-size:14px}
-  .soon{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--card-border);border-radius:999px;padding:5px 12px}
-  .dl-note{max-width:760px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:14px}
-
-  .panels{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-  .panel{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:32px}
-  .panel h3{font-size:22px;margin:0 0 10px}
-  .panel p{color:var(--muted);margin:0 0 18px}
-
-  footer{padding:40px 24px 60px;text-align:center;color:var(--faint);font-size:13px}
-  footer .foot-links{display:flex;gap:18px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
-  footer .foot-links a{color:var(--muted);text-decoration:none}
-  footer .foot-links a:hover{color:var(--text)}
-  footer .langs{margin-top:6px}
-  footer .langs a{margin:0 6px}
-
-  @media (max-width:600px){
-    nav{padding:16px}
-    nav .links{gap:14px}
-    nav .links .wide{display:none}
-    header.hero{padding:40px 16px 32px}
-    header.hero h1{font-size:32px}
-    header.hero p.tagline{font-size:17px}
-    section{padding:44px 16px}
-    .downloads{grid-template-columns:1fr}
-    .shots img{height:340px}
-    .panel{padding:24px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .btn{transition:none}
-    .btn:hover{transform:none}
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -126,6 +28,7 @@
     <a href="#download">Download</a>
     <a class="wide" href="#web">Web</a>
     <a href="https://github.com/DrummingBird1/PhoneLab">GitHub</a>
+    <a href="he/" lang="he" hreflang="he">עברית</a>
   </div>
 </nav>
 
@@ -144,15 +47,15 @@
   <h2>What it shows you</h2>
   <p class="section-sub">Measure, check, record, monitor and device, all reading your hardware live.</p>
   <div class="grid">
-    <div class="card"><span class="icon">📡</span><h3>Measure</h3><p>Up to 24 sensors plus GPS and sound level, each with a live graph; search, reorder and hide them.</p></div>
+    <div class="card"><span class="icon">📡</span><h3>Measure</h3><p>Up to 24 sensors plus GPS and sound level, each with a live graph or an optional gauge dial; search, reorder and hide them.</p></div>
     <div class="card"><span class="icon">✅</span><h3>Device check</h3><p>18 guided hardware tests in a quick, full or used-phone track, with history and a text, picture or PDF report.</p></div>
-    <div class="card"><span class="icon">📝</span><h3>Record &amp; analyse</h3><p>Choose sensors and rate, add markers, then view, compare and analyse recordings in the app.</p></div>
-    <div class="card"><span class="icon">🧰</span><h3>Tools</h3><p>Bubble level, inclinometer, ruler, light meter, metal detector, vibration and sound spectrum.</p></div>
-    <div class="card"><span class="icon">🔋</span><h3>Battery lab</h3><p>Charge and discharge rate, a week of history and a battery widget.</p></div>
+    <div class="card"><span class="icon">📝</span><h3>Record &amp; analyse</h3><p>Choose sensors and rate, add markers, then view, compare and analyse recordings in the app, including the GPS route.</p></div>
+    <div class="card"><span class="icon">🧰</span><h3>Tools</h3><p>Bubble level, compass with true north, inclinometer, ruler, light meter, metal detector, vibration and sound spectrum.</p></div>
+    <div class="card"><span class="icon">🔋</span><h3>Battery lab</h3><p>Charge and discharge power, time estimates, an alert at the charge level you pick and a week of history.</p></div>
     <div class="card"><span class="icon">🌡️</span><h3>Temperatures &amp; stress test</h3><p>Thermal zones, and a load test that shows slowdown and stops at a temperature limit.</p></div>
     <div class="card"><span class="icon">🔧</span><h3>Device details</h3><p>Cameras, codecs, display modes, DRM level and every sensor, ready to share.</p></div>
     <div class="card"><span class="icon">🏁</span><h3>Benchmark</h3><p>CPU phases and storage speed, with history.</p></div>
-    <div class="card"><span class="icon">🔔</span><h3>Alerts &amp; widgets</h3><p>Custom alerts, CPU temperature widget and Quick Settings tile.</p></div>
+    <div class="card"><span class="icon">🔔</span><h3>Alerts &amp; widgets</h3><p>Custom alerts, widgets for battery, CPU temperature or any sensor, and a Quick Settings tile.</p></div>
     <div class="card"><span class="icon">🌐</span><h3>4 languages</h3><p>English, Hebrew, Spanish and Arabic, metric or imperial.</p></div>
   </div>
 </section>
@@ -186,9 +89,9 @@
     </div>
     <!-- When a store goes live, swap its "Coming soon" tag for that store's official badge and link. -->
     <div class="card dl">
-      <h3>F-Droid &amp; IzzyOnDroid</h3>
-      <p>Submissions are in progress, so you'll be able to install and update from your F-Droid client.</p>
-      <span class="soon">Coming soon</span>
+      <h3>F-Droid</h3>
+      <p>The build recipe is ready, but the app has not been submitted yet. Until then, use GitHub or Obtainium.</p>
+      <span class="soon">Planned</span>
     </div>
     <div class="card dl">
       <h3>Google Play</h3>

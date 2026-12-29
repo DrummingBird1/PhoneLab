@@ -1,6 +1,12 @@
 import { setStatus, setFields, setMeter, getCanvas } from "./ui";
 import { Sparkline } from "./sparkline";
 
+// A full battery reports 0 and an unknown time reports Infinity; neither is worth showing.
+export function minutesLeft(seconds: number): string {
+  const min = Math.round(seconds / 60);
+  return isFinite(min) && min > 0 ? `${min} min` : "—";
+}
+
 export function initDeviceInfo() {
   const cores = navigator.hardwareConcurrency;
   setStatus("cpu", cores ? "live" : "unavailable");
@@ -21,13 +27,7 @@ export function initDeviceInfo() {
           setFields("battery", {
             level: `${Math.round(batt.level * 100)}%`,
             charging: batt.charging ? "Yes" : "No",
-            time: batt.charging
-              ? isFinite(batt.chargingTime)
-                ? `${Math.round(batt.chargingTime / 60)} min`
-                : "—"
-              : isFinite(batt.dischargingTime)
-                ? `${Math.round(batt.dischargingTime / 60)} min`
-                : "—",
+            time: minutesLeft(batt.charging ? batt.chargingTime : batt.dischargingTime),
           });
           setMeter("battery", batt.level * 100);
           battSpark?.push(batt.level * 100);
