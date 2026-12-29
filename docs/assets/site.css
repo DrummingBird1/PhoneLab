@@ -97,10 +97,14 @@ footer .langs a{margin:0 6px}
   .btn{transition:none}
   .btn:hover{transform:none}
 }
-.lang-row{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;max-width:1128px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--muted)}
-.lang-row a{text-decoration:none}
-.lang-row a:hover{color:var(--text)}
-.lang-row span{color:var(--text);font-weight:700}
-@media (max-width:600px){.lang-row{padding:0 16px}}
 .hero h1,h1{text-wrap:balance}
 html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3{word-break:auto-phrase;line-break:strict}
+nav .lang{position:relative}
+.lang summary{cursor:pointer;list-style:none;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:" ▾"}
+.lang summary:hover{color:var(--text)}
+.lang div{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:10;display:grid;min-width:150px;max-height:70vh;overflow:auto;padding:6px;background:var(--bg2);border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45);text-align:start}
+.lang div>*{padding:6px 12px;border-radius:8px}
+.lang div a:hover{background:rgba(255,255,255,.07)}
+.lang div span{color:var(--cyan);font-weight:700}
