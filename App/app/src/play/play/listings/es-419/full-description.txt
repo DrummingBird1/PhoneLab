@@ -4,26 +4,29 @@ Senstrument (antes PhoneLab) convierte tu teléfono en un instrumento de medida:
 • Lecturas en vivo e historial gráfico de hasta 24 sensores, velocidad y altitud GPS y nivel de sonido
 • Gráfico a pantalla completa por sensor, con zoom
 • Busca, ordena y oculta tarjetas
+• Vista opcional con indicadores y calibración del nivel de sonido con un medidor fiable
 
 <b>Herramientas</b>
 • Nivel de burbuja, inclinómetro y regla en pantalla
-• Calibración de brújula y detector de metales
+• Brújula con calibración y detector de metales
 • Luxómetro, vibración y espectro de sonido
 
 <b>Revisión del dispositivo</b>
 • 18 pruebas guiadas en recorrido rápido, completo o de compra de un teléfono usado
 • Guarda resultados y comparte un informe en texto, imagen o PDF
+• El informe de teléfono usado añade las especificaciones y una prueba de rendimiento
 
 <b>Grabar</b>
 • Elige sensores y frecuencia, añade marcas o empieza al moverse el teléfono
 • Ve, compara y analiza grabaciones en la app, o compártelas en CSV
+• Las grabaciones con GPS dibujan la ruta
 
 <b>Monitor y dispositivo</b>
-• Laboratorio de batería: ritmo de carga y descarga y una semana de historial
+• Laboratorio de batería: ritmo de carga y descarga, una semana de historial y aviso al nivel de carga que elijas
 • Prueba de estrés que muestra la ralentización por calor y para en un límite de temperatura
 • Temperaturas, frecuencias de CPU y prueba de rendimiento con almacenamiento
 • Cámaras, códecs, modos de pantalla, nivel DRM y todos los sensores, como texto
-• Alertas, widgets de temperatura y batería y mosaico de Ajustes rápidos
+• Alertas, widgets de un sensor a elegir, temperatura y batería, y mosaico de Ajustes rápidos
 
 <b>Privacidad</b>
 Sin anuncios, sin cuenta, sin rastreo y sin permiso de internet: tus datos no salen del teléfono salvo que tú los compartas. Los permisos se piden solo al usar una función que los necesita.
