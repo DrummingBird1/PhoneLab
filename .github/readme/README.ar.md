@@ -4,15 +4,15 @@
 
 **كل حساسات هاتفك وبيانات النظام ومناطق الحرارة، مباشرةً، في تطبيق واحد.**
 
-[![Latest release](https://img.shields.io/github/v/release/DrummingBird1/PhoneLab)](https://github.com/DrummingBird1/PhoneLab/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/DrummingBird1/PhoneLab/total)](https://github.com/DrummingBird1/PhoneLab/releases)
-[![Android CI](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml/badge.svg)](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/DrummingBird1/Senstrument)](https://github.com/DrummingBird1/Senstrument/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/DrummingBird1/Senstrument/total)](https://github.com/DrummingBird1/Senstrument/releases)
+[![Android CI](https://github.com/DrummingBird1/Senstrument/actions/workflows/android-ci.yml/badge.svg)](https://github.com/DrummingBird1/Senstrument/actions/workflows/android-ci.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](../../LICENSE)
 
 [English](../../README.md) · [עברית](README.he.md) · [Español](README.es.md) · **العربية**
 
-### [⬇ تنزيل ملف APK](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [الموقع](https://senstrument.pages.dev/) · [لوحة الويب](https://phonelab-4de.pages.dev) · [سياسة الخصوصية](https://senstrument.pages.dev/privacy)
+### [⬇ تنزيل ملف APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [الموقع](https://senstrument.pages.dev/) · [لوحة الويب](https://phonelab-4de.pages.dev) · [سياسة الخصوصية](https://senstrument.pages.dev/privacy)
 
 <sub>Senstrument · PhoneLab (1.x)</sub>
 
@@ -52,8 +52,8 @@ Senstrument لكل من يريد أن يرى ما يفعله عتاد هاتفه
 
 | المصدر | الحالة |
 |---|---|
-| [GitHub Releases](https://github.com/DrummingBird1/PhoneLab/releases) | ✅ ملف APK لنظام Android 8.0 والأحدث |
-| [Obtainium](https://github.com/ImranR98/Obtainium) | ✅ أضف `https://github.com/DrummingBird1/PhoneLab` |
+| [GitHub Releases](https://github.com/DrummingBird1/Senstrument/releases) | ✅ ملف APK لنظام Android 8.0 والأحدث |
+| [Obtainium](https://github.com/ImranR98/Obtainium) | ✅ أضف `https://github.com/DrummingBird1/Senstrument` |
 | F-Droid | 🕓 مخطَّط له، الوصفة جاهزة |
 | IzzyOnDroid | ⏸ معلّق |
 | Google Play | 🕓 قريبًا |

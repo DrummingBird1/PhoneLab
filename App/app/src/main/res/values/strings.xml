@@ -18,7 +18,7 @@
     <string name="about_btn_share">Share with friends</string>
     <string name="about_btn_web">Senstrument Web (browser version)</string>
     <string name="about_web_url" translatable="false">https://phonelab-4de.pages.dev</string>
-    <string name="about_source_url" translatable="false">https://github.com/DrummingBird1/PhoneLab</string>
+    <string name="about_source_url" translatable="false">https://github.com/DrummingBird1/Senstrument</string>
     <string name="by_solvaris" translatable="false">by Solvaris</string>
     <string name="solvaris_url" translatable="false">https://solvaris-website.pages.dev/projects/phonelab/</string>
     <string name="about_btn_source">Source code (GitHub)</string>
@@ -470,7 +470,7 @@
     <string name="step_counter_format">Session:%1$d  Device total:%2$,d</string>
     <string name="rec_saved_title">Recording saved. Tap to share</string>
     <string name="diag_btn_stop_run">Stop full check</string>
-    <string name="about_issues_url" translatable="false">https://github.com/DrummingBird1/PhoneLab/issues</string>
+    <string name="about_issues_url" translatable="false">https://github.com/DrummingBird1/Senstrument/issues</string>
     <string name="alert_foreground_only">Checked only while Senstrument is open</string>
     <string name="group_motion">Motion</string>
     <string name="group_orientation">Orientation</string>
