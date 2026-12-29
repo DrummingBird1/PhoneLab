@@ -58,7 +58,7 @@ From `App/`. **Use JDK 21** — set `JAVA_HOME` to the Microsoft OpenJDK 21 inst
 .\gradlew assembleFossRelease        # GitHub / F-Droid / stores APK (signed only if key.properties exists)
 .\gradlew bundlePlayRelease          # AAB for Google Play
 .\gradlew installFossDebug           # installs over ADB
-.\gradlew test                       # JUnit unit tests (no Espresso / instrumentation tests)
+.\gradlew test                       # JUnit unit tests (CI also runs connectedFossDebugAndroidTest on an emulator)
 .\gradlew lintPlayRelease lintFossRelease  # lint; only findings not in app/lint-baseline.xml fail
 .\gradlew publishPlayReleaseBundle   # Gradle Play Publisher → Play internal track (needs credentials)
 ```

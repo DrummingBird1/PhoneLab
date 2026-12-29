@@ -21,7 +21,7 @@
 
 ## ¿Qué es Senstrument?
 
-Senstrument es una app de Android de una sola pantalla para quien quiera saber exactamente qué está haciendo el hardware de su dispositivo en este momento — desarrolladores que prueban el comportamiento de sensores, entusiastas de la tecnología, jugadores vigilando la temperatura, o cualquiera con curiosidad por lo que hay dentro de su teléfono.
+Senstrument es una app de Android para quien quiera saber exactamente qué está haciendo el hardware de su dispositivo en este momento — desarrolladores que prueban el comportamiento de sensores, entusiastas de la tecnología, jugadores vigilando la temperatura, o cualquiera con curiosidad por lo que hay dentro de su teléfono.
 
 Sin anuncios. Sin cuenta. Sin servicios en segundo plano cuando no estás usando la app. La aplicación solo lee sensores y archivos del sistema a los que cualquier app de Android ya tiene acceso y **no tiene permiso de internet**, ni en Google Play ni en GitHub / F-Droid. Todos los detalles en la [Política de privacidad](https://senstrument.pages.dev/privacy).
 
@@ -42,14 +42,14 @@ Senstrument se desarrolló con la ayuda de IA y fue revisada por el desarrollado
 
 **Medir**
 
-- Lecturas en vivo e historial gráfico de hasta 24 sensores, velocidad y altitud GPS y nivel de sonido
+- Lecturas en vivo e historial gráfico de hasta 24 sensores, velocidad y altitud GPS y nivel de sonido, como texto o indicadores circulares
 - Gráfico a pantalla completa por sensor, con zoom
 - Busca, ordena y oculta tarjetas
 
 **Herramientas**
 
 - Nivel de burbuja, inclinómetro y regla en pantalla
-- Calibración de brújula y detector de metales
+- Brújula con norte verdadero y calibración, y detector de metales
 - Luxómetro, vibración y espectro de sonido
 
 **Revisión del dispositivo**
@@ -60,15 +60,16 @@ Senstrument se desarrolló con la ayuda de IA y fue revisada por el desarrollado
 **Grabar**
 
 - Elige sensores y frecuencia, añade marcas o empieza al moverse el teléfono
+- Dibuja la ruta GPS de una grabación
 - Ve, compara y analiza grabaciones en la app, o compártelas en CSV
 
 **Monitor y dispositivo**
 
-- Laboratorio de batería: ritmo de carga y descarga y una semana de historial
+- Laboratorio de batería: potencia de carga y descarga, tiempo estimado, aviso de carga y una semana de historial
 - Prueba de estrés que muestra la ralentización por calor y para en un límite de temperatura
 - Temperaturas, frecuencias de CPU y prueba de rendimiento con almacenamiento
 - Cámaras, códecs, modos de pantalla, nivel DRM y todos los sensores, como texto
-- Alertas, widgets de temperatura y batería y mosaico de Ajustes rápidos
+- Alertas, widgets de batería, temperatura de la CPU o cualquier sensor y mosaico de Ajustes rápidos
 
 Los sensores varían según el dispositivo; la app indica los que faltan. Inglés, hebreo, español y árabe. Gratis y de código abierto (GPL-3.0). Creada con ayuda de IA y revisada por el desarrollador.
 
@@ -104,7 +105,7 @@ Consulta [AGENTS.md](AGENTS.md) para un recorrido completo de la arquitectura (f
 
 ## Stack tecnológico
 
-Java, Views clásicas de Android + Material Components (sin Compose), `ViewPager2` + `TabLayout`, `WorkManager` para comprobaciones térmicas en segundo plano, un `Service` en primer plano para la grabación CSV, `TileService` para el mosaico de ajustes rápidos, y `AppWidgetProvider` para el widget de pantalla de inicio. El panel web está hecho con Vite + TypeScript, sin framework.
+Java, Views clásicas de Android + Material Components (sin Compose), una barra inferior (lateral en pantallas anchas) que cambia de fragment, `WorkManager` para comprobaciones térmicas en segundo plano, un `Service` en primer plano para la grabación CSV, `TileService` para el mosaico de ajustes rápidos, y `AppWidgetProvider` para el widget de pantalla de inicio. El panel web está hecho con Vite + TypeScript, sin framework.
 
 ## Estructura del proyecto
 
