@@ -157,6 +157,7 @@
         <!-- Home-screen widget showing live CPU temperature. -->
         <receiver
             android:name=".CpuTempWidgetProvider"
+            android:label="@string/widget_cpu_label"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>

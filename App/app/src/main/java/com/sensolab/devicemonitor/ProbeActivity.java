@@ -113,7 +113,7 @@ public class ProbeActivity extends AppCompatActivity implements ProbeHub.Listene
         Series s = ProbeHub.history(probe);
         binding.graph.setData(s.values());
         binding.stats.setText(s.count() == 0 ? getString(R.string.graph_empty)
-                : String.format(Locale.US, "%s %.2f\n%s %.2f\n%s %.2f",
+                : String.format(Locale.US, "%s \u2068%.2f\u2069\n%s \u2068%.2f\u2069\n%s \u2068%.2f\u2069",
                         getString(R.string.stat_min), s.min(),
                         getString(R.string.stat_avg), s.average(),
                         getString(R.string.stat_max), s.max()));

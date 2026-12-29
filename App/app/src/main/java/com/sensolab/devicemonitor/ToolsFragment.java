@@ -313,7 +313,7 @@ public class ToolsFragment extends Fragment implements SensorEventListener {
         luxMax = Float.isNaN(luxMax) ? lux : Math.max(luxMax, lux);
         binding.tvLux.setText(String.format(Locale.US, "%.0f lx", lux));
         // Exposure value at ISO 100 for an incident-light reading.
-        String ev = lux > 0 ? String.format(Locale.US, "%.1f", Math.log(lux / 2.5) / Math.log(2)) : "--";
+        String ev = lux > 0 ? String.format(Locale.US, "%.1f", Math.log(lux / 2.5) / Math.log(2)) : "—";
         binding.tvLuxDetail.setText(getString(R.string.light_meter_detail, ev, luxMin, luxMax));
     }
 

@@ -92,7 +92,7 @@ public class BatteryLabActivity extends AppCompatActivity {
         milliampHours += current * (now - lastMs) / 3_600_000.0;
         lastMs = now;
         float watts = b.powerW();
-        binding.tvNow.setText(Float.isNaN(watts) ? "--" : String.format(Locale.US, "%.2f W", watts));
+        binding.tvNow.setText(Float.isNaN(watts) ? "—" : String.format(Locale.US, "%.2f W", watts));
         binding.tvDetail.setText(String.format(Locale.US, "%s · %d%% · \u2066%.0f mA\u2069 · \u2066%.2f V\u2069 · \u2066%.1f°C\u2069",
                 getString(b.statusLabel()), b.levelPct, current, b.voltageMv / 1000f, b.tempC));
         binding.tvSession.setText(getString(R.string.battery_session,

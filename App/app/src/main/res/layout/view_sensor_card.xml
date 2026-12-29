@@ -47,6 +47,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:text="@string/value_placeholder"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardValue" />
 
             <TextView

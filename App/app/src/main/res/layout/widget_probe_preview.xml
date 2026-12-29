@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the launcher shows in the widget picker (Android 12+): the widget with sample values. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText,Overdraw"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:background="#CC1A1F2E" android:padding="8dp">
+
+    <TextView android:id="@+id/widget_probe_title" android:text="@string/sensor_barometer"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:maxLines="1" android:ellipsize="end"
+        android:textColor="#B0B8C4" android:textSize="11sp"/>
+
+    <TextView android:id="@+id/widget_probe_value"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:maxLines="1" android:textDirection="ltr"
+        android:text="1013.2 hPa" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+
+    <TextView android:id="@+id/widget_probe_time" android:text="12:00"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:maxLines="1" android:textColor="#B0B8C4" android:textSize="11sp"/>
+
+</LinearLayout>

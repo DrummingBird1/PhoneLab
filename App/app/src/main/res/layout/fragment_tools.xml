@@ -105,6 +105,7 @@
                 android:layout_marginTop="12dp"
                 android:accessibilityLiveRegion="polite"
                 android:text="@string/value_placeholder"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardValue" />
             <TextView
                 android:layout_width="match_parent"
@@ -179,6 +180,7 @@
                 android:layout_marginTop="12dp"
                 android:accessibilityLiveRegion="polite"
                 android:text="@string/value_placeholder"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardValue" />
             <TextView
                 android:id="@+id/tv_compass_field"
@@ -300,6 +302,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/value_placeholder"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.ReadingLarge" />
             <TextView
                 android:id="@+id/tv_incline_detail"
@@ -367,6 +370,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/value_placeholder"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.ReadingLarge" />
             <TextView
                 android:id="@+id/tv_lux_detail"

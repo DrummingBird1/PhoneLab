@@ -207,11 +207,11 @@ public final class SensorReadouts {
         return new Readout(f("%.0f", db), "dB", note, noise, (float) db);
     }
 
-    /** B6: "--" when speed is unknown instead of a misleading 0. Gauge is km/h. */
+    /** B6: "—" when speed is unknown instead of a misleading 0. Gauge is km/h. */
     public static Readout speed(Context c, Location loc) {
         String accuracy = loc.hasAccuracy() ? f("%s · ±%.0f m", loc.getProvider(), loc.getAccuracy()) : loc.getProvider();
         if (!loc.hasSpeed()) {
-            return new Readout("--", AppPrefs.speedUnit(c), accuracy, null, Float.NaN);
+            return new Readout("—", AppPrefs.speedUnit(c), accuracy, null, Float.NaN);
         }
         return new Readout(f("%.1f", AppPrefs.speed(loc.getSpeed(), c)), AppPrefs.speedUnit(c),
                 accuracy, null, loc.getSpeed() * 3.6f);

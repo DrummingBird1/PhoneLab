@@ -49,7 +49,7 @@ public class CpuTempWidgetProvider extends AppWidgetProvider {
             String unit = AppPrefs.tempUnit(ctx);
             views.setTextViewText(R.id.widget_temp_value, String.format(Locale.US, "%.0f%s", disp, unit));
         } else {
-            views.setTextViewText(R.id.widget_temp_value, "--");
+            views.setTextViewText(R.id.widget_temp_value, "—");
         }
         Intent refreshIntent = new Intent(ctx, CpuTempWidgetProvider.class).setAction(ACTION_REFRESH);
         PendingIntent pi = PendingIntent.getBroadcast(ctx, 0, refreshIntent,

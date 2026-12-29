@@ -121,7 +121,7 @@ public class RecordingViewActivity extends AppCompatActivity {
         binding.graph.setData(values, match == null ? null : match.column(column));
         binding.graph.setTimeline(t.durationSeconds(), t.positions(data.markerStamps()));
         double[] s = t.stats(column);
-        binding.stats.setText(s == null ? "" : String.format(Locale.US, "%s %.2f   %s %.2f\n%s %.2f   RMS %.2f",
+        binding.stats.setText(s == null ? "" : String.format(Locale.US, "%s \u2068%.2f\u2069   %s \u2068%.2f\u2069\n%s \u2068%.2f\u2069   RMS %.2f",
                 getString(R.string.stat_min), s[0], getString(R.string.stat_max), s[2],
                 getString(R.string.stat_avg), s[1], s[3]));
         binding.route.setVisibility(t.isGps() ? View.VISIBLE : View.GONE);
