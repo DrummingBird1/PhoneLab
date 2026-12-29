@@ -246,7 +246,7 @@
         <tr><td>Google Play build</td><td>Google Play</td><td>None, the same as the standard build: no <code>INTERNET</code> permission and no proprietary libraries.</td></tr>
       </table>
     </div>
-    <p>Both builds come from the same source code and work the same way. The only difference is on the About tab: the Google Play build has a "Rate on Google Play" button.</p>
+    <p>Both builds come from the same source code and work the same way. The only difference is on the About screen: the Google Play build has a "Rate on Google Play" button.</p>
   </section>
 
   <section>
@@ -259,7 +259,7 @@
     <h2>What Senstrument reads on your device</h2>
     <ul>
       <li><b>Hardware sensors</b>: accelerometer, gyroscope, magnetometer, light, pressure, proximity, humidity, temperature, hinge angle and similar. These need no permission. Readings are shown on screen and used by the measuring screen, its graphs and the tools (level, inclinometer, compass, metal detector, vibration and light meters).</li>
-      <li><b>System and hardware information</b>: device model, Android version, CPU, GPU, memory, storage, display, battery state and thermal-zone temperatures, read from Android's APIs and from system files that any app can read. This feeds the System and Hardware tabs, the benchmark, alerts, the widget and the Quick Settings tile.</li>
+      <li><b>System and hardware information</b>: device model, Android version, CPU, GPU, memory, storage, display, battery state and thermal-zone temperatures, read from Android's APIs and from system files that any app can read. This feeds the Device and Monitor screens, the benchmark, alerts, the widget and the Quick Settings tile.</li>
       <li><b>Location, microphone, heart rate and steps</b>, only after you grant the matching permission (see the table below).</li>
       <li><b>Biometric availability</b>: the app shows whether your phone has a fingerprint or face sensor and whether one is set up. The optional Device check biometric test asks Android to authenticate you; Senstrument learns only whether it succeeded and never has access to biometric data.
       </li>
@@ -276,17 +276,17 @@
       <table class="permtable">
         <tr><th>Permission</th><th>Used for</th><th>Where the data goes</th></tr>
         <tr class="group"><td colspan="3">Asked for when you use the feature</td></tr>
-        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Sensors tab. If you have already granted it, the compass also reads the phone's last known position to work out true north. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Used on your device. Saved only in a CSV recording you start. Senstrument never asks for background location.</td></tr>
+        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Measure screen. If you have already granted it, the compass also reads the phone's last known position to work out true north. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Used on your device. Saved only in a CSV recording you start. Senstrument never asks for background location.</td></tr>
         <tr><td>BODY_SENSORS<br>health.READ_HEART_RATE</td><td>Live heart rate, on devices with a heart-rate sensor. Android 16 and later ask for the heart-rate permission instead of body sensors.</td><td>Shown on screen only</td></tr>
         <tr><td>ACTIVITY_RECOGNITION</td><td>Step counter and step detector readings</td><td>Shown on screen only</td></tr>
-        <tr><td>RECORD_AUDIO</td><td>The sound-level (dB) meter on the Sensors tab and the Device check microphone test</td><td>Audio is analyzed in memory for loudness only. It is never recorded, saved or played back.</td></tr>
+        <tr><td>RECORD_AUDIO</td><td>The sound-level (dB) meter on the Measure screen and the Device check microphone test</td><td>Audio is analyzed in memory for loudness only. It is never recorded, saved or played back.</td></tr>
         <tr><td>POST_NOTIFICATIONS</td><td>Thermal warnings and your custom sensor alerts (if you turn them on in Settings), and the notification shown while a recording runs</td><td>Local notifications only</td></tr>
         <tr class="group"><td colspan="3">Granted at install, no prompt</td></tr>
         <tr><td>FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_DATA_SYNC<br>FOREGROUND_SERVICE_LOCATION</td><td>Keeps a CSV sensor recording running while you switch apps, with a visible notification while it's active. The location part is used only if you've granted location access, so that GPS rows keep being recorded too.</td><td>Written to a CSV file in Senstrument's own storage on your device</td></tr>
         <tr><td>NFC</td><td>The Device check NFC test</td><td>Only the fact that a tag was detected</td></tr>
         <tr><td>VIBRATE</td><td>The Device check vibration-motor test</td><td>Nothing is stored</td></tr>
         <tr><td>WAKE_LOCK<br>RECEIVE_BOOT_COMPLETED<br>ACCESS_NETWORK_STATE</td><td>Added by Android's WorkManager library, which runs the periodic background check for thermal alerts, custom alerts, battery history and the widget, if you've turned any of them on, and restores it after a reboot. <code>ACCESS_NETWORK_STATE</code> only lets the scheduler see whether a network exists. It does not allow any connection.</td><td>On-device only</td></tr>
-        <tr><td>USE_BIOMETRIC<br>USE_FINGERPRINT</td><td>Added by the AndroidX Biometric library. Used only to show on the Hardware tab whether biometrics are available.</td><td>Nothing is read or stored</td></tr>
+        <tr><td>USE_BIOMETRIC<br>USE_FINGERPRINT</td><td>Added by the AndroidX Biometric library. Used only to show on the Monitor screen whether biometrics are available.</td><td>Nothing is read or stored</td></tr>
         <tr><td>…DYNAMIC_RECEIVER_<br>NOT_EXPORTED_PERMISSION</td><td>An internal AndroidX permission that keeps Senstrument's in-app messages private to Senstrument</td><td>Not applicable</td></tr>
       </table>
     </div>
@@ -325,7 +325,7 @@
 
   <section>
     <h2>Links that leave the app</h2>
-    <p>The About tab's privacy policy, source code, Senstrument Web and Rate links open in your browser or the Play Store app, and the feedback button opens your email app. What happens there is covered by those apps and websites, not by Senstrument. Senstrument Web is a separate website. This policy covers the Android app only.</p>
+    <p>The About screen's privacy policy, source code, Senstrument Web and Rate links open in your browser or the Play Store app, and the Feedback &amp; support button opens GitHub Issues. What happens there is covered by those apps and websites, not by Senstrument. Senstrument Web is a separate website. This policy covers the Android app only.</p>
   </section>
 
   <section>

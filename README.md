@@ -6,7 +6,7 @@
 
 *PhoneLab → Senstrument (2.0)*
 
-**Every hardware sensor, system stat, and thermal zone on your phone — live, in one screen.**
+**Every hardware sensor, system stat, and thermal zone on your phone — live, in one app.**
 
 [![Android CI](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml/badge.svg)](https://github.com/DrummingBird1/PhoneLab/actions/workflows/android-ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/DrummingBird1/PhoneLab)](https://github.com/DrummingBird1/PhoneLab/releases/latest)
@@ -24,7 +24,7 @@
 
 ## What is Senstrument?
 
-Senstrument is a single-screen Android app for anyone who wants to know exactly what their device's hardware is doing right now — developers testing sensor behavior, tech enthusiasts, gamers watching thermals, or anyone just curious what's inside their phone.
+Senstrument is an Android app for anyone who wants to know exactly what their device's hardware is doing right now — developers testing sensor behavior, tech enthusiasts, gamers watching thermals, or anyone just curious what's inside their phone.
 
 No ads. No account. No background services when you're not using it. The app only ever reads sensors and system files already exposed to any Android app and it has **no internet permission at all**, on Google Play and on GitHub / F-Droid alike. See the [Privacy Policy](https://senstrument.pages.dev/privacy) for the full picture.
 
@@ -45,14 +45,14 @@ Senstrument was built with the help of AI and reviewed by the developer.
 
 **Measure**
 
-- Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level
+- Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level, as text or gauge dials
 - Full-screen graph per sensor with pinch zoom
 - Search, reorder and hide cards
 
 **Tools**
 
 - Bubble level, inclinometer and screen ruler
-- Compass calibration and metal detector
+- Compass with true north and calibration, and a metal detector
 - Light meter, vibration and sound spectrum
 
 **Device check**
@@ -63,15 +63,16 @@ Senstrument was built with the help of AI and reviewed by the developer.
 **Record**
 
 - Choose sensors and rate, add markers, or start when the phone moves
+- Draws the GPS route of a recording
 - View, compare and analyse recordings in the app, or share them as CSV
 
 **Monitor and device**
 
-- Battery lab: charge and discharge rate and a week of history
+- Battery lab: charge and discharge power, time estimates, a charge alert and a week of history
 - Stress test that shows thermal slowdown and stops at a temperature limit
 - Temperatures, CPU frequencies, benchmark including storage speed
 - Cameras, codecs, display modes, DRM level and every sensor, as shareable text
-- Alerts, widgets for CPU temperature and battery, Quick Settings tile
+- Alerts, widgets for battery, CPU temperature or any sensor, Quick Settings tile
 
 Available sensors differ between devices; the app marks what yours lacks. English, Hebrew, Spanish and Arabic. Free and open source (GPL-3.0). Built with the help of AI and reviewed by the developer.
 
@@ -107,7 +108,7 @@ See [AGENTS.md](AGENTS.md) for the full architecture walkthrough (fragments, hel
 
 ## Tech stack
 
-Java, classic Android Views + Material Components (no Compose), `ViewPager2` + `TabLayout`, `WorkManager` for background thermal checks, a foreground `Service` for CSV recording, `TileService` for the Quick Settings tile, `AppWidgetProvider` for the home screen widget. The Web dashboard is Vite + TypeScript, no framework.
+Java, classic Android Views + Material Components (no Compose), a bottom bar (a side rail on wide screens) switching fragments, `WorkManager` for background thermal checks, a foreground `Service` for CSV recording, `TileService` for the Quick Settings tile, `AppWidgetProvider` for the home screen widgets. The Web dashboard is Vite + TypeScript, no framework.
 
 ## Project layout
 

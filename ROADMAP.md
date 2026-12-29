@@ -1,6 +1,6 @@
 # Senstrument (formerly PhoneLab) roadmap
 
-This is a plain overview of where PhoneLab stands. It lists what has shipped, what is in progress, what is planned and what is only an idea. It makes no promises about dates, and items can change or be dropped.
+This is a plain overview of where Senstrument stands. It lists what has shipped, what is in progress, what is planned and what is only an idea. It makes no promises about dates, and items can change or be dropped.
 
 ## Shipped
 
@@ -11,18 +11,17 @@ This is a plain overview of where PhoneLab stands. It lists what has shipped, wh
 - **New tabs and features**: Hardware (battery health, charging power, estimated capacity, cycles, 24 hour history), Tools (bubble level, compass calibration, metal detector, vibration analyzer), Device check (11 guided hardware tests with a shareable report), and custom sensor alerts.
 - **Platform work**: target SDK 36, edge-to-edge layout, themed icon, per-app language, release builds with R8, Gradle Play Publisher setup, and CI with lint.
 - **Languages**: English, Hebrew, Spanish and Arabic in the app and in the web dashboard.
-- **SensoLab Web**: a browser dashboard (PWA) with the same four languages and right-to-left layout.
+- **Senstrument Web** (formerly SensoLab Web): a browser dashboard (PWA) with the same four languages and right-to-left layout.
 
 ## In progress
 
-- **2.0, the Senstrument release** (built, not yet published): new name and look, bottom navigation and a side rail on wide screens, sensor graphs, recordings viewer and analysis, 18 device tests with report history, new tools, battery lab, stress test, device details, battery widget, and a matching web app.
-- Real-phone testing of 2.0, and a trademark check of the new name, before it is published.
+- **2.0, the Senstrument release** (built, not yet published): new name and look, bottom navigation and a side rail on wide screens, sensor graphs, recordings viewer and analysis, 18 device tests with report history, new tools, battery lab, stress test, device details, battery widget, compass, sensor widget, charge alert, GPS route view, and a matching web app. Tested on a real phone, with an emulator job in CI that opens every screen.
+- A landing page in 11 languages and the privacy policy at [senstrument.pages.dev](https://senstrument.pages.dev).
 
 ## Planned
 
-- Publish 2.0 on GitHub Releases and Google Play, with the updated privacy policy.
+- Publish 2.0 on GitHub Releases and Google Play.
 - Submit the F-Droid recipe.
-- Instrumented (emulator) tests in CI.
 - Fix whatever real-device testing turns up.
 
 ## Ideas
