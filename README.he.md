@@ -11,7 +11,7 @@
 
 **קרא בשפה אחרת:** [English](README.md) · עברית · [Español](README.es.md) · [العربية](README.ar.md)
 
-[**⬇ הורדת ה-APK האחרון**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [אתר האפליקציה](https://senstrument.pages.dev/) · [מדיניות פרטיות](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ הורדת ה-APK האחרון**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [אתר האפליקציה](https://senstrument.pages.dev/) · [מדיניות פרטיות](https://senstrument.pages.dev/privacy)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 **Senstrument** היא אפליקציית Android במסך אחד שמציגה בזמן אמת בדיוק מה החומרה של המכשיר שלכם עושה כרגע — כל חיישן, כל אזור טמפרטורה, כל פרט מערכת. מיועדת למפתחים שבודקים התנהגות חיישנים, לחובבי טכנולוגיה, לגיימרים שעוקבים אחרי חום המעבד, או לכל מי שסתם סקרן מה יש בתוך הטלפון.
 
-בלי פרסומות. בלי חשבון משתמש. בלי שירותי רקע כשלא משתמשים באפליקציה. האפליקציה רק קוראת חיישנים וקבצי מערכת שכל אפליקציית Android יכולה לגשת אליהם ממילא ו**אין לה הרשאת אינטרנט בכלל**, לא בגרסת Google Play ולא בגרסת GitHub / F-Droid. הפרטים המלאים ב[מדיניות הפרטיות](https://drummingbird1.github.io/phonelab-privacy/).
+בלי פרסומות. בלי חשבון משתמש. בלי שירותי רקע כשלא משתמשים באפליקציה. האפליקציה רק קוראת חיישנים וקבצי מערכת שכל אפליקציית Android יכולה לגשת אליהם ממילא ו**אין לה הרשאת אינטרנט בכלל**, לא בגרסת Google Play ולא בגרסת GitHub / F-Droid. הפרטים המלאים ב[מדיניות הפרטיות](https://senstrument.pages.dev/privacy).
 
 Senstrument נבנתה בעזרת AI ונסקרה בידי המפתח.
 

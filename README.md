@@ -16,7 +16,7 @@
 
 **Roadmap:** see [ROADMAP.md](ROADMAP.md)
 
-[**⬇ Download the latest APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Website](https://senstrument.pages.dev/) · [Privacy Policy](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ Download the latest APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Website](https://senstrument.pages.dev/) · [Privacy Policy](https://senstrument.pages.dev/privacy)
 
 </div>
 
@@ -26,7 +26,7 @@
 
 Senstrument is a single-screen Android app for anyone who wants to know exactly what their device's hardware is doing right now — developers testing sensor behavior, tech enthusiasts, gamers watching thermals, or anyone just curious what's inside their phone.
 
-No ads. No account. No background services when you're not using it. The app only ever reads sensors and system files already exposed to any Android app and it has **no internet permission at all**, on Google Play and on GitHub / F-Droid alike. See the [Privacy Policy](https://drummingbird1.github.io/phonelab-privacy/) for the full picture.
+No ads. No account. No background services when you're not using it. The app only ever reads sensors and system files already exposed to any Android app and it has **no internet permission at all**, on Google Play and on GitHub / F-Droid alike. See the [Privacy Policy](https://senstrument.pages.dev/privacy) for the full picture.
 
 Senstrument was built with the help of AI and reviewed by the developer.
 
