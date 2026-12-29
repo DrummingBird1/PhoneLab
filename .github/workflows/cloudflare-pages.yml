@@ -22,7 +22,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CF_PAGES_PROJECT: phonelab
+  # senstrument-web is the address we link to. phonelab is the old one, still updated because
+  # shipped app versions and saved bookmarks point at it.
+  CF_PAGES_PROJECTS: senstrument-web phonelab
   CF_PAGES_PRODUCTION_BRANCH: main
   OUTPUT_DIR: Web/dist
 
@@ -62,12 +64,14 @@ jobs:
             exit 0
           fi
           # Creates the Pages project on the first run; later runs just reuse it.
-          npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" \
-            --production-branch="$CF_PAGES_PRODUCTION_BRANCH" >/dev/null 2>&1 || true
-          npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" \
-            --project-name="$CF_PAGES_PROJECT" \
-            --branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" \
-            --commit-hash="$GITHUB_SHA" --commit-dirty=true
+          for project in $CF_PAGES_PROJECTS; do
+            npx --yes wrangler@4 pages project create "$project" \
+              --production-branch="$CF_PAGES_PRODUCTION_BRANCH" >/dev/null 2>&1 || true
+            npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" \
+              --project-name="$project" \
+              --branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" \
+              --commit-hash="$GITHUB_SHA" --commit-dirty=true
+          done
 
   # The landing page (docs/). This is its canonical address; GitHub Pages still serves a copy.
   deploy-landing:

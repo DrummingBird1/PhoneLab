@@ -45,10 +45,10 @@ PhoneLab/
 │   ├── play/console-answers.md  # copy-paste answers for Play Console declarations (FGS, health apps)
 │   ├── stores/README.md # IzzyOnDroid, F-Droid, APKPure, Uptodown, … + store status table
 │   └── derive_screenshots.py  # fastlane screenshots → Play (9:16, no alpha) + docs/ WebP
-└── archive/             # frozen old versions & superseded artifacts (immutable, not edited)
+└── archive/             # local only, not in git: old versions & superseded builds (immutable, not edited)
 ```
 
-`archive/SensoLab V1.0.0/` is kept as an immutable snapshot under its original name.
+`archive/` is git-ignored since 2026-12-29 (older commits still hold what was tracked). `archive/SensoLab V1.0.0/` is kept locally as an immutable snapshot under its original name.
 
 ## Build & run (Android)
 
@@ -129,7 +129,7 @@ Theme switching: `MainActivity.recreateWithTheme()` writes the pref, sets the ni
 
 ## Web dashboard (`Web/`)
 
-Vite + TypeScript, no runtime dependencies, PWA. `pnpm run build | test | lint`. The primary site is https://phonelab-4de.pages.dev: `.github/workflows/cloudflare-pages.yml` deploys `Web/dist` to Cloudflare Pages (project `phonelab`, headers in `Web/cloudflare/_headers` mirror `Web/vercel.json`; needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets). The Vercel project `sensolab-web` is still Git-linked, but is no longer the primary address; `Web/vercel.json` holds its CSP and security headers.
+Vite + TypeScript, no runtime dependencies, PWA. `pnpm run build | test | lint`. The primary site is https://senstrument-web.pages.dev: `.github/workflows/cloudflare-pages.yml` deploys `Web/dist` to Cloudflare Pages (project `senstrument-web`, and the same build to the old project `phonelab` so links in shipped apps keep working; headers in `Web/cloudflare/_headers` mirror `Web/vercel.json`; needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets). The Vercel project `sensolab-web` is still Git-linked, but is no longer the primary address; `Web/vercel.json` holds its CSP and security headers.
 
 **i18n:** `src/i18n.ts` exposes `t(english)` / `tf(english, vars)` — gettext-style, keyed by the exact English text — plus dictionaries in `src/i18n/{he,es,ar}.ts`. Card definitions stay English in source and are translated centrally in `render.ts` and the `ui.ts` setters (`setStatus`, `setField`, `addAction`, `setStateViz`, `setToggleState`). When you add or change UI text, add the same English key to all three dictionaries — `src/i18n.test.ts` scans the source for every string reaching `t()`/`tf()` or those setters (plus the card definitions) and fails on a missing, stale or diverging key; numbers/units and the tokens in its `KEEP_ENGLISH` list stay English. Dictionaries are lazy-loaded chunks (`loadDictionary()` runs before `main.ts` renders; the PWA precaches them for offline), so never call `t()` at module top level — it would run before the dictionary arrives and stay English. Hebrew/Arabic set `dir="rtl"`; use logical CSS properties (`inset-inline-*`, `margin-inline-*`, `text-align: end`). Physical instruments (axis bars, dials, level, signal bars) are pinned `direction: ltr`; mixed number/unit/word readouts use `unicode-bidi: plaintext`.
 
