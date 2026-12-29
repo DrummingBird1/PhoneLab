@@ -593,6 +593,7 @@
     <string name="stress_temperature">Temperatura (°C)</string>
     <string name="details_title">Todos los detalles del dispositivo</string>
     <string name="details_share">Compartir detalles</string>
+    <string name="bench_note">La puntuación baja si el teléfono está caliente u ocupado. Compara con el teléfono frío.</string>
     <string name="bench_storage">Almacenamiento: escritura %1$d MB/s</string>
     <string name="widget_battery_label">Batería</string>
     <string name="about_btn_crash">Compartir el último informe de fallo</string>

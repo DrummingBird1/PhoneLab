@@ -605,6 +605,7 @@
     <string name="stress_temperature">Temperature (°C)</string>
     <string name="details_title">All device details</string>
     <string name="details_share">Share details</string>
+    <string name="bench_note">The score drops when the phone is warm or busy. Compare runs on a cool phone.</string>
     <string name="bench_storage">Storage: write %1$d MB/s</string>
     <string name="widget_battery_label">Battery</string>
     <string name="about_btn_crash">Share last crash report</string>

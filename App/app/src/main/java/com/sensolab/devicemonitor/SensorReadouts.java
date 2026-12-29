@@ -147,7 +147,7 @@ public final class SensorReadouts {
                     hpa > 1008 ? R.string.weather_normal :
                     hpa > 995  ? R.string.weather_cloudy : R.string.weather_storm;
         String wx = c.getString(wxRes);
-        String detail = f("Alt ≈ %.0f %s", AppPrefs.altitude(altM, c), AppPrefs.altUnit(c)) + "\n" + wx;
+        String detail = f("Alt ≈ %d %s", Math.round(AppPrefs.altitude(altM, c)), AppPrefs.altUnit(c)) + "\n" + wx;
         return new Readout(f("%.1f", AppPrefs.pressure(hpa, c)), AppPrefs.pressureUnit(c), detail, wx, hpa);
     }
 
@@ -222,14 +222,14 @@ public final class SensorReadouts {
         String detail = loc.hasVerticalAccuracy()
                 ? f("±%.0f %s", AppPrefs.altitude(loc.getVerticalAccuracyMeters(), c), AppPrefs.altUnit(c))
                 : null;
-        return new Readout(f("%.0f", AppPrefs.altitude((float) loc.getAltitude(), c)), AppPrefs.altUnit(c),
+        return new Readout(f("%d", Math.round(AppPrefs.altitude((float) loc.getAltitude(), c))), AppPrefs.altUnit(c),
                 detail, null, (float) loc.getAltitude());
     }
 
     /** Height above mean sea level estimated from air pressure; weather moves it. */
     public static Readout baroAltitude(Context c, float hpa) {
         float metres = (float) (44330 * (1 - Math.pow(hpa / 1013.25, 0.1903)));
-        return new Readout(f("%.0f", AppPrefs.altitude(metres, c)), AppPrefs.altUnit(c),
+        return new Readout(f("%d", Math.round(AppPrefs.altitude(metres, c))), AppPrefs.altUnit(c),
                 c.getString(R.string.baro_altitude_detail), null, metres);
     }
 

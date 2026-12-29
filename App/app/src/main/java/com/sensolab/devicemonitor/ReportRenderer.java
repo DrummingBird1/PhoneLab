@@ -76,11 +76,13 @@ final class ReportRenderer {
         int y = MARGIN;
         y += text(canvas, c.getString(R.string.diag_report_title), title, y, Layout.Alignment.ALIGN_NORMAL, rtl);
 
-        int pass = 0, fail = 0;
+        int pass = 0, fail = 0, skipped = 0, notRun = 0;
         for (DiagTest t : DiagTest.values()) {
             DiagnosticsStore.Result r = DiagnosticsStore.result(c, t);
             if (r == DiagnosticsStore.Result.PASS) pass++;
             else if (r == DiagnosticsStore.Result.FAIL) fail++;
+            else if (r == DiagnosticsStore.Result.SKIPPED) skipped++;
+            else notRun++;
         }
         long last = DiagnosticsStore.lastRunMs(c);
         StringBuilder head = new StringBuilder(Build.MANUFACTURER).append(' ').append(Build.MODEL)
@@ -99,7 +101,9 @@ final class ReportRenderer {
         y += 10;
         if (score >= 0) {
             y += text(canvas, c.getString(R.string.diag_score, score, pass, pass + fail),
-                    paint(18, Color.rgb(0, 107, 94), true), y, Layout.Alignment.ALIGN_NORMAL, rtl) + 10;
+                    paint(18, Color.rgb(0, 107, 94), true), y, Layout.Alignment.ALIGN_NORMAL, rtl) + 4;
+            y += text(canvas, c.getString(R.string.diag_summary, pass, fail, skipped, notRun),
+                    body, y, Layout.Alignment.ALIGN_NORMAL, rtl) + 10;
         }
 
         Paint line = new Paint();

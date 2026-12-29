@@ -572,9 +572,9 @@
     <string name="incline_hint">ضع أي حافة من الهاتف على السطح الذي تريد قياسه.</string>
     <string name="incline_detail">الميل %1$.0f%% · الحافة الطويلة %2$.1f° · القصيرة %3$.1f°</string>
     <string name="ruler_calibrate">ضع مسطرة حقيقية بجانب الشاشة واسحب حتى تتطابق العلامات</string>
-    <string name="light_meter_detail">EV100 %1$s · أدنى %2$.0f · أقصى %3$.0f لكس</string>
+    <string name="light_meter_detail">\u200F\u2066EV100 %1$s\u2069 · أدنى %2$.0f · أقصى %3$.0f لكس</string>
     <string name="light_meter_hint">وجّه واجهة الهاتف نحو مصدر الضوء. قياس مستشعر الهاتف تقريبي.</string>
-    <string name="spectrum_info">أقوى نغمة %1$.0f هرتز · نحو %2$.0f ديسيبل · الرسم 0–5.5 كيلوهرتز</string>
+    <string name="spectrum_info">أقوى نغمة %1$.0f هرتز · نحو %2$.0f ديسيبل · الرسم \u20660–5.5\u2069 كيلوهرتز</string>
     <string name="battery_lab">مختبر البطارية</string>
     <string name="battery_session">منذ الفتح (%1$s): %2$d%% · %3$.1f مللي أمبير ساعة</string>
     <string name="battery_week">المستوى خلال آخر 7 أيام</string>
@@ -593,6 +593,7 @@
     <string name="stress_temperature">الحرارة (°م)</string>
     <string name="details_title">كل تفاصيل الجهاز</string>
     <string name="details_share">مشاركة التفاصيل</string>
+    <string name="bench_note">تنخفض النتيجة عندما يكون الهاتف ساخنًا أو مشغولًا. قارن والهاتف بارد.</string>
     <string name="bench_storage">التخزين: كتابة %1$d م.ب/ث</string>
     <string name="widget_battery_label">البطارية</string>
     <string name="about_btn_crash">مشاركة آخر تقرير تعطل</string>

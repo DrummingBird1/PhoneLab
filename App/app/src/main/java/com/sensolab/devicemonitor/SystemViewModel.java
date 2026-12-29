@@ -68,6 +68,7 @@ public class SystemViewModel extends AndroidViewModel {
                 r.score, rating, r.intMs, r.floatMs, r.memMs, r.multiMs, r.cores);
         long speed = Benchmark.writeMbPerSec(getApplication().getCacheDir());
         if (speed >= 0) res += "\n" + getApplication().getString(R.string.bench_storage, speed);
+        res += "\n" + str(R.string.bench_note);
         AppPrefs.appendBenchHistory(getApplication(), r.score, rating); // Y2
         bench.postValue(new BenchState(false, res, true));
     }
