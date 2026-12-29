@@ -8,10 +8,10 @@ name: Cloudflare Pages
 on:
   push:
     branches: [main]
-    paths: ["Web/**", ".github/workflows/cloudflare-pages.yml"]
+    paths: ["Web/**", "docs/**", ".github/workflows/cloudflare-pages.yml"]
   pull_request:
     branches: [main]
-    paths: ["Web/**", ".github/workflows/cloudflare-pages.yml"]
+    paths: ["Web/**", "docs/**", ".github/workflows/cloudflare-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -66,5 +66,31 @@ jobs:
             --production-branch="$CF_PAGES_PRODUCTION_BRANCH" >/dev/null 2>&1 || true
           npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" \
             --project-name="$CF_PAGES_PROJECT" \
+            --branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" \
+            --commit-hash="$GITHUB_SHA" --commit-dirty=true
+
+  # The landing page (docs/) is also served by GitHub Pages, which stays its canonical address.
+  deploy-landing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy the landing page to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Cloudflare secrets are not set: skipped the upload."
+            exit 0
+          fi
+          npx --yes wrangler@4 pages project create senstrument \
+            --production-branch="$CF_PAGES_PRODUCTION_BRANCH" >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy docs \
+            --project-name=senstrument \
             --branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" \
             --commit-hash="$GITHUB_SHA" --commit-dirty=true

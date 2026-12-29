@@ -4,7 +4,7 @@ export const motionSection: SectionDef = {
   id: "motion",
   title: "Motion & Acceleration",
   desc: "DeviceMotion — accelerometer, gyroscope, activity",
-  gateLabel: "iOS requires a tap to grant motion-sensor access.",
+  gateLabel: "Tap to allow access to the motion sensors.",
   toggleable: true,
   cards: [
     {

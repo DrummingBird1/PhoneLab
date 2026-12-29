@@ -125,10 +125,10 @@ export const es: Record<string, string> = {
   // Sections
   "Motion & Acceleration": "Movimiento y aceleración",
   "DeviceMotion — accelerometer, gyroscope, activity": "DeviceMotion — acelerómetro, giroscopio, actividad",
-  "iOS requires a tap to grant motion-sensor access.": "iOS requiere un toque para conceder acceso a los sensores de movimiento.",
+  "Tap to allow access to the motion sensors.": "Toca para permitir el acceso a los sensores de movimiento.",
   "Orientation & Compass": "Orientación y brújula",
   "DeviceOrientation & Generic Sensor API": "DeviceOrientation y Generic Sensor API",
-  "iOS requires a tap to grant orientation-sensor access.": "iOS requiere un toque para conceder acceso a los sensores de orientación.",
+  "Tap to allow access to the orientation sensors.": "Toca para permitir el acceso a los sensores de orientación.",
   "Environment & Location": "Entorno y ubicación",
   "Geolocation, ambient light, microphone": "Geolocalización, luz ambiental, micrófono",
   "Device & System": "Dispositivo y sistema",
