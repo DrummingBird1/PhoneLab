@@ -39,6 +39,7 @@ public class ProbeWidgetProvider extends AppWidgetProvider {
 
     static void assign(Context c, int widgetId, Probe p) {
         prefs(c).edit().putString("w_" + widgetId, p.key).apply();
+        LAST_UPDATE.remove(p); // a reading a moment ago must not swallow this widget's first one
         update(c, AppWidgetManager.getInstance(c), widgetId);
     }
 

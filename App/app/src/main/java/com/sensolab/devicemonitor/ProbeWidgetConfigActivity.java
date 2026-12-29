@@ -31,6 +31,9 @@ public class ProbeWidgetConfigActivity extends AppCompatActivity {
                 .setItems(names, (d, which) -> {
                     ProbeWidgetProvider.assign(this, id, probes.get(which));
                     setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
+                    // A first reading now, so the new widget does not sit empty until tapped.
+                    startActivity(new Intent(this, ProbeWidgetRefreshActivity.class)
+                            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
                     finish();
                 })
                 .setOnCancelListener(d -> finish())
