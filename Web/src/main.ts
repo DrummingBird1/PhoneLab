@@ -112,7 +112,7 @@ function render() {
     <div class="foot">
       <span>${t("Mirrors the 24 hardware sensors in the Senstrument Android app — mapped to what the Web Platform actually exposes — plus a GPS-derived trip computer.")}</span>
       <span>${t("Everything runs locally in your browser — no readings are sent anywhere.")}</span>
-      <span><a href="https://drummingbird1.github.io/PhoneLab/">${t("Get the Senstrument Android app →")}</a></span>
+      <span><a href="https://senstrument.pages.dev/">${t("Get the Senstrument Android app →")}</a></span>
     </div>
   `;
 }

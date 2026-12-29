@@ -56,7 +56,7 @@ Set these by hand in Play Console.
 - App or game: **App** · Category: **Tools**
 - Tags (up to 5, chosen from Play's list): pick the closest matches to *device info*, *system monitor*, *sensors*, *battery*, *benchmark*.
 - Contact email: **required and shown publicly** — choose which address to publish.
-- Website: `https://drummingbird1.github.io/PhoneLab/`
+- Website: `https://senstrument.pages.dev/`
 
 **App content** (Policy → App content)
 - Privacy policy: `https://drummingbird1.github.io/phonelab-privacy/` (effective October 30,

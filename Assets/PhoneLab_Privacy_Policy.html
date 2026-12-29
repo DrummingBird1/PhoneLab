@@ -222,7 +222,7 @@
 
   <p class="kicker">Senstrument (formerly PhoneLab)</p>
   <h1>Privacy Policy</h1>
-  <p class="dateline">Effective &amp; last updated: December 28, 2026</p>
+  <p class="dateline">Effective &amp; last updated: December 29, 2026</p>
 
   <div class="summary">
     <p class="kicker">In short</p>
@@ -276,7 +276,7 @@
       <table class="permtable">
         <tr><th>Permission</th><th>Used for</th><th>Where the data goes</th></tr>
         <tr class="group"><td colspan="3">Asked for when you use the feature</td></tr>
-        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Sensors tab. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Shown on screen. Saved only in a CSV recording you start. Senstrument never asks for background location.</td></tr>
+        <tr><td>ACCESS_FINE_LOCATION<br>ACCESS_COARSE_LOCATION</td><td>Live GPS speed and altitude on the Sensors tab. If you have already granted it, the compass also reads the phone's last known position to work out true north. If you start a sensor recording, your position (latitude, longitude, altitude) is also written into that CSV file, including while you use other apps, until you stop the recording. The recording notification stays visible the whole time.</td><td>Used on your device. Saved only in a CSV recording you start. Senstrument never asks for background location.</td></tr>
         <tr><td>BODY_SENSORS<br>health.READ_HEART_RATE</td><td>Live heart rate, on devices with a heart-rate sensor. Android 16 and later ask for the heart-rate permission instead of body sensors.</td><td>Shown on screen only</td></tr>
         <tr><td>ACTIVITY_RECOGNITION</td><td>Step counter and step detector readings</td><td>Shown on screen only</td></tr>
         <tr><td>RECORD_AUDIO</td><td>The sound-level (dB) meter on the Sensors tab and the Device check microphone test</td><td>Audio is analyzed in memory for loudness only. It is never recorded, saved or played back.</td></tr>
@@ -297,6 +297,7 @@
     <p>Senstrument keeps a small amount of data in its private app storage, so it stays the way you set it up:</p>
     <ul>
       <li>Your settings: theme, language, units, card order, recording choices and alert thresholds.</li>
+      <li>If you add a sensor widget, the sensor it shows and its last reading, which is visible on your home screen.</li>
       <li>Your custom alert rules, your benchmark results, and your current and last 20 Device check results.
       </li>
       <li>If the app crashes, a short technical report of the last crash (app version, phone model, Android version and the error). It is sent only if you share it from the About screen.</li>
@@ -353,6 +354,7 @@
 
   <div class="footer">
     Senstrument · <code>com.sensolab.devicemonitor</code> · <a href="https://github.com/DrummingBird1/PhoneLab/issues">github.com/DrummingBird1/PhoneLab/issues</a>
+    <br>Made by Solvaris · <a href="https://solvaris-website.pages.dev">More games, extensions and tools</a>
   </div>
 </div>
 </body>
