@@ -130,6 +130,7 @@ public class SystemFragment extends Fragment {
 
     /** Y2: the last few runs as a small text block, or "" if none yet. */
     private String renderBenchHistory() {
+        // Rows also hold the rating as text, but in the language of that run: rate the score again.
         String raw = AppPrefs.getBenchHistory(requireContext());
         if (raw.isEmpty()) return "";
         StringBuilder sb = new StringBuilder("\n\n").append(getString(R.string.bench_history_title)).append("\n");
@@ -140,9 +141,10 @@ public class SystemFragment extends Fragment {
             if (parts.length < 3) continue;
             try {
                 long ts = Long.parseLong(parts[0]);
+                long score = Long.parseLong(parts[1]);
                 sb.append("  ").append(fmt.format(new Date(ts)))
-                  .append(String.format(Locale.US, "  %,d", Long.parseLong(parts[1])))
-                  .append("  ").append(parts[2]).append("\n");
+                  .append(String.format(Locale.US, "  %,d", score))
+                  .append("  ").append(getString(Benchmark.ratingLabel(score))).append("\n");
             } catch (NumberFormatException ignored) {}
             if (++i >= AppPrefs.BENCH_HISTORY_MAX) break;
         }
