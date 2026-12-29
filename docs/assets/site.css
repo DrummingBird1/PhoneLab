@@ -97,3 +97,8 @@ footer .langs a{margin:0 6px}
   .btn{transition:none}
   .btn:hover{transform:none}
 }
+.lang-row{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;max-width:1128px;margin:0 auto;padding:0 24px;font-size:13px;color:var(--muted)}
+.lang-row a{text-decoration:none}
+.lang-row a:hover{color:var(--text)}
+.lang-row span{color:var(--text);font-weight:700}
+@media (max-width:600px){.lang-row{padding:0 16px}}
