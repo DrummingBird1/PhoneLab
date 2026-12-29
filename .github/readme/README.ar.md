@@ -10,9 +10,9 @@
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](../../LICENSE)
 
-[English](../../README.md) · [עברית](README.he.md) · [Español](README.es.md) · **العربية**
+[English](../../README.md) · [עברית](README.he.md) · [Español](README.es.md) · **العربية** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [हिन्दी](README.hi.md)
 
-### [⬇ تنزيل ملف APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [الموقع](https://senstrument.pages.dev/) · [لوحة الويب](https://phonelab-4de.pages.dev) · [سياسة الخصوصية](https://senstrument.pages.dev/privacy)
+### [⬇ تنزيل ملف APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [الموقع](https://senstrument.pages.dev/) · [لوحة الويب](https://senstrument-web.pages.dev) · [سياسة الخصوصية](https://senstrument.pages.dev/privacy)
 
 <sub>Senstrument · PhoneLab (1.x)</sub>
 
@@ -62,7 +62,7 @@ Senstrument لكل من يريد أن يرى ما يفعله عتاد هاتفه
 
 ## 🌐 Senstrument Web
 
-لوحة مصاحبة تعرض ما يستطيع متصفحك قراءته: الحركة والاتجاه وGPS والضوء واختبار سرعة الإنترنت والتصدير إلى CSV أو PNG. بلا تثبيت ولا إرسال: **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)**
+لوحة مصاحبة تعرض ما يستطيع متصفحك قراءته: الحركة والاتجاه وGPS والضوء واختبار سرعة الإنترنت والتصدير إلى CSV أو PNG. بلا تثبيت ولا إرسال: **[senstrument-web.pages.dev](https://senstrument-web.pages.dev)**
 
 ## التطوير
 

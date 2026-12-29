@@ -17,7 +17,7 @@
     <string name="about_btn_rate">Rate on Google Play</string>
     <string name="about_btn_share">Share with friends</string>
     <string name="about_btn_web">Senstrument Web (browser version)</string>
-    <string name="about_web_url" translatable="false">https://phonelab-4de.pages.dev</string>
+    <string name="about_web_url" translatable="false">https://senstrument-web.pages.dev</string>
     <string name="about_source_url" translatable="false">https://github.com/DrummingBird1/Senstrument</string>
     <string name="by_solvaris" translatable="false">by Solvaris</string>
     <string name="solvaris_url" translatable="false">https://solvaris-website.pages.dev/projects/phonelab/</string>

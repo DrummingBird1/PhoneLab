@@ -38,6 +38,5 @@ Work on a branch and open a pull request against `main`. Keep the four app langu
 | `docs/` | the website, in 11 languages, and the privacy policy |
 | `Assets/`, `fastlane/` | store listing texts and images |
 | `Distribution/` | store guides and the F-Droid recipe |
-| `archive/` | frozen older versions |
 
 [AGENTS.md](../AGENTS.md) describes the architecture and the non-obvious parts.

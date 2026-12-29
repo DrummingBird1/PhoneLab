@@ -10,9 +10,9 @@
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](../../LICENSE)
 
-[English](../../README.md) · [עברית](README.he.md) · **Español** · [العربية](README.ar.md)
+[English](../../README.md) · [עברית](README.he.md) · **Español** · [العربية](README.ar.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [हिन्दी](README.hi.md)
 
-### [⬇ Descargar el APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Panel web](https://phonelab-4de.pages.dev) · [Política de privacidad](https://senstrument.pages.dev/privacy)
+### [⬇ Descargar el APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Panel web](https://senstrument-web.pages.dev) · [Política de privacidad](https://senstrument.pages.dev/privacy)
 
 <sub>Senstrument · PhoneLab (1.x)</sub>
 
@@ -56,7 +56,7 @@ Google firma la versión de Play, así que para cambiar entre Play y un APK hay 
 
 ## 🌐 Senstrument Web
 
-Un panel complementario que muestra lo que tu navegador puede leer: movimiento, orientación, GPS, luz, un test de velocidad y exportación a CSV o PNG. Sin instalar y sin enviar nada: **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)**
+Un panel complementario que muestra lo que tu navegador puede leer: movimiento, orientación, GPS, luz, un test de velocidad y exportación a CSV o PNG. Sin instalar y sin enviar nada: **[senstrument-web.pages.dev](https://senstrument-web.pages.dev)**
 
 ## Desarrollo
 

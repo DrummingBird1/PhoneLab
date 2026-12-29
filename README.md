@@ -10,9 +10,9 @@
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-**English** · [עברית](.github/readme/README.he.md) · [Español](.github/readme/README.es.md) · [العربية](.github/readme/README.ar.md)
+**English** · [עברית](.github/readme/README.he.md) · [Español](.github/readme/README.es.md) · [العربية](.github/readme/README.ar.md) · [Français](.github/readme/README.fr.md) · [Deutsch](.github/readme/README.de.md) · [Português](.github/readme/README.pt.md) · [Русский](.github/readme/README.ru.md) · [中文](.github/readme/README.zh.md) · [日本語](.github/readme/README.ja.md) · [हिन्दी](.github/readme/README.hi.md)
 
-### [⬇ Download the APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [Website](https://senstrument.pages.dev/) · [Web dashboard](https://phonelab-4de.pages.dev) · [Privacy policy](https://senstrument.pages.dev/privacy)
+### [⬇ Download the APK](https://github.com/DrummingBird1/Senstrument/releases/latest) · [Website](https://senstrument.pages.dev/) · [Web dashboard](https://senstrument-web.pages.dev) · [Privacy policy](https://senstrument.pages.dev/privacy)
 
 <sub>Senstrument · PhoneLab (1.x)</sub>
 
@@ -56,7 +56,7 @@ Google signs the Play build, so switching between Play and an APK install requir
 
 ## 🌐 Senstrument Web
 
-A companion dashboard that shows what your browser can read: motion, orientation, GPS, light, an internet speed test and CSV or PNG export. Nothing to install and nothing sent: **[phonelab-4de.pages.dev](https://phonelab-4de.pages.dev)**
+A companion dashboard that shows what your browser can read: motion, orientation, GPS, light, an internet speed test and CSV or PNG export. Nothing to install and nothing sent: **[senstrument-web.pages.dev](https://senstrument-web.pages.dev)**
 
 ## Development
 
