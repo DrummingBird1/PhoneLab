@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in the app, the website or the web dashboard does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone model and Android version
+      placeholder: Pixel 8, Android 16
+  - type: input
+    attributes:
+      label: App version
+      description: Shown on the About screen.
+  - type: textarea
+    attributes:
+      label: Screenshot or crash report
+      description: The About screen can share the last crash report. Issues are public, so leave personal details out.

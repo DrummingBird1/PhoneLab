@@ -36,6 +36,7 @@ PhoneLab/
 ├── docs/                # Landing page (primary https://senstrument.pages.dev, mirrored on GitHub Pages), English + one folder per language (10) — edit all 11; shared assets/site.css
 ├── Assets/              # store-listing materials (description, icon, feature graphic, screenshots/)
 │   └── dev-docs/        # changelogs, Material3 redesign plan (developer docs, not store copy)
+├── .github/             # workflows, SECURITY, CONTRIBUTING, issue templates, translated READMEs (readme/)
 ├── fastlane/metadata/android/  # store listing per locale (en-US, he, es, ar): text, changelogs/<versionCode>.txt, images (en-US)
 ├── Distribution/        # things tied to shipping
 │   ├── Keys/PhoneLab-Key   # signing key (git-ignored) — see "Signing key"
