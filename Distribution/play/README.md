@@ -27,7 +27,7 @@ Console. Store-listing answers that GPP can't upload are in
 The Play Developer API can't create an app or make its first upload, so do this once in the
 browser.
 
-1. Play Console → **Create app**: name `PhoneLab`, default language English (United States),
+1. Play Console → **Create app**: name `Senstrument`, default language English (United States),
    App, Free. Accept the declarations.
 2. Build the bundle in the main checkout, where `App/key.properties` and the key live:
    ```powershell
