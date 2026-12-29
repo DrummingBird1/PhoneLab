@@ -27,9 +27,9 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Y6: Privacy policy URL — empty hides the link in About. Required by Play Store
-        //     for apps with sensitive permissions (BODY_SENSORS, location). Published from
-        //     the separate phonelab-privacy GitHub Pages repo.
-        buildConfigField "String", "PRIVACY_POLICY_URL", '"https://drummingbird1.github.io/phonelab-privacy/"'
+        //     for apps with sensitive permissions (BODY_SENSORS, location). The page is
+        //     docs/privacy.html, published with the landing page.
+        buildConfigField "String", "PRIVACY_POLICY_URL", '"https://senstrument.pages.dev/privacy"'
     }
 
     // Two distribution builds of the same app:

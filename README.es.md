@@ -13,7 +13,7 @@
 
 **Leer en otro idioma:** [English](README.md) · [עברית](README.he.md) · Español · [العربية](README.ar.md)
 
-[**⬇ Descargar el último APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/)
+[**⬇ Descargar el último APK**](https://github.com/DrummingBird1/PhoneLab/releases/latest) · [Sitio web](https://senstrument.pages.dev/) · [Política de privacidad](https://senstrument.pages.dev/privacy)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 Senstrument es una app de Android de una sola pantalla para quien quiera saber exactamente qué está haciendo el hardware de su dispositivo en este momento — desarrolladores que prueban el comportamiento de sensores, entusiastas de la tecnología, jugadores vigilando la temperatura, o cualquiera con curiosidad por lo que hay dentro de su teléfono.
 
-Sin anuncios. Sin cuenta. Sin servicios en segundo plano cuando no estás usando la app. La aplicación solo lee sensores y archivos del sistema a los que cualquier app de Android ya tiene acceso y **no tiene permiso de internet**, ni en Google Play ni en GitHub / F-Droid. Todos los detalles en la [Política de privacidad](https://drummingbird1.github.io/phonelab-privacy/).
+Sin anuncios. Sin cuenta. Sin servicios en segundo plano cuando no estás usando la app. La aplicación solo lee sensores y archivos del sistema a los que cualquier app de Android ya tiene acceso y **no tiene permiso de internet**, ni en Google Play ni en GitHub / F-Droid. Todos los detalles en la [Política de privacidad](https://senstrument.pages.dev/privacy).
 
 Senstrument se desarrolló con la ayuda de IA y fue revisada por el desarrollador.
 

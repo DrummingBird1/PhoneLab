@@ -59,7 +59,7 @@ Set these by hand in Play Console.
 - Website: `https://senstrument.pages.dev/`
 
 **App content** (Policy → App content)
-- Privacy policy: `https://drummingbird1.github.io/phonelab-privacy/` (effective October 30,
+- Privacy policy: `https://senstrument.pages.dev/privacy` (effective December 29,
   2026). Neither build has internet access or in-app purchases.
 - **Data safety**, plus the foreground-service, location and health declarations: answer from
   [`PhoneLab_Play_DataSafety.md`](PhoneLab_Play_DataSafety.md) (added in

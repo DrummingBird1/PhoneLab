@@ -1,6 +1,6 @@
 # Senstrument (formerly PhoneLab): Google Play Data safety answers
 
-Answers for **Play Console → App content → Data safety**, for the **`play` flavor** only (the `foss` build never goes to Google Play). They match the published privacy policy (https://drummingbird1.github.io/phonelab-privacy/, effective December 28, 2026; publish the updated copy before releasing 2.0). If one changes, update the other.
+Answers for **Play Console → App content → Data safety**, for the **`play` flavor** only (the `foss` build never goes to Google Play). They match the published privacy policy (https://senstrument.pages.dev/privacy, effective December 29, 2026; the page is `docs/privacy.html`). If one changes, update the other.
 
 Version 2.0 (`versionCode 7`) adds the `NFC` permission for an optional hardware test, a local crash report that only the user can share, and report pictures/PDFs. None of this changes the answers below.
 
@@ -41,7 +41,7 @@ If PhoneLab ever adds a library or feature that needs `INTERNET` (crash reportin
 
 ## Related App content entries (same Play Console page group)
 
-- **Privacy policy**: `https://drummingbird1.github.io/phonelab-privacy/`
+- **Privacy policy**: `https://senstrument.pages.dev/privacy`
 - **Ads**: *No, my app does not contain ads.*
 - **In-app purchases**: none. No payments profile is needed for this app.
 - **Foreground service permissions** (required for `targetSdk 34+`): declare both types for `CsvRecordingService` (user-started sensor recording, visible ongoing notification, stopped by the user). Play asks for a short video of each.
