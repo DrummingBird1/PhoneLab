@@ -31,7 +31,7 @@ Senstrument لكل من يريد أن يرى ما يفعله عتاد هاتفه
 ## لقطات الشاشة
 
 <div align="center">
-<img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="150" alt="measure"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="150" alt="monitor"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="150" alt="device check"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="150" alt="tools"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="150" alt="device"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="150" alt="record">
+<img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/1_measure.png" width="15%" alt="measure"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/2_monitor.png" width="15%" alt="monitor"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/3_device_check.png" width="15%" alt="device check"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/4_tools.png" width="15%" alt="tools"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/5_device.png" width="15%" alt="device"> <img src="../../fastlane/metadata/android/en-US/images/phoneScreenshots/6_record.png" width="15%" alt="record">
 </div>
 
 ## الميزات
