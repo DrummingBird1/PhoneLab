@@ -10,7 +10,7 @@ cd App
 .\gradlew assembleFossRelease   # → app/build/outputs/apk/foss/release/app-foss-release.apk
 ```
 
-Every GitHub release attaches that APK as `PhoneLab-v<version>.apk`. Store listing text,
+Every GitHub release attaches that APK as `Senstrument-v<version>.apk`. Store listing text,
 icon, feature graphic, screenshots and per-version changelogs live in
 [`fastlane/metadata/android/`](../../fastlane/metadata/android/) (en-US, he, es, ar) —
 F-Droid and IzzyOnDroid read them straight from the repo; for other stores, copy from there.
@@ -36,7 +36,7 @@ Last updated 2026-12-11. Update this table whenever a submission moves.
 
 | Store | Who | Status |
 |---|---|---|
-| GitHub Releases | you (tag + release) | ✅ v2.0.0 is the Latest release (2026-12-29, `PhoneLab-v2.0.0.apk`); v1.3.0 stays a pre-release |
+| GitHub Releases | you (tag + release) | ✅ v2.0.0 is the Latest release (2026-12-29, `Senstrument-v2.0.0.apk`); v1.3.0 stays a pre-release |
 | Obtainium | nothing to submit | ✅ users add `https://github.com/DrummingBird1/Senstrument` |
 | Google Play | you (Play Console) | ⚠️ not publicly available (checked 2026-11-21): `com.sensolab.devicemonitor` is in production (v1.3.2, code 6) but restricted to one organization in Play Console (a private app, no public page, 404), and Google does not allow converting it to public. Move in progress to a new public app, `com.sensolab.phonelab` (the `play` flavor id; app not yet created in Play Console). Old listing notes: store listing in en-US, he, es-ES, es-419 and ar was published 2026-10-31. store listing in en-US, he, es-ES, es-419 and ar published 2026-10-31 (submissions #7 and #8), no declarations pending ([guide](../play/README.md), [answers](../play/console-answers.md)) |
 | IzzyOnDroid | you (Codeberg account) | ⛔ on hold: its [AI policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/#ai-policy) rejects apps whose code was written with generative AI, and the request form asks how much was used (see below) |
@@ -67,7 +67,7 @@ If you request it anyway:
 1. Open an issue at <https://codeberg.org/IzzyOnDroid/repodata/issues> with the
    *"App Inclusion Request"* template (requests moved there from GitLab).
 2. Repo: `https://github.com/DrummingBird1/Senstrument` · package `com.sensolab.devicemonitor` ·
-   license GPL-3.0 · APK asset `PhoneLab-v*.apk` (the foss build) · metadata in `fastlane/` ·
+   license GPL-3.0 · APK asset `*-v*.apk` (the foss build) · metadata in `fastlane/` ·
    Google Play link `https://play.google.com/store/apps/details?id=com.sensolab.phonelab` (once the new public Play app is live; the old id has no public page) ·
    categories *Science & Education*, *System* · build: `cd App && ./gradlew assembleFossRelease`.
 3. Fill in the *AI Tools Usage* section truthfully, and mention the signing-cert SHA-256 above.
@@ -99,7 +99,7 @@ All three accept a plain APK through a free developer console:
 - Uptodown — <https://developer.uptodown.com>
 - Aptoide — <https://connect.aptoide.com>
 
-Upload `PhoneLab-v<version>.apk` from the GitHub release, then paste the title, short and
+Upload `Senstrument-v<version>.apk` from the GitHub release, then paste the title, short and
 full description from `fastlane/metadata/android/<locale>/`, the 512×512 icon, the
 1024×500 feature graphic and the screenshots from `en-US/images/`. Category: *Tools*.
 Some of them ask you to prove you own the package name (usually by uploading an APK signed
