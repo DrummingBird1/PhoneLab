@@ -26,7 +26,7 @@ public final class ThermalAlerts {
     /** Must cool to here before the next alert can fire. */
     public static final float RECOVER_C  = 65f;
 
-    private static boolean tripped = false;
+    private static final String KEY_TRIPPED = "thermal_tripped";
 
     public static void ensureChannel(Context ctx) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
@@ -43,11 +43,12 @@ public final class ThermalAlerts {
     public static void checkAndNotify(Context ctx, float cpuCelsius) {
         if (cpuCelsius <= 0) return; // unknown
         if (!AppPrefs.isThermalAlertsEnabled(ctx)) return; // Y5: user silenced
+        boolean tripped = AppPrefs.get(ctx).getBoolean(KEY_TRIPPED, false);
         if (!tripped && cpuCelsius >= TRIP_C) {
-            tripped = true;
+            AppPrefs.get(ctx).edit().putBoolean(KEY_TRIPPED, true).apply();
             postAlert(ctx, cpuCelsius);
         } else if (tripped && cpuCelsius <= RECOVER_C) {
-            tripped = false; // re-armed
+            AppPrefs.get(ctx).edit().putBoolean(KEY_TRIPPED, false).apply(); // re-armed
         }
     }
 

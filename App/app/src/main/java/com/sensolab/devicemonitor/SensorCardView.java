@@ -25,6 +25,8 @@ public class SensorCardView extends MaterialCardView {
     private ImageView icon;
     private TextView title, value, unit, detail;
     private CharSequence lastAnnounced;
+    private RadialGaugeView gauge;
+    private View valueRow;
 
     public SensorCardView(Context ctx) { this(ctx, null); }
     public SensorCardView(Context ctx, @Nullable AttributeSet attrs) {
@@ -38,6 +40,7 @@ public class SensorCardView extends MaterialCardView {
         value  = findViewById(R.id.card_value);
         unit   = findViewById(R.id.card_unit);
         detail = findViewById(R.id.card_detail);
+        valueRow = (View) value.getParent();
 
         if (attrs != null) {
             TypedArray a = ctx.obtainStyledAttributes(attrs, R.styleable.SensorCardView);
@@ -59,9 +62,33 @@ public class SensorCardView extends MaterialCardView {
 
     /** Main reading: large value plus its unit (unit may be empty). */
     public void setValue(CharSequence v, @Nullable CharSequence u) {
+        hideGauge();
         value.setText(v);
         unit.setText(u == null ? "" : u);
         unit.setVisibility(TextUtils.isEmpty(u) ? GONE : VISIBLE);
+    }
+
+    /** Draws the current reading as a dial; call after setting it. The next setValue undoes this. */
+    public void showGauge(float reading, float min, float max, float warn, float hot) {
+        if (gauge == null) {
+            gauge = new RadialGaugeView(getContext());
+            gauge.capForCard();
+            android.view.ViewGroup column = (android.view.ViewGroup) valueRow.getParent();
+            column.addView(gauge, column.indexOfChild(valueRow), new android.widget.LinearLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        gauge.setRange(min, max);
+        gauge.setBands(warn, hot);
+        gauge.setReading(reading, value.getText().toString(), unit.getText().toString());
+        gauge.setVisibility(VISIBLE);
+        valueRow.setVisibility(GONE);
+    }
+
+    public void hideGauge() {
+        if (gauge == null || gauge.getVisibility() != VISIBLE) return;
+        gauge.setVisibility(GONE);
+        valueRow.setVisibility(VISIBLE);
     }
 
     /** Secondary line(s) under the value; empty hides it. */

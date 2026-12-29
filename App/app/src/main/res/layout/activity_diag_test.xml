@@ -47,6 +47,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:accessibilityLiveRegion="polite"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardValue"
                 android:visibility="gone" />
 

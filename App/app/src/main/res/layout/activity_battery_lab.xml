@@ -28,6 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:textDirection="firstStrongLtr"
                 android:textAppearance="@style/TextAppearance.PhoneLab.ReadingLarge" />
             <TextView
                 android:id="@+id/tv_detail"
@@ -41,6 +42,38 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
+            <TextView
+                android:id="@+id/tv_eta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                android:visibility="gone" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/charge_power_title"
+                android:textAppearance="@style/TextAppearance.PhoneLab.SectionHeader" />
+            <com.sensolab.devicemonitor.GraphView
+                android:id="@+id/graph_power"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="12dp"
+                android:layoutDirection="ltr" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_charge_alert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" />
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider_charge_target"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/charge_target"
+                android:stepSize="5"
+                android:valueFrom="50"
+                android:valueTo="100" />
             <TextView
                 android:id="@+id/tv_week_title"
                 android:layout_width="match_parent"

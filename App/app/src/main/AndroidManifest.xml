@@ -58,8 +58,11 @@
 
         <!-- Diagnostics: one guided hardware test per launch (touch grid, colors, speaker…).
              Full-panel tests hide the system bars in code. -->
-        <activity android:name=".BatteryLabActivity" android:exported="false" />
-        <activity android:name=".StressActivity" android:exported="false" />
+        <!-- Both measure over time: handle rotation themselves so it does not restart them. -->
+        <activity android:name=".BatteryLabActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+        <activity android:name=".StressActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity android:name=".DeviceDetailsActivity" android:exported="false" />
         <receiver android:name=".BatteryWidgetProvider" android:exported="false"
             android:label="@string/widget_battery_label">
@@ -69,6 +72,23 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_battery_info" />
         </receiver>
         <activity android:name=".PanelActivity" android:exported="false" />
+        <!-- Widget for a sensor of the user's choice. The launcher opens the chooser. -->
+        <receiver android:name=".ProbeWidgetProvider" android:exported="false"
+            android:label="@string/widget_probe_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_probe_info" />
+        </receiver>
+        <activity android:name=".ProbeWidgetConfigActivity" android:exported="true"
+            android:theme="@style/Theme.PhoneLab.Dialog">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ProbeWidgetRefreshActivity" android:exported="false"
+            android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".ProbeActivity" android:exported="false" />
         <activity android:name=".RecordingViewActivity" android:exported="false" />
 
@@ -137,6 +157,7 @@
         <!-- Home-screen widget showing live CPU temperature. -->
         <receiver
             android:name=".CpuTempWidgetProvider"
+            android:label="@string/widget_cpu_label"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>

@@ -5,6 +5,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import java.util.concurrent.ExecutorService;
+import android.util.Log;
+import android.os.Looper;
+import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,6 +44,10 @@ public class DiagnosticsFragment extends Fragment {
     private int sequenceIndex = -1;
     private DiagTrack track = DiagTrack.FULL;
     private static final String STATE_TRACK = "sequence_track";
+    private static final String STATE_USED = "used_check";
+    /** The run is a used-phone check: measure the phone after the tests and share one PDF. */
+    private boolean usedCheck;
+    private volatile boolean leaving;
 
     private final ActivityResultLauncher<Intent> runTest = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), this::onTestFinished);
@@ -50,8 +58,10 @@ public class DiagnosticsFragment extends Fragment {
         if (s != null) {
             sequenceIndex = s.getInt(STATE_SEQUENCE, -1);
             track = DiagTrack.values()[s.getInt(STATE_TRACK, DiagTrack.FULL.ordinal())];
+            usedCheck = s.getBoolean(STATE_USED);
         }
         binding.btnDiagStart.setOnClickListener(v -> chooseTrack());
+        binding.btnDiagUsed.setOnClickListener(v -> confirmAndRun(DiagTrack.BUYING, true));
         binding.btnDiagShare.setOnClickListener(v -> chooseReport());
         binding.btnDiagHistory.setOnClickListener(v -> showHistory());
         binding.btnDiagReset.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
@@ -69,6 +79,7 @@ public class DiagnosticsFragment extends Fragment {
         super.onSaveInstanceState(out);
         out.putInt(STATE_SEQUENCE, sequenceIndex);
         out.putInt(STATE_TRACK, track.ordinal());
+        out.putBoolean(STATE_USED, usedCheck);
     }
 
     @Override public void onResume() {
@@ -78,6 +89,7 @@ public class DiagnosticsFragment extends Fragment {
 
     @Override public void onDestroyView() {
         super.onDestroyView();
+        leaving = true; // nobody is waiting for the measurements any more
         binding = null;
     }
 
@@ -129,15 +141,41 @@ public class DiagnosticsFragment extends Fragment {
         if (sequenceIndex < 0) return;
         if (result.getResultCode() != android.app.Activity.RESULT_OK) {
             sequenceIndex = -1; // user backed out of the run entirely
+            DiagnosticsStore.archive(requireContext()); // keep what was tested
             return;
         }
         sequenceIndex++;
         if (sequenceIndex >= track.size()) {
             sequenceIndex = -1;
             DiagnosticsStore.archive(requireContext());
+            if (usedCheck) measureAndShare();
             return;
         }
         launchNext();
+    }
+
+    private void measureAndShare() {
+        Context app = requireContext().getApplicationContext();
+        setMeasuring(true);
+        leaving = false;
+        ExecutorService io = NamedThreads.singleThread("UsedCheck");
+        io.execute(() -> {
+            String summary = DeviceSummary.measure(app, () -> leaving);
+            if (summary != null) DiagnosticsStore.setDeviceSummary(app, summary);
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (binding == null) return;
+                setMeasuring(false);
+                if (summary != null && isResumed()) shareFile(true);
+            });
+        });
+        io.shutdown();
+    }
+
+    private void setMeasuring(boolean on) {
+        binding.tvDiagMeasuring.setVisibility(on ? View.VISIBLE : View.GONE);
+        binding.btnDiagUsed.setEnabled(!on);
+        binding.btnDiagStart.setEnabled(!on);
+        binding.getRoot().setKeepScreenOn(on);
     }
 
     private void launchNext() {
@@ -152,15 +190,34 @@ public class DiagnosticsFragment extends Fragment {
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.diag_btn_start_all)
-                .setItems(names, (d, which) -> {
-                    // A new run starts clean, so the report never mixes two runs or two phones.
-                    DiagnosticsStore.clear(requireContext());
-                    render();
-                    track = DiagTrack.values()[which];
-                    sequenceIndex = 0;
-                    launchNext();
-                })
+                .setItems(names, (d, which) -> confirmAndRun(DiagTrack.values()[which], false))
                 .show();
+    }
+
+    /** A run starts from a clean sheet, so ask before erasing results that are there. */
+    private void confirmAndRun(DiagTrack chosen, boolean used) {
+        boolean any = false;
+        for (DiagTest t : DiagTest.values()) {
+            any |= DiagnosticsStore.result(requireContext(), t) != DiagnosticsStore.Result.NOT_RUN;
+        }
+        if (!any) {
+            run(chosen, used);
+            return;
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setMessage(R.string.diag_start_confirm)
+                .setPositiveButton(android.R.string.ok, (d, w) -> run(chosen, used))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void run(DiagTrack chosen, boolean used) {
+        usedCheck = used;
+        DiagnosticsStore.clear(requireContext());
+        render();
+        track = chosen;
+        sequenceIndex = 0;
+        launchNext();
     }
 
     private void chooseReport() {
@@ -177,18 +234,35 @@ public class DiagnosticsFragment extends Fragment {
 
     private void shareFile(boolean pdf) {
         Context ctx = requireContext();
-        try {
-            File file = pdf ? ReportRenderer.pdf(ctx) : ReportRenderer.png(ctx);
-            Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
-            Intent send = new Intent(Intent.ACTION_SEND)
-                    .setType(pdf ? "application/pdf" : "image/png")
-                    .putExtra(Intent.EXTRA_STREAM, uri)
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            send.setClipData(ClipData.newRawUri("", uri));
-            startActivity(Intent.createChooser(send, getString(R.string.diag_btn_share)));
-        } catch (IOException e) {
+        ExecutorService io = NamedThreads.singleThread("Report");
+        io.execute(() -> {
+            File made = null;
+            try {
+                made = pdf ? ReportRenderer.pdf(ctx) : ReportRenderer.png(ctx);
+            } catch (IOException e) {
+                Log.w("Senstrument", "report", e);
+            }
+            File file = made;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (isResumed()) send(file, pdf);
+            });
+        });
+        io.shutdown();
+    }
+
+    private void send(@Nullable File file, boolean pdf) {
+        Context ctx = requireContext();
+        if (file == null) {
             Toast.makeText(ctx, R.string.diag_report_failed, Toast.LENGTH_LONG).show();
+            return;
         }
+        Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", file);
+        Intent send = new Intent(Intent.ACTION_SEND)
+                .setType(pdf ? "application/pdf" : "image/png")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(ClipData.newRawUri("", uri));
+        startActivity(Intent.createChooser(send, getString(R.string.diag_btn_share)));
     }
 
     private void showHistory() {

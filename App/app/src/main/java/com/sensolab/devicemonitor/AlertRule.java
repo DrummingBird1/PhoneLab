@@ -62,8 +62,12 @@ public final class AlertRule {
 
     public AlertRule withEnabled(boolean on) { return new AlertRule(id, metric, above, threshold, on); }
 
-    /** User-unit value + unit, e.g. "45 °C" / "113 °F" / "29.9 inHg". */
+    /** User-unit value + unit, e.g. "45 °C" / "113 °F" / "29.9 inHg", isolated so it stays in that order in Hebrew and Arabic. */
     public static String formatValue(Context ctx, Metric m, float canonical) {
+        return "\u2066" + plainValue(ctx, m, canonical) + "\u2069";
+    }
+
+    private static String plainValue(Context ctx, Metric m, float canonical) {
         switch (m) {
             case BATTERY_LEVEL:
             case HUMIDITY: return String.format(Locale.US, "%.0f%%", canonical);

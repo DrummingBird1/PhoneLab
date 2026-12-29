@@ -55,6 +55,15 @@ final class RecordingSetup {
         }
     }
 
+    /** Lengths the user can pick, in minutes; 0 records until stopped. */
+    static final int[] LIMITS = {0, 1, 5, 10, 30, 60};
+
+    static int limitMinutes(Context c) { return AppPrefs.get(c).getInt("rec_limit_min", 0); }
+
+    static void setLimitMinutes(Context c, int minutes) {
+        AppPrefs.get(c).edit().putInt("rec_limit_min", minutes).apply();
+    }
+
     static boolean waitsForMotion(Context c) { return AppPrefs.get(c).getBoolean(KEY_MOTION, false); }
 
     static void setWaitsForMotion(Context c, boolean on) {

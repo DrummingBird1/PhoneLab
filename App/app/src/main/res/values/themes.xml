@@ -4,6 +4,12 @@
          follows Material You dynamic colors when that setting is on. -->
     <attr name="colorBackground" format="color" />
 
+    <!-- Behind a lone dialog, such as the widget's sensor chooser: the home screen stays visible. -->
+    <style name="Theme.PhoneLab.Dialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
     <style name="Theme.PhoneLab" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/onPrimary</item>

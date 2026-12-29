@@ -55,6 +55,23 @@
                 android:textAppearance="@style/TextAppearance.PhoneLab.CardLabel" />
 
             <TextView
+                android:id="@+id/stats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFeatureSettings="tnum"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+            <com.sensolab.devicemonitor.TrackView
+                android:id="@+id/route"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@string/rec_route"
+                android:layoutDirection="ltr"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/spectrum_title"
                 style="@style/Widget.PhoneLab.Section"
                 android:text="@string/rec_spectrum" />

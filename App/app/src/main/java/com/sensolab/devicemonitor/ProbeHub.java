@@ -172,6 +172,7 @@ public final class ProbeHub implements SensorEventListener {
         String before = UNITS.put(p, unit);
         if (before != null && !before.equals(unit)) history(p).reset();
         history(p).add(Formatters.leadingNumber(r.value, r.gauge));
+        ProbeWidgetProvider.record(ctx, p, r);
         listener.onReading(p, r);
     }
 
@@ -242,7 +243,7 @@ public final class ProbeHub implements SensorEventListener {
             case GYROSCOPE:     return SensorReadouts.gyroscope(ctx, v);
             case MAGNETOMETER: {
                 float h = SensorReadouts.heading(lastAccel, v);
-                String compass = Float.isNaN(h) ? "--"
+                String compass = Float.isNaN(h) ? "—"
                         : SensorReadouts.compassLabel((int) h) + " " + (int) h + "°";
                 return SensorReadouts.magnetometer(ctx, v, compass, magLowAccuracy);
             }

@@ -57,6 +57,7 @@ public class SystemFragment extends Fragment {
     private boolean battRegistered = false;
 
     // Cached spec strings for export
+    private int ramPct = -1, storagePct = -1;
     private String cachedDevice = "", cachedAndroid = "", cachedCpu = "", cachedGpu = "",
                    cachedRam = "", cachedStorage = "", cachedScreen = "", cachedAbi = "";
 
@@ -96,6 +97,7 @@ public class SystemFragment extends Fragment {
         super.onResume();
         if (thermalIo == null || thermalIo.isShutdown()) thermalIo = NamedThreads.singleThread("Thermal"); // Z1
         registerBattery();
+        showMemoryGauges(); // the setting may have changed while away
         thermalPoller.start(THERMAL_FIRST_DELAY_MS);
     }
 
@@ -184,6 +186,7 @@ public class SystemFragment extends Fragment {
                 String temp = String.format(Locale.US, "%.1f", AppPrefs.temp(celsius, c));
                 String detail = pct + "%" + (charging ? " · " + getString(R.string.battery_charging_via, source).trim() : "");
                 binding.cardBattTemp.setReading(temp, AppPrefs.tempUnit(c), detail);
+                if (AppPrefs.isGaugeView(c)) binding.cardBattTemp.showGauge(celsius, 0, 80, 40, 45);
             }
         };
     }
@@ -223,17 +226,29 @@ public class SystemFragment extends Fragment {
                 if (!isAdded() || binding == null) return;
                 Context ctx = requireContext();
                 setTemp(binding.cardCpuTemp,     cpu,   ctx);
-                setTemp(binding.cardGpuTemp,     gpu,   ctx);
-                setTemp(binding.cardSkinTemp,    skin,  ctx);
-                setTemp(binding.cardModemTemp,   modem, ctx);
-                setTemp(binding.cardWifiTemp,    wifi,  ctx);
-                setTemp(binding.cardChargerTemp, chgr,  ctx);
-                setTemp(binding.cardNpuTemp,     npu,   ctx);
+                setOrRemove(binding.cardGpuTemp,     gpu,   ctx);
+                setOrRemove(binding.cardSkinTemp,    skin,  ctx);
+                setOrRemove(binding.cardModemTemp,   modem, ctx);
+                setOrRemove(binding.cardWifiTemp,    wifi,  ctx);
+                setOrRemove(binding.cardChargerTemp, chgr,  ctx);
+                setOrRemove(binding.cardNpuTemp,     npu,   ctx);
                 ThermalAlerts.checkAndNotify(ctx, cpu);
                 vm.pushCpuTemp(cpu);
                 binding.sparkCpuTemp.setValues(vm.cpuHistory());
             });
         });
+    }
+
+    /** A zone this phone doesn't expose gets no card, rather than one that says N/A for good. */
+    private void setOrRemove(SensorCardView card, float celsius, Context ctx) {
+        ViewGroup grid = (ViewGroup) card.getParent();
+        if (grid == null) return;
+        if (celsius <= 0 && card.getTag() == null) {
+            grid.removeView(card);
+            return;
+        }
+        if (celsius > 0) card.setTag(Boolean.TRUE); // seen once: a later failed read shows N/A
+        setTemp(card, celsius, ctx);
     }
 
     private void setTemp(SensorCardView card, float celsius, Context ctx) {
@@ -242,10 +257,30 @@ public class SystemFragment extends Fragment {
             String state = getString(celsius > 65 ? R.string.temp_state_hot
                                    : celsius > 45 ? R.string.temp_state_warm : R.string.temp_state_ok);
             card.setReading(v, AppPrefs.tempUnit(ctx), state);
+            if (AppPrefs.isGaugeView(ctx)) {
+                // Chips run far hotter than the case and the battery before it matters.
+                boolean outer = card == binding.cardSkinTemp;
+                card.showGauge(celsius, 0, outer ? 80 : 110, outer ? 40 : 45, outer ? 48 : 65);
+            }
         } else {
             String na = getString(R.string.status_na);
             card.setStatus(na);
         }
+    }
+
+    /** RAM and storage as share used in the gauge view, as total size otherwise. */
+    private void showMemoryGauges() {
+        boolean on = AppPrefs.isGaugeView(requireContext());
+        showUsed(binding.cardRam, on ? ramPct : -1, 80, 92);
+        showUsed(binding.cardStorage, on ? storagePct : -1, 85, 95);
+    }
+
+    private void showUsed(SensorCardView card, int pct, float warn, float hot) {
+        if (pct < 0) {
+            card.hideGauge();
+            return;
+        }
+        card.showGauge(pct, 0, 100, warn, hot);
     }
 
     // ── Specs ─────────────────────────────────────────────────────────────
@@ -269,6 +304,7 @@ public class SystemFragment extends Fragment {
         am.getMemoryInfo(mi);
         long tMB = mi.totalMem / (1024 * 1024), fMB = mi.availMem / (1024 * 1024);
         int ramPct = (int) ((tMB - fMB) * 100 / Math.max(tMB, 1));
+        this.ramPct = ramPct;
         cachedRam = tMB + " MB total | " + fMB + " MB free | " + ramPct + "% used";
         binding.cardRam.setReading(String.format(Locale.US, "%.1f", tMB / 1024f), "GB",
                 getString(R.string.spec_free_pct, fMB + " MB", ramPct + "%"));
@@ -279,6 +315,7 @@ public class SystemFragment extends Fragment {
             long fB = sf.getAvailableBlocksLong() * sf.getBlockSizeLong();
             String total = Formatters.byteSize(tB), free = Formatters.byteSize(fB);
             int sp = (int) ((tB - fB) * 100 / Math.max(tB, 1));
+            storagePct = sp;
             cachedStorage = total + " total | " + free + " free | " + sp + "% used";
             binding.cardStorage.setReading(Formatters.gigabytes(tB), "GB",
                     getString(R.string.spec_free_pct, free, sp + "%"));

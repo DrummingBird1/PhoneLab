@@ -19,6 +19,9 @@ public class BatteryInfoTest {
     @Test public void estimate_bogusLarge()    { assertEquals(-1, BatteryInfo.estimateFullMah(60_000, 100)); }
 
     // ── normalizeCurrentMa() ──────────────────────────────────────────────
-    @Test public void current_microAmps()      { assertEquals(-450f, BatteryInfo.normalizeCurrentMa(-450_000), 0.001f); }
-    @Test public void current_milliAmps()      { assertEquals(1200f, BatteryInfo.normalizeCurrentMa(1200), 0.001f); }
+    @Test public void current_microAmps()      { assertEquals(-450f, BatteryInfo.normalizeCurrentMa(-450_000, false, false), 0.001f); }
+    @Test public void current_milliAmps()      { assertEquals(1200f, BatteryInfo.normalizeCurrentMa(1200, false, false), 0.001f); }
+    @Test public void current_smallOnMicroAmpPhone() { assertEquals(7.812f, BatteryInfo.normalizeCurrentMa(7812, true, false), 0.001f); }
+    @Test public void current_fullBatteryCannotTakeAmps() { assertEquals(2.343f, BatteryInfo.normalizeCurrentMa(2343, false, true), 0.001f); }
+    @Test public void current_fullBatteryTrickleInMilliAmps() { assertEquals(40f, BatteryInfo.normalizeCurrentMa(40, false, true), 0.001f); }
 }

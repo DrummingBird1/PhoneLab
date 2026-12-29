@@ -25,7 +25,7 @@ public class AppPrefs {
     public static final String KEY_STEP_CNT_BASE  = "step_cnt_base";
 
     // Y2: benchmark history — newline-separated "epochMs|score|rating" rows, max 5
-    public static final String KEY_BENCH_HISTORY  = "bench_history";
+    public static final String KEY_BENCH_HISTORY  = "bench_history_v2"; // v1 scores were on a broken scale
     public static final int    BENCH_HISTORY_MAX  = 5;
     // Y5: thermal alerts enabled toggle
     public static final String KEY_THERMAL_ALERTS = "thermal_alerts_enabled";
@@ -107,6 +107,17 @@ public class AppPrefs {
         get(ctx).edit().putBoolean(KEY_BATTERY_HISTORY, enabled).apply();
     }
 
+    private static final String KEY_GAUGES = "gauge_view";
+
+    /** Readings as dials. Whoever chose the visual mode before 2.0 keeps it. */
+    public static boolean isGaugeView(Context ctx) {
+        SharedPreferences p = get(ctx);
+        return p.getBoolean(KEY_GAUGES, "visual".equals(p.getString("display_mode", "")));
+    }
+    public static void setGaugeView(Context ctx, boolean enabled) {
+        get(ctx).edit().putBoolean(KEY_GAUGES, enabled).apply();
+    }
+
     public static boolean isDynamicColor(Context ctx) {
         return get(ctx).getBoolean(KEY_DYNAMIC_COLOR, false);
     }
@@ -123,6 +134,19 @@ public class AppPrefs {
     }
     public static String getBenchHistory(Context ctx) {
         return get(ctx).getString(KEY_BENCH_HISTORY, "");
+    }
+
+    // ── Sound meter ──────────────────────────────────────────────────────
+    private static final String KEY_SOUND_OFFSET = "sound_offset_db";
+    /** How far the user's reference meter may disagree with the phone. */
+    public static final int SOUND_OFFSET_MAX = 30;
+
+    /** Decibels added to the microphone estimate, from calibrating against a real meter. */
+    public static int soundOffset(Context c) { return get(c).getInt(KEY_SOUND_OFFSET, 0); }
+
+    public static void setSoundOffset(Context c, int db) {
+        get(c).edit().putInt(KEY_SOUND_OFFSET,
+                Math.max(-SOUND_OFFSET_MAX, Math.min(SOUND_OFFSET_MAX, db))).apply();
     }
 
     // ── Pure converters (no Context) — easily unit-testable ──────────────

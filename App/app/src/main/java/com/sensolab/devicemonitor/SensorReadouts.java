@@ -147,7 +147,7 @@ public final class SensorReadouts {
                     hpa > 1008 ? R.string.weather_normal :
                     hpa > 995  ? R.string.weather_cloudy : R.string.weather_storm;
         String wx = c.getString(wxRes);
-        String detail = f("Alt ≈ %.0f %s", AppPrefs.altitude(altM, c), AppPrefs.altUnit(c)) + "\n" + wx;
+        String detail = f("Alt ≈ %d %s", Math.round(AppPrefs.altitude(altM, c)), AppPrefs.altUnit(c)) + "\n" + wx;
         return new Readout(f("%.1f", AppPrefs.pressure(hpa, c)), AppPrefs.pressureUnit(c), detail, wx, hpa);
     }
 
@@ -194,20 +194,24 @@ public final class SensorReadouts {
         return new Readout(f("%.0f", deg), "°", s, s, deg);
     }
 
-    public static Readout sound(Context c, double db) {
+    public static Readout sound(Context c, double measured) {
+        int offset = AppPrefs.soundOffset(c);
+        double db = measured + offset;
         int noiseRes = db < 40 ? R.string.sound_silent :
                        db < 55 ? R.string.sound_quiet  :
                        db < 70 ? R.string.sound_normal :
                        db < 85 ? R.string.sound_loud   : R.string.sound_very_loud;
         String noise = c.getString(noiseRes);
-        return new Readout(f("%.0f", db), "dB", c.getString(R.string.sound_uncalibrated_note), noise, (float) db);
+        String note = offset == 0 ? c.getString(R.string.sound_uncalibrated_note)
+                : c.getString(R.string.sound_calibrated_note, offset);
+        return new Readout(f("%.0f", db), "dB", note, noise, (float) db);
     }
 
-    /** B6: "--" when speed is unknown instead of a misleading 0. Gauge is km/h. */
+    /** B6: "—" when speed is unknown instead of a misleading 0. Gauge is km/h. */
     public static Readout speed(Context c, Location loc) {
         String accuracy = loc.hasAccuracy() ? f("%s · ±%.0f m", loc.getProvider(), loc.getAccuracy()) : loc.getProvider();
         if (!loc.hasSpeed()) {
-            return new Readout("--", AppPrefs.speedUnit(c), accuracy, null, 0f);
+            return new Readout("—", AppPrefs.speedUnit(c), accuracy, null, Float.NaN);
         }
         return new Readout(f("%.1f", AppPrefs.speed(loc.getSpeed(), c)), AppPrefs.speedUnit(c),
                 accuracy, null, loc.getSpeed() * 3.6f);
@@ -218,14 +222,14 @@ public final class SensorReadouts {
         String detail = loc.hasVerticalAccuracy()
                 ? f("±%.0f %s", AppPrefs.altitude(loc.getVerticalAccuracyMeters(), c), AppPrefs.altUnit(c))
                 : null;
-        return new Readout(f("%.0f", AppPrefs.altitude((float) loc.getAltitude(), c)), AppPrefs.altUnit(c),
+        return new Readout(f("%d", Math.round(AppPrefs.altitude((float) loc.getAltitude(), c))), AppPrefs.altUnit(c),
                 detail, null, (float) loc.getAltitude());
     }
 
     /** Height above mean sea level estimated from air pressure; weather moves it. */
     public static Readout baroAltitude(Context c, float hpa) {
         float metres = (float) (44330 * (1 - Math.pow(hpa / 1013.25, 0.1903)));
-        return new Readout(f("%.0f", AppPrefs.altitude(metres, c)), AppPrefs.altUnit(c),
+        return new Readout(f("%d", Math.round(AppPrefs.altitude(metres, c))), AppPrefs.altUnit(c),
                 c.getString(R.string.baro_altitude_detail), null, metres);
     }
 

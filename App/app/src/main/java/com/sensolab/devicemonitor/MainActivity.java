@@ -89,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
         // Idempotent — re-syncs the periodic background check (thermal / alert rules /
         // battery history / widget) with current settings on every launch.
         ThermalCheckWorker.reschedule(this);
+        ChargeWatch.ensure(this);
     }
 
     /** Edge-to-edge: the toolbar sits below the status bar; the navigation bar pads itself. */
@@ -207,14 +208,14 @@ public class MainActivity extends AppCompatActivity {
     /** Built from MainActivity.class so they resolve under both application ids. */
     private void setupShortcuts() {
         ShortcutInfoCompat record = buildShortcut("record",
-                R.string.shortcut_record_short, R.string.shortcut_record_long, R.drawable.ic_recording, SCREEN_RECORD);
+                R.string.shortcut_record_short, R.string.shortcut_record_long, R.drawable.ic_shortcut_record, SCREEN_RECORD);
         ShortcutInfoCompat benchmark = buildShortcut("benchmark",
-                R.string.shortcut_benchmark_short, R.string.shortcut_benchmark_long, R.drawable.ic_play, SCREEN_DEVICE);
+                R.string.shortcut_benchmark_short, R.string.shortcut_benchmark_long, R.drawable.ic_shortcut_benchmark, SCREEN_DEVICE);
         ShortcutInfoCompat diagnostics = buildShortcut("diagnostics",
                 R.string.shortcut_diagnostics_short, R.string.shortcut_diagnostics_long,
-                R.drawable.ic_tab_diagnostics, SCREEN_CHECK);
+                R.drawable.ic_shortcut_diagnostics, SCREEN_CHECK);
         ShortcutInfoCompat tools = buildShortcut("tools",
-                R.string.shortcut_tools_short, R.string.shortcut_tools_long, R.drawable.ic_tab_tools, SCREEN_TOOLS);
+                R.string.shortcut_tools_short, R.string.shortcut_tools_long, R.drawable.ic_shortcut_tools, SCREEN_TOOLS);
         ShortcutManagerCompat.setDynamicShortcuts(this, Arrays.asList(record, benchmark, diagnostics, tools));
     }
 

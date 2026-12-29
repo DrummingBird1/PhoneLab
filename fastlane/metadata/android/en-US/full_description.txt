@@ -5,12 +5,13 @@ Senstrument (formerly PhoneLab) turns your phone into a measuring instrument: se
 <li>Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level</li>
 <li>Full-screen graph per sensor with pinch zoom</li>
 <li>Search, reorder and hide cards</li>
+<li>Optional gauge view, and calibration of the sound level against a meter you trust</li>
 </ul>
 
 <b>Tools</b>
 <ul>
 <li>Bubble level, inclinometer and screen ruler</li>
-<li>Compass calibration and metal detector</li>
+<li>Compass with calibration, and metal detector</li>
 <li>Light meter, vibration and sound spectrum</li>
 </ul>
 
@@ -18,21 +19,23 @@ Senstrument (formerly PhoneLab) turns your phone into a measuring instrument: se
 <ul>
 <li>18 guided tests in a quick, full or used-phone-buying track</li>
 <li>Keeps past results and shares a report as text, picture or PDF</li>
+<li>The used-phone report adds the phone's specs and a benchmark</li>
 </ul>
 
 <b>Record</b>
 <ul>
 <li>Choose sensors and rate, add markers, or start when the phone moves</li>
 <li>View, compare and analyse recordings in the app, or share them as CSV</li>
+<li>Recordings with GPS draw the route</li>
 </ul>
 
 <b>Monitor and device</b>
 <ul>
-<li>Battery lab: charge and discharge rate and a week of history</li>
+<li>Battery lab: charge and discharge rate, a week of history and an alert at the charge level you pick</li>
 <li>Stress test that shows thermal slowdown and stops at a temperature limit</li>
 <li>Temperatures, CPU frequencies, benchmark including storage speed</li>
 <li>Cameras, codecs, display modes, DRM level and every sensor, as shareable text</li>
-<li>Alerts, widgets for CPU temperature and battery, Quick Settings tile</li>
+<li>Alerts, widgets for a sensor of your choice, CPU temperature and battery, Quick Settings tile</li>
 </ul>
 
 <b>Privacy</b>

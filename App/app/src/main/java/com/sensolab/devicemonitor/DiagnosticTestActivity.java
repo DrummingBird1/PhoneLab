@@ -277,7 +277,7 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
                 float d = (float) db;
                 micMin = Float.isNaN(micMin) ? d : Math.min(micMin, d);
                 micMax = Float.isNaN(micMax) ? d : Math.max(micMax, d);
-                showStatus(String.format(Locale.US, "%.0f dB  (%.0f–%.0f)", db, micMin, micMax));
+                showStatus(String.format(Locale.US, "\u2066%.0f dB  (%.0f–%.0f)\u2069", db, micMin, micMax));
                 if (micMax - micMin >= MIC_PASS_RANGE_DB) finishWith(Result.PASS, micNote());
             }
             @Override public void onError(String message) { finishWith(Result.FAIL, message); }
@@ -682,7 +682,7 @@ public class DiagnosticTestActivity extends AppCompatActivity implements SensorE
 
     @Nullable private String micNote() {
         if (Float.isNaN(micMin)) return null;
-        return String.format(Locale.US, "%.0f–%.0f dB", micMin, micMax);
+        return String.format(Locale.US, "\u2066%.0f–%.0f dB\u2069", micMin, micMax);
     }
 
     private void showStatus(String text) {

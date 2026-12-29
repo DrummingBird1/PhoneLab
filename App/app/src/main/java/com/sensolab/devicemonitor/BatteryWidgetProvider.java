@@ -33,7 +33,7 @@ public class BatteryWidgetProvider extends AppWidgetProvider {
     private static void update(Context ctx, AppWidgetManager mgr, int id) {
         BatteryInfo b = BatteryInfo.read(ctx);
         RemoteViews views = new RemoteViews(ctx.getPackageName(), R.layout.widget_battery);
-        String text = b.levelPct < 0 ? "--" : b.levelPct + "%";
+        String text = b.levelPct < 0 ? "—" : b.levelPct + "%";
         if (!Float.isNaN(b.tempC)) {
             text += String.format(Locale.US, " · %.0f%s", AppPrefs.temp(b.tempC, ctx), AppPrefs.tempUnit(ctx));
         }

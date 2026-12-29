@@ -35,6 +35,7 @@ public class RadialGaugeView extends View {
     private final RectF arcRect = new RectF();
 
     private int colAccent, colOk, colWarn, colHot;
+    private int maxDial = Integer.MAX_VALUE;
 
     public RadialGaugeView(Context ctx) { this(ctx, null); }
     public RadialGaugeView(Context ctx, @Nullable AttributeSet a) { this(ctx, a, 0); }
@@ -57,6 +58,15 @@ public class RadialGaugeView extends View {
         valuePaint.setColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface));
         unitPaint.setTextAlign(Paint.Align.CENTER);
         unitPaint.setColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
+    }
+
+    /** Keeps the dial card-sized on wide cards, and small enough for a second row in landscape. */
+    void capForCard() {
+        int dp = Math.max(110, Math.min(170, getResources().getConfiguration().screenHeightDp * 3 / 10));
+        int cap = Math.round(dp * getResources().getDisplayMetrics().density);
+        if (cap == maxDial) return;
+        maxDial = cap;
+        requestLayout();
     }
 
     public void setRange(float min, float max) { this.min = min; this.max = max; invalidate(); }
@@ -82,7 +92,7 @@ public class RadialGaugeView extends View {
 
     @Override protected void onMeasure(int wSpec, int hSpec) {
         int w = MeasureSpec.getSize(wSpec);
-        int desiredH = (int) (w * 0.82f);
+        int desiredH = (int) (Math.min(w, maxDial) * 0.82f);
         int h = resolveSize(desiredH, hSpec);
         setMeasuredDimension(w, h);
     }

@@ -4,26 +4,29 @@ Senstrument (formerly PhoneLab) turns your phone into a measuring instrument: se
 • Live readings and a history graph for up to 24 hardware sensors, GPS speed and altitude, and sound level
 • Full-screen graph per sensor with pinch zoom
 • Search, reorder and hide cards
+• Optional gauge view, and calibration of the sound level against a meter you trust
 
 <b>Tools</b>
 • Bubble level, inclinometer and screen ruler
-• Compass calibration and metal detector
+• Compass with calibration, and metal detector
 • Light meter, vibration and sound spectrum
 
 <b>Device check</b>
 • 18 guided tests in a quick, full or used-phone-buying track
 • Keeps past results and shares a report as text, picture or PDF
+• The used-phone report adds the phone's specs and a benchmark
 
 <b>Record</b>
 • Choose sensors and rate, add markers, or start when the phone moves
 • View, compare and analyse recordings in the app, or share them as CSV
+• Recordings with GPS draw the route
 
 <b>Monitor and device</b>
-• Battery lab: charge and discharge rate and a week of history
+• Battery lab: charge and discharge rate, a week of history and an alert at the charge level you pick
 • Stress test that shows thermal slowdown and stops at a temperature limit
 • Temperatures, CPU frequencies, benchmark including storage speed
 • Cameras, codecs, display modes, DRM level and every sensor, as shareable text
-• Alerts, widgets for CPU temperature and battery, Quick Settings tile
+• Alerts, widgets for a sensor of your choice, CPU temperature and battery, Quick Settings tile
 
 <b>Privacy</b>
 No ads, no account, no tracking and no internet permission: your data cannot leave the phone unless you share it. Permissions are asked only when you use a feature that needs them.

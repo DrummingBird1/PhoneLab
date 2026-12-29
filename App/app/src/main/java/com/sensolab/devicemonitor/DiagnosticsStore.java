@@ -53,6 +53,16 @@ public final class DiagnosticsStore {
     }
 
     private static final String KEY_HISTORY = "history";
+    private static final String KEY_SUMMARY = "device_summary";
+
+    /** The used-phone check's measurements, or "" when the current results have none. */
+    public static String deviceSummary(Context ctx) {
+        return prefs(ctx).getString(KEY_SUMMARY, "");
+    }
+
+    public static void setDeviceSummary(Context ctx, String summary) {
+        prefs(ctx).edit().putString(KEY_SUMMARY, summary).apply();
+    }
 
     /** Forgets the current results; the history of past runs is kept. */
     public static void clear(Context ctx) {
@@ -67,7 +77,8 @@ public final class DiagnosticsStore {
             Result r = result(ctx, t);
             if (r != Result.NOT_RUN) results.put(t.name(), r.name());
         }
-        if (results.isEmpty()) return;
+        // A run where everything was skipped has no score worth keeping.
+        if (!results.containsValue(Result.PASS.name()) && !results.containsValue(Result.FAIL.name())) return;
         prefs(ctx).edit().putString(KEY_HISTORY, DiagHistory.prepend(
                 prefs(ctx).getString(KEY_HISTORY, ""), System.currentTimeMillis(), results)).apply();
     }

@@ -20,6 +20,8 @@ public class GraphView extends View {
 
     private float[] first = new float[0];
     private float[] second = new float[0];
+    private float[] marks = new float[0];
+    private long seconds;
 
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint other = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -63,8 +65,22 @@ public class GraphView extends View {
     public void setData(float[] values, float[] compare) {
         first = values == null ? new float[0] : values;
         second = compare == null ? new float[0] : compare;
+        marks = new float[0];
+        seconds = 0;
         float[] all = first;
         setContentDescription(describe(all));
+        invalidate();
+    }
+
+    /**
+     * Adds a time axis and vertical lines, for a saved recording. Call after {@link #setData}.
+     *
+     * @param length    how long the data lasts, in seconds
+     * @param positions marked moments, 0 (start) to 1 (end)
+     */
+    public void setTimeline(long length, float[] positions) {
+        seconds = length;
+        marks = positions;
         invalidate();
     }
 
@@ -96,7 +112,8 @@ public class GraphView extends View {
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float left = dp(48), top = dp(8), right = getWidth() - dp(4), bottom = getHeight() - dp(8);
+        float left = dp(48), top = dp(8), right = getWidth() - dp(4);
+        float bottom = getHeight() - dp(8) - (seconds > 0 ? text.getTextSize() + dp(4) : 0);
         if (right <= left || bottom <= top) return;
         float min = Float.MAX_VALUE, max = -Float.MAX_VALUE;
         for (float f : first) { min = Math.min(min, f); max = Math.max(max, f); }
@@ -104,16 +121,33 @@ public class GraphView extends View {
         if (min > max) { min = 0; max = 1; }
         if (max - min < 0.001f) { max += 0.5f; min -= 0.5f; }
 
+        int decimals = GraphMath.labelDecimals(max - min);
         for (int i = 0; i <= 4; i++) {
             float y = top + (bottom - top) * i / 4f;
             canvas.drawLine(left, y, right, y, grid);
-            canvas.drawText(format(max - (max - min) * i / 4f), dp(2), y + text.getTextSize() / 3f, text);
+            canvas.drawText(String.format(Locale.US, "%." + decimals + "f", max - (max - min) * i / 4f), dp(2), y + text.getTextSize() / 3f, text);
         }
         canvas.save();
         canvas.clipRect(left, 0, right, getHeight());
         draw(canvas, first, line, left, top, right, bottom, min, max);
         draw(canvas, second, other, left, top, right, bottom, min, max);
+        float width = (right - left) * zoom;
+        float start = left - (width - (right - left)) * offset;
+        for (float mark : marks) {
+            float x = start + mark * width;
+            canvas.drawLine(x, top, x, bottom, other);
+        }
         canvas.restore();
+        if (seconds > 0) {
+            // Times of the left edge, middle and right edge of what is on screen.
+            float y = getHeight() - dp(2);
+            for (int i = 0; i <= 2; i++) {
+                float x = left + (right - left) * i / 2f;
+                String at = Formatters.duration(Math.round(seconds * (x - start) / width));
+                float w = text.measureText(at);
+                canvas.drawText(at, Math.min(right - w, Math.max(left, x - w / 2f)), y, text);
+            }
+        }
     }
 
     private void draw(Canvas canvas, float[] v, Paint paint, float left, float top, float right,
@@ -123,12 +157,13 @@ public class GraphView extends View {
         float start = left - (width - (right - left)) * offset;
         float step = width / (v.length - 1);
         // Draw at most about two points per pixel; long recordings would otherwise stall.
-        int stride = Math.max(1, (int) (v.length / (width * 2)));
+        int[] shown = GraphMath.thin(v, (int) (width * 2));
         path.reset();
-        for (int i = 0; i < v.length; i += stride) {
+        for (int k = 0; k < shown.length; k++) {
+            int i = shown[k];
             float x = start + i * step;
             float y = top + (1f - (v[i] - min) / (max - min)) * (bottom - top);
-            if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+            if (k == 0) path.moveTo(x, y); else path.lineTo(x, y);
         }
         canvas.drawPath(path, paint);
     }
