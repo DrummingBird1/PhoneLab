@@ -8,9 +8,10 @@ fastlane/metadata/android/en-US/images/ is the single source of truth (F-Droid a
 IzzyOnDroid read it as-is). Google Play is stricter: screenshots may not be more than
 twice as long as they are wide and may not have an alpha channel, so the 20:9 captures
 are padded to 9:16 with the app's own background color and flattened. The landing page
-gets small WebP copies.
+gets small WebP copies; its Hebrew, Spanish and Arabic pages use the screenshots in
+those fastlane locales.
 
-Run from the repo root after replacing the fastlane screenshots:
+Run from the repo root after replacing any fastlane screenshots:
     uv run Distribution/derive_screenshots.py
 """
 import shutil
@@ -23,6 +24,8 @@ FASTLANE = ROOT / "fastlane/metadata/android/en-US/images"
 PLAY = ROOT / "App/app/src/play/play/listings/en-US/graphics"
 DOCS = ROOT / "docs/assets/screenshots"
 DOCS_WIDTH = 540
+# Landing-page folder -> fastlane locale, for the pages that show the app in their own language.
+DOCS_LOCALES = ("he", "es", "ar")
 
 
 def edge_color(img: Image.Image) -> tuple[int, int, int]:
@@ -39,6 +42,12 @@ def pad_to_9_16(img: Image.Image) -> Image.Image:
     return canvas
 
 
+def save_small(img: Image.Image, target: Path) -> tuple[int, int]:
+    small = img.resize((DOCS_WIDTH, round(img.height * DOCS_WIDTH / img.width)), Image.LANCZOS)
+    small.save(target, quality=85, method=6)
+    return small.size
+
+
 def reset_dir(path: Path, pattern: str) -> None:
     path.mkdir(parents=True, exist_ok=True)
     for old in path.glob(pattern):
@@ -48,14 +57,18 @@ def reset_dir(path: Path, pattern: str) -> None:
 def main() -> None:
     shots = sorted((FASTLANE / "phoneScreenshots").glob("*.png"))
     reset_dir(PLAY / "phone-screenshots", "*.png")
-    reset_dir(DOCS, "*")
+    reset_dir(DOCS, "*.webp")
     for shot in shots:
         img = Image.open(shot).convert("RGB")  # flattens alpha
         play = pad_to_9_16(img)
         play.save(PLAY / "phone-screenshots" / shot.name, optimize=True)
-        small = img.resize((DOCS_WIDTH, round(img.height * DOCS_WIDTH / img.width)), Image.LANCZOS)
-        small.save(DOCS / f"{shot.stem}.webp", quality=85, method=6)
-        print(f"{shot.name}: play {play.size}, docs {small.size}")
+        size = save_small(img, DOCS / f"{shot.stem}.webp")
+        print(f"{shot.name}: play {play.size}, docs {size}")
+
+    for locale in DOCS_LOCALES:
+        reset_dir(DOCS / locale, "*.webp")
+        for shot in sorted((FASTLANE.parent.parent / locale / "images/phoneScreenshots").glob("*.png")):
+            save_small(Image.open(shot).convert("RGB"), DOCS / locale / f"{shot.stem}.webp")
 
     for folder, name in (("icon", "icon.png"), ("feature-graphic", "featureGraphic.png")):
         reset_dir(PLAY / folder, "*")
